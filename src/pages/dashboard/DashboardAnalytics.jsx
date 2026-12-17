@@ -26,7 +26,7 @@ const COLORS = ['#3b82f6', '#8b5cf6'];
 const Card = ({ children, className = '' }) => {
   const { isDark } = useTheme();
   return (
-    <div className={`p-6 rounded-2xl border ${isDark ? 'bg-white/5 border-white/10' : 'bg-white border-slate-200'} ${className}`}>
+    <div className={`p-6 rounded-xl border ${isDark ? 'bg-surface border-line' : 'bg-surface border-line'} ${className}`}>
       {children}
     </div>
   );
@@ -40,14 +40,15 @@ const DashboardAnalytics = () => {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Analytics</h1>
-        <p className="text-slate-500 dark:text-slate-400">Platform performance overview</p>
+        <p className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle"><span className="h-px w-5 bg-accent" />Dashboard</p>
+        <h1 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.03em] text-fg sm:text-[2.125rem] mb-2">Analytics</h1>
+        <p className="text-subtle dark:text-muted">Platform performance overview</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* User Growth */}
         <Card>
-          <h3 className={`text-lg font-bold mb-6 ${isDark ? 'text-white' : 'text-slate-900'}`}>Weekly User Activity</h3>
+          <h3 className={`text-lg font-bold mb-6 ${isDark ? 'text-white' : 'text-fg'}`}>Weekly User Activity</h3>
           <div className="h-[260px]">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={weeklyData}>
@@ -69,7 +70,7 @@ const DashboardAnalytics = () => {
 
         {/* Project Creation */}
         <Card>
-          <h3 className={`text-lg font-bold mb-6 ${isDark ? 'text-white' : 'text-slate-900'}`}>Projects Created (Weekly)</h3>
+          <h3 className={`text-lg font-bold mb-6 ${isDark ? 'text-white' : 'text-fg'}`}>Projects Created (Weekly)</h3>
           <div className="h-[260px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weeklyData}>
@@ -85,7 +86,7 @@ const DashboardAnalytics = () => {
 
         {/* Role Distribution */}
         <Card>
-          <h3 className={`text-lg font-bold mb-6 ${isDark ? 'text-white' : 'text-slate-900'}`}>User Role Distribution</h3>
+          <h3 className={`text-lg font-bold mb-6 ${isDark ? 'text-white' : 'text-fg'}`}>User Role Distribution</h3>
           <div className="h-[260px]">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -103,22 +104,22 @@ const DashboardAnalytics = () => {
 
         {/* Key Metrics */}
         <Card>
-          <h3 className={`text-lg font-bold mb-6 ${isDark ? 'text-white' : 'text-slate-900'}`}>Key Metrics</h3>
+          <h3 className={`text-lg font-bold mb-6 ${isDark ? 'text-white' : 'text-fg'}`}>Key Metrics</h3>
           <div className="space-y-4">
             {[
-              { label: 'Avg. Session Duration', value: '4m 32s', icon: 'fluent:clock-24-regular', color: 'text-blue-400' },
+              { label: 'Avg. Session Duration', value: '4m 32s', icon: 'fluent:clock-24-regular', color: 'text-accent' },
               { label: 'Bounce Rate', value: '34.2%', icon: 'fluent:arrow-exit-24-regular', color: 'text-amber-400' },
               { label: 'Page Views / User', value: '7.4', icon: 'fluent:eye-24-regular', color: 'text-violet-400' },
               { label: 'New vs Returning', value: '68% / 32%', icon: 'fluent:people-swap-24-regular', color: 'text-emerald-400' },
             ].map(({ label, value, icon, color }) => (
-              <div key={label} className={`flex items-center justify-between p-3 rounded-xl ${isDark ? 'bg-white/5' : 'bg-slate-50'}`}>
+              <div key={label} className={`flex items-center justify-between p-3 rounded-xl ${isDark ? 'bg-surface' : 'bg-raised/50'}`}>
                 <div className="flex items-center gap-3">
-                  <div className={`w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center ${color}`}>
+                  <div className={`w-8 h-8 rounded-lg bg-surface flex items-center justify-center ${color}`}>
                     <Icon icon={icon} width="18" />
                   </div>
-                  <span className={`text-sm ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>{label}</span>
+                  <span className={`text-sm ${isDark ? 'text-muted' : 'text-muted'}`}>{label}</span>
                 </div>
-                <span className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{value}</span>
+                <span className={`text-sm font-bold ${isDark ? 'text-white' : 'text-fg'}`}>{value}</span>
               </div>
             ))}
           </div>

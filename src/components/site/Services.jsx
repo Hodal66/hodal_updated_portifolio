@@ -7,7 +7,8 @@ const Services = () => {
     <Section id="services" label={c.services.label} meta={c.services.meta} title={<>{c.services.title} <Accent>{c.services.accent}</Accent></>} intro={c.services.intro}>
       <ol className="grid gap-x-12 gap-y-14 sm:grid-cols-2">
         {c.services.items.map((s, i) => (
-          <Reveal as="li" key={s.title} delay={(i % 2) * 100} className="group flex flex-col border-t border-line-strong pt-6">
+          <Reveal as="li" key={s.title} delay={(i % 2) * 100} className="group relative flex flex-col border-t border-line-strong pt-6">
+            <span aria-hidden className="absolute -top-px left-0 h-px w-0 bg-accent transition-[width] duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:w-full" />
             <div className="flex items-baseline gap-4">
               <span className="font-mono text-[12px] text-accent">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="text-xl font-medium tracking-tight text-fg">{s.title}</h3>

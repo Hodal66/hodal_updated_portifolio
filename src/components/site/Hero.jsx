@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
 import { config, techStack, stats } from '../../data/config';
 import { useKigaliTime } from '../../hooks/useKigaliTime';
-import { useCopy } from './ui';
+import { useCopy, SplitText } from './ui';
 
 /** Counts up to a stat like "15+" once it scrolls into view. */
 function CountUp({ value }) {
@@ -78,9 +78,9 @@ const Hero = () => {
             </span>
           </motion.div>
 
-          <motion.h1 {...rise(1)} className="mt-8 text-[clamp(2.75rem,8vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-fg">
-            {config.name}
-          </motion.h1>
+          <h1 className="mt-8 text-[clamp(2.75rem,8vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-fg">
+            <SplitText text={config.name} delay={0.12} stagger={0.09} />
+          </h1>
 
           <motion.p {...rise(2)} className="mt-5 text-lg text-muted sm:text-xl">
             {c.hero.role}
@@ -107,7 +107,7 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        <motion.aside {...rise(5)} className="rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-sm">
+        <motion.aside {...rise(5)} data-spotlight className="spotlight rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-sm">
           <div className="flex items-center justify-between font-mono text-[11px] text-subtle">
             <span>~/hodal/stack</span>
             <span className="flex items-center gap-1">

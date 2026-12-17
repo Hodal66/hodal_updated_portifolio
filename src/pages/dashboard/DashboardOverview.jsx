@@ -2,42 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { useOutletContext, Link } from 'react-router-dom';
 import { Icon } from '@iconify/react';
 import { motion } from 'framer-motion';
+import { PageHeader, Panel, PanelHeader, StatCard, Stagger, EmptyState, buttonClass } from '../../components/dashboard/ui';
+import { fadeRise } from '../../lib/motion';
 import { useTheme } from '../../contexts/ThemeContext';
 import { getDashboardStats, getActivityLogs, getMyMeetings } from '../../services/api';
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   BarChart, Bar,
 } from 'recharts';
-
-const StatCard = ({ title, value, icon, trend, loading }) => {
-  const { isDark } = useTheme();
-  return (
-    <div className={`p-6 rounded-2xl border transition-all ${
-      isDark ? 'bg-white/5 border-white/10' : 'bg-white border-slate-200'
-    } hover:shadow-xl hover:shadow-primary-500/5`}>
-      <div className="flex items-center justify-between mb-4">
-        <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-          isDark ? 'bg-primary-500/10 text-primary-400' : 'bg-primary-50 text-primary-500'
-        }`}>
-          <Icon icon={icon} width="24" />
-        </div>
-        {trend !== undefined && (
-          <span className={`text-xs font-bold px-2 py-1 rounded-lg ${
-            trend >= 0 ? 'bg-emerald-500/10 text-emerald-500' : 'bg-rose-500/10 text-rose-500'
-          }`}>
-            {trend >= 0 ? '+' : ''}{trend}%
-          </span>
-        )}
-      </div>
-      <p className={`text-sm font-semibold mb-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{title}</p>
-      {loading ? (
-        <div className="h-8 w-24 rounded-lg bg-white/10 animate-pulse" />
-      ) : (
-        <h3 className={`text-2xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{value}</h3>
-      )}
-    </div>
-  );
-};
 
 // Placeholder weekly data for chart — replace with real analytics endpoint when available
 const weeklyData = [
@@ -49,6 +21,9 @@ const weeklyData = [
   { name: 'Sat', users: 0, value: 0 },
   { name: 'Sun', users: 0, value: 0 },
 ];
+
+// The API has returned both bare arrays and { items } wrappers; accept either.
+const asList = (data, key) => (Array.isArray(data) ? data : Array.isArray(data?.[key]) ? data[key] : []);
 
 const DashboardOverview = () => {
   const { user } = useOutletContext();
@@ -73,11 +48,11 @@ const DashboardOverview = () => {
             meetingsPromise,
           ]);
           setStats(statsData);
-          setActivities(activityData || []);
-          setUpcomingMeetings((meetingsData || []).filter(m => ['scheduled', 'active'].includes(m.status)).slice(0, 3));
+          setActivities(asList(activityData, 'logs'));
+          setUpcomingMeetings(asList(meetingsData, 'meetings').filter(m => ['scheduled', 'active'].includes(m.status)).slice(0, 3));
         } else {
           const meetingsData = await meetingsPromise;
-          setUpcomingMeetings((meetingsData || []).filter(m => ['scheduled', 'active'].includes(m.status)).slice(0, 3));
+          setUpcomingMeetings(asList(meetingsData, 'meetings').filter(m => ['scheduled', 'active'].includes(m.status)).slice(0, 3));
         }
       } catch (err) {
         setError(err.message || 'Failed to load dashboard data');
@@ -100,124 +75,139 @@ const DashboardOverview = () => {
     { title: 'Notifications', value: stats?.totalNotifications ?? '—', icon: 'fluent:alert-24-regular' },
   ];
 
+  const firstName = user?.name?.split(' ')[0] || 'there';
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const axis = { fill: isDark ? '#6b7177' : '#70767c', fontSize: 11, fontFamily: 'Geist Mono, monospace' };
+  const accent = isDark ? '#2dd4bf' : '#0d9488';
+
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">
-            Welcome back, {user?.name?.split(' ')[0]} 👋
-          </h1>
-          <p className="text-slate-500 dark:text-slate-400">
-            {isAdmin ? "Here's what's happening across the platform." : "Here's an overview of your activity."}
-          </p>
-        </div>
-      </div>
+    <Stagger className="space-y-8" gap={0.07}>
+      <PageHeader
+        eyebrow={isAdmin ? 'Admin · Overview' : 'Overview'}
+        title={<>{greeting}, <span className="font-serif font-normal italic tracking-normal text-accent-strong">{firstName}</span></>}
+        description={isAdmin ? "Here's what's happening across the platform." : "Here's an overview of your activity."}
+        actions={
+          <>
+            <Link to="/dashboard/projects" className={buttonClass.secondary}>
+              <Icon icon="fluent:briefcase-24-regular" width="16" /> Projects
+            </Link>
+            <Link to="/dashboard/meetings" className={buttonClass.primary}>
+              <Icon icon="fluent:video-add-24-regular" width="16" /> New meeting
+            </Link>
+          </>
+        }
+      />
 
       {error && (
-        <div className="p-4 bg-rose-500/10 border border-rose-500/20 rounded-2xl text-rose-400 text-sm flex items-center gap-2">
-          <Icon icon="fluent:warning-24-filled" width="20" />
+        <motion.div variants={fadeRise} className="flex items-center gap-2 rounded-xl border border-rose-500/25 bg-rose-500/10 p-4 text-sm text-rose-500">
+          <Icon icon="fluent:warning-24-filled" width="18" />
           {error}
-        </div>
+        </motion.div>
       )}
 
-      {/* Stat Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        {statCards.map((card) => (
-          <StatCard key={card.title} {...card} loading={loading} isDark={isDark} />
+      <Stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" gap={0.06}>
+        {statCards.map((card, i) => (
+          <StatCard key={card.title} {...card} index={i} loading={loading} />
         ))}
-      </div>
+      </Stagger>
 
-      {/* Charts */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="p-6 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-6">User Growth</h3>
-          <div className="h-[260px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <Panel>
+          <PanelHeader title="User growth" meta="Last 7 days" />
+          <div className="h-[260px] px-2 pb-4 pt-6">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={weeklyData}>
+              <AreaChart data={weeklyData} margin={{ left: -16, right: 12 }}>
                 <defs>
                   <linearGradient id="colorUsers" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                    <stop offset="0%" stopColor={accent} stopOpacity={0.28} />
+                    <stop offset="100%" stopColor={accent} stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={isDark ? '#334155' : '#e2e8f0'} />
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 12 }} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 12 }} />
-                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '12px', color: '#fff' }} />
-                <Area type="monotone" dataKey="users" stroke="#3b82f6" fillOpacity={1} fill="url(#colorUsers)" strokeWidth={3} />
+                <CartesianGrid vertical={false} stroke={isDark ? '#1f2328' : '#e2e2dd'} />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={axis} />
+                <YAxis axisLine={false} tickLine={false} tick={axis} allowDecimals={false} />
+                <Tooltip
+                  cursor={{ stroke: accent, strokeOpacity: 0.3 }}
+                  contentStyle={{
+                    backgroundColor: isDark ? '#0e1012' : '#ffffff',
+                    border: `1px solid ${isDark ? '#2b3036' : '#d0d0ca'}`,
+                    borderRadius: 8,
+                    color: isDark ? '#ededee' : '#0c0e0f',
+                    fontSize: 12,
+                  }}
+                />
+                <Area type="monotone" dataKey="users" stroke={accent} fill="url(#colorUsers)" strokeWidth={2} animationDuration={1200} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
-        </div>
+        </Panel>
 
-        {/* Recent Activity */}
-        <div className="p-6 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10">
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-6">Recent Activity</h3>
-          {loading ? (
-            <div className="space-y-3">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="h-12 rounded-xl bg-white/5 animate-pulse" />
-              ))}
-            </div>
-          ) : activities.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-40 text-slate-500">
-              <Icon icon="fluent:timeline-24-regular" width="40" className="mb-2 opacity-40" />
-              <p className="text-sm">No recent activity</p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {activities.map((log) => (
-                <div key={log._id} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-white/5">
-                  <div className="w-8 h-8 rounded-lg bg-primary-500/10 flex items-center justify-center flex-shrink-0">
-                    <Icon icon="fluent:person-24-regular" width="16" className="text-primary-500" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
-                      {log.user?.name || 'Unknown'} — {log.action}
-                    </p>
-                    <p className="text-xs text-slate-500">{log.module}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <Panel>
+          <PanelHeader title="Recent activity" meta={activities.length ? `${activities.length} events` : undefined} />
+          <div className="p-3">
+            {loading ? (
+              <div className="space-y-2 p-2">
+                {[1, 2, 3].map((i) => <div key={i} className="skeleton h-12 rounded-md" />)}
+              </div>
+            ) : activities.length === 0 ? (
+              <EmptyState icon="fluent:timeline-24-regular" title="No recent activity" hint="Sign-ins, edits and uploads will show up here." />
+            ) : (
+              <Stagger as="ol" className="relative space-y-1 before:absolute before:bottom-4 before:left-[22px] before:top-4 before:w-px before:bg-line" gap={0.05}>
+                {activities.map((log) => (
+                  <motion.li key={log._id} variants={fadeRise} className="relative flex items-start gap-3 rounded-md p-2 transition-colors hover:bg-raised/60">
+                    <span className="relative z-10 mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border border-line-strong bg-surface text-accent">
+                      <Icon icon="fluent:person-24-regular" width="14" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-[13px] font-medium text-fg">
+                        {log.user?.name || 'Unknown'} <span className="text-muted">· {log.action}</span>
+                      </span>
+                      <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">{log.module}</span>
+                    </span>
+                  </motion.li>
+                ))}
+              </Stagger>
+            )}
+          </div>
+        </Panel>
       </div>
 
-      {/* Upcoming Meetings */}
-      {upcomingMeetings.length > 0 && (
-        <div className="p-6 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10">
-          <div className="flex items-center justify-between mb-6">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Upcoming Meetings</h3>
-            <Link to="/dashboard/meetings" className="text-sm text-blue-500 hover:text-blue-400 font-semibold">View All</Link>
-          </div>
-          <div className="space-y-3">
-            {upcomingMeetings.map(meeting => (
-              <div key={meeting._id} className="flex items-center justify-between p-4 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 transition-all">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
-                    <Icon icon="fluent:video-24-filled" width="20" className="text-blue-500" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">{meeting.title}</p>
-                    <p className="text-xs text-slate-500">
-                      {new Date(meeting.startTime).toLocaleDateString()} at {new Date(meeting.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+      <Panel>
+        <PanelHeader
+          title="Upcoming meetings"
+          action={<Link to="/dashboard/meetings" className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent hover:underline">View all</Link>}
+        />
+        {upcomingMeetings.length === 0 ? (
+          <EmptyState icon="fluent:calendar-24-regular" title="Nothing scheduled" hint="Meetings you schedule or are invited to appear here." />
+        ) : (
+          <ul className="divide-y divide-line">
+            {upcomingMeetings.map((meeting) => (
+              <li key={meeting._id} className="flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-raised/40">
+                <div className="flex min-w-0 items-center gap-4">
+                  <span className="grid w-12 shrink-0 place-items-center rounded-md border border-line-strong bg-raised py-1.5 text-center leading-none">
+                    <span className="font-mono text-[10px] uppercase text-subtle">
+                      {new Date(meeting.startTime).toLocaleDateString(undefined, { month: 'short' })}
+                    </span>
+                    <span className="mt-1 text-lg font-semibold text-fg">{new Date(meeting.startTime).getDate()}</span>
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-fg">{meeting.title}</p>
+                    <p className="font-mono text-[11px] text-subtle">
+                      {new Date(meeting.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      {meeting.status === 'active' && <span className="ml-2 text-accent">● live</span>}
                     </p>
                   </div>
                 </div>
-                <Link
-                  to={`/dashboard/meeting/${meeting.meetingId}`}
-                  className="px-4 py-2 bg-blue-500 text-white rounded-xl text-xs font-bold hover:bg-blue-600 transition-all shadow-lg shadow-blue-500/20"
-                >
+                <Link to={`/dashboard/meeting/${meeting.meetingId}`} className={buttonClass.primary}>
                   Join
                 </Link>
-              </div>
+              </li>
             ))}
-          </div>
-        </div>
-      )}
-    </div>
+          </ul>
+        )}
+      </Panel>
+    </Stagger>
   );
 };
 

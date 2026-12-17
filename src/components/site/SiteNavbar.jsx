@@ -100,7 +100,13 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
                 className={`relative rounded-md px-3 py-2 text-sm transition-colors duration-150 hover:text-fg ${active === id ? 'text-fg' : 'text-muted'}`}
               >
                 {c.nav[id]}
-                {active === id && <span className="absolute inset-x-3 -bottom-[13px] h-px bg-accent" />}
+                {active === id && (
+                  <motion.span
+                    layoutId="nav-active-rule"
+                    transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                    className="absolute inset-x-3 -bottom-[13px] h-px bg-accent"
+                  />
+                )}
               </a>
             </li>
           ))}

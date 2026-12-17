@@ -143,7 +143,8 @@ const Work = () => {
         <Reveal>
           <Link
             to={`/project/${featured.slug}`}
-            className="group grid overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-line-strong md:grid-cols-[1.35fr_1fr]"
+            data-spotlight
+            className="spotlight panel-hover group grid overflow-hidden rounded-xl border border-line bg-surface md:grid-cols-[1.35fr_1fr]"
           >
             <ProjectImage project={featured} className="aspect-[16/10] md:aspect-auto md:h-full" width={1200} />
             <ProjectBody project={featured} large />
@@ -157,7 +158,8 @@ const Work = () => {
             <Reveal key={p.slug || p._id || p.id} delay={(i % 2) * 100}>
               <Link
                 to={`/project/${p.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-line-strong"
+                data-spotlight
+                className="spotlight panel-hover group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface"
               >
                 <ProjectImage project={p} className="aspect-[16/9]" />
                 <ProjectBody project={p} />

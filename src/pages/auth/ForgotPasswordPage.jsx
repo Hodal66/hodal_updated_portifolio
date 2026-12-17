@@ -149,13 +149,13 @@ const ForgotPasswordPage = () => {
           <Link to="/" className="inline-block mb-6">
             <img src={logo} alt="Logo" className="h-12 w-auto mx-auto rounded-xl" />
           </Link>
-          <div className="w-16 h-16 rounded-2xl bg-primary-500/10 flex items-center justify-center mx-auto mb-6">
-            <Icon icon="fluent:key-24-filled" width="36" className="text-primary-500" />
+          <div className="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-6">
+            <Icon icon="fluent:key-24-filled" width="36" className="text-accent" />
           </div>
-          <h1 className={`text-2xl font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+          <h1 className={`text-2xl font-bold mb-2 ${isDark ? 'text-white' : 'text-fg'}`}>
             {t('auth.forgotPasswordTitle')}
           </h1>
-          <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-slate-600'}`}>
+          <p className={`text-sm ${isDark ? 'text-muted' : 'text-muted'}`}>
             Enter your email and we'll send you a verification code.
           </p>
         </div>
@@ -169,11 +169,11 @@ const ForgotPasswordPage = () => {
           )}
 
           <div>
-            <label className={`block text-sm font-medium mb-2 ${isDark ? 'text-gray-300' : 'text-slate-700'}`}>
+            <label className={`block text-sm font-medium mb-2 ${isDark ? 'text-muted' : 'text-muted'}`}>
               {t('auth.emailLabel')}
             </label>
             <div className="relative">
-              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+              <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted">
                 <Icon icon="fluent:mail-24-regular" className="w-5 h-5" />
               </span>
               <input
@@ -182,8 +182,8 @@ const ForgotPasswordPage = () => {
                 onChange={(e) => setEmail(e.target.value)}
                 className={`w-full pl-11 pr-4 py-3 rounded-xl outline-none transition-all ${
                   isDark
-                    ? 'bg-white/5 border border-white/10 text-white focus:border-primary-500'
-                    : 'bg-slate-50 border border-slate-200 text-slate-900 focus:border-primary-500'
+                    ? 'bg-surface border border-line text-white focus:border-accent'
+                    : 'bg-raised/50 border border-line text-fg focus:border-accent'
                 }`}
                 placeholder="name@example.com"
                 required
@@ -194,7 +194,7 @@ const ForgotPasswordPage = () => {
           <button
             type="submit"
             disabled={loading || !email}
-            className="w-full py-3 bg-gradient-to-r from-primary-500 to-cyan-500 rounded-xl text-white font-semibold shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-300 transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-3 bg-gradient-to-r from-accent to-accent-strong rounded-xl text-white font-semibold shadow-lg shadow-accent/20 hover:shadow-accent/20 transition-all duration-300 transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <span className="flex items-center justify-center gap-2">
@@ -209,7 +209,7 @@ const ForgotPasswordPage = () => {
         </form>
 
         <div className="mt-8 text-center">
-          <Link to="/login" className={`text-sm font-medium flex items-center justify-center gap-2 ${isDark ? 'text-gray-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'}`}>
+          <Link to="/login" className={`text-sm font-medium flex items-center justify-center gap-2 ${isDark ? 'text-muted hover:text-white' : 'text-muted hover:text-fg'}`}>
             <Icon icon="fluent:arrow-left-24-regular" className="w-4 h-4" />
             {t('auth.backToLogin')}
           </Link>
@@ -225,16 +225,16 @@ const ForgotPasswordPage = () => {
         <Link to="/" className="inline-block mb-6">
           <img src={logo} alt="Logo" className="h-12 w-auto mx-auto rounded-xl" />
         </Link>
-        <div className="w-16 h-16 rounded-2xl bg-primary-500/10 flex items-center justify-center mx-auto mb-6">
-          <Icon icon="fluent:shield-checkmark-24-filled" width="36" className="text-primary-500" />
+        <div className="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-6">
+          <Icon icon="fluent:shield-checkmark-24-filled" width="36" className="text-accent" />
         </div>
-        <h1 className={`text-2xl font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+        <h1 className={`text-2xl font-bold mb-2 ${isDark ? 'text-white' : 'text-fg'}`}>
           Enter Reset Code
         </h1>
-        <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-slate-600'}`}>
+        <p className={`text-sm ${isDark ? 'text-muted' : 'text-muted'}`}>
           We've sent a 6-digit code to
         </p>
-        <p className="text-primary-500 font-medium text-sm mt-1">{email}</p>
+        <p className="text-accent font-medium text-sm mt-1">{email}</p>
       </div>
 
       <form onSubmit={handleOtpSubmit} className="space-y-6" noValidate>
@@ -267,25 +267,25 @@ const ForgotPasswordPage = () => {
               onKeyDown={(e) => handleOtpKeyDown(index, e)}
               className={`w-12 h-14 text-center text-xl font-bold rounded-xl outline-none transition-all duration-200 ${
                 digit
-                  ? 'border-2 border-primary-500 shadow-lg shadow-primary-500/20'
+                  ? 'border-2 border-accent shadow-lg shadow-accent/20'
                   : isDark
-                    ? 'bg-white/5 border border-white/10 text-white focus:border-primary-500'
-                    : 'bg-slate-50 border border-slate-200 text-slate-900 focus:border-primary-500'
-              } ${isDark ? 'text-white' : 'text-slate-900'}`}
+                    ? 'bg-surface border border-line text-white focus:border-accent'
+                    : 'bg-raised/50 border border-line text-fg focus:border-accent'
+              } ${isDark ? 'text-white' : 'text-fg'}`}
               autoFocus={index === 0}
               aria-label={`Reset code digit ${index + 1}`}
             />
           ))}
         </div>
 
-        <p className={`text-center text-xs ${isDark ? 'text-gray-500' : 'text-slate-400'}`}>
+        <p className={`text-center text-xs ${isDark ? 'text-subtle' : 'text-muted'}`}>
           Code expires in 5 minutes
         </p>
 
         <button
           type="submit"
           disabled={!isOtpComplete || loading}
-          className="w-full py-3 bg-gradient-to-r from-primary-500 to-cyan-500 rounded-xl text-white font-semibold shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-300 transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-3 bg-gradient-to-r from-accent to-accent-strong rounded-xl text-white font-semibold shadow-lg shadow-accent/20 hover:shadow-accent/20 transition-all duration-300 transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
             <span className="flex items-center justify-center gap-2">
@@ -300,7 +300,7 @@ const ForgotPasswordPage = () => {
 
         {/* Resend */}
         <div className="text-center">
-          <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-slate-600'}`}>
+          <p className={`text-sm ${isDark ? 'text-muted' : 'text-muted'}`}>
             Didn't receive the code?
           </p>
           <button
@@ -309,8 +309,8 @@ const ForgotPasswordPage = () => {
             disabled={resendTimer > 0 || resendLoading}
             className={`mt-2 text-sm font-medium transition-colors ${
               resendTimer > 0 || resendLoading
-                ? 'text-gray-400 cursor-not-allowed'
-                : 'text-primary-500 hover:text-primary-400 cursor-pointer'
+                ? 'text-muted cursor-not-allowed'
+                : 'text-accent hover:text-accent cursor-pointer'
             }`}
           >
             {resendLoading
@@ -326,7 +326,7 @@ const ForgotPasswordPage = () => {
         <button
           onClick={() => { setStep('email'); setError(null); setSuccess(null); }}
           className={`text-sm font-medium flex items-center justify-center gap-2 mx-auto ${
-            isDark ? 'text-gray-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+            isDark ? 'text-muted hover:text-white' : 'text-muted hover:text-fg'
           }`}
         >
           <Icon icon="fluent:arrow-left-24-regular" className="w-4 h-4" />

@@ -6,22 +6,22 @@ import { getUsers, deleteUserAPI, updateUserRole } from '../../services/api';
 
 const statusColors = {
   Active: 'bg-emerald-100 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400',
-  Inactive: 'bg-slate-100 text-slate-600 dark:bg-white/5 dark:text-slate-400',
+  Inactive: 'bg-raised text-muted dark:bg-surface dark:text-muted',
   Pending: 'bg-amber-100 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400',
 };
 
 const ConfirmModal = ({ user, onConfirm, onCancel }) => (
   <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div className="bg-slate-800 border border-white/10 rounded-2xl p-6 max-w-sm w-full shadow-2xl">
+    <div className="bg-surface border border-line rounded-xl p-6 max-w-sm w-full shadow-2xl">
       <div className="w-12 h-12 rounded-xl bg-rose-500/10 flex items-center justify-center mx-auto mb-4">
         <Icon icon="fluent:delete-24-regular" width="24" className="text-rose-400" />
       </div>
       <h3 className="text-lg font-bold text-white text-center mb-2">Delete User?</h3>
-      <p className="text-slate-400 text-sm text-center mb-6">
+      <p className="text-muted text-sm text-center mb-6">
         Are you sure you want to delete <strong className="text-white">{user?.name}</strong>? This action cannot be undone.
       </p>
       <div className="flex gap-3">
-        <button onClick={onCancel} className="flex-1 py-2.5 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-xl font-semibold transition-all text-sm">
+        <button onClick={onCancel} className="flex-1 py-2.5 bg-surface hover:bg-raised text-white border border-line rounded-xl font-semibold transition-all text-sm">
           Cancel
         </button>
         <button onClick={onConfirm} className="flex-1 py-2.5 bg-rose-500 hover:bg-rose-600 text-white rounded-xl font-semibold transition-all text-sm">
@@ -96,8 +96,8 @@ const DashboardUsers = () => {
     return (
       <div className="flex flex-col items-center justify-center p-12 text-center">
         <Icon icon="fluent:lock-closed-24-regular" width="60" className="text-rose-400 mb-4" />
-        <h2 className="text-2xl font-bold dark:text-white">Access Restricted</h2>
-        <p className="text-slate-500 max-w-md mt-2">You don't have permission to manage users.</p>
+        <h2 className="text-2xl font-bold dark:text-fg">Access Restricted</h2>
+        <p className="text-subtle max-w-md mt-2">You don't have permission to manage users.</p>
       </div>
     );
   }
@@ -120,23 +120,24 @@ const DashboardUsers = () => {
 
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">User Management</h1>
-          <p className="text-slate-500 dark:text-slate-400">{loading ? 'Loading...' : `${users.length} registered users`}</p>
+          <p className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle"><span className="h-px w-5 bg-accent" />Dashboard</p>
+          <h1 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.03em] text-fg sm:text-[2.125rem] mb-2">User Management</h1>
+          <p className="text-subtle dark:text-muted">{loading ? 'Loading...' : `${users.length} registered users`}</p>
         </div>
-        <button onClick={fetchUsers} className="flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-xl font-semibold transition-all text-sm">
+        <button onClick={fetchUsers} className="flex items-center gap-2 px-4 py-2 bg-surface hover:bg-raised border border-line text-white rounded-xl font-semibold transition-all text-sm">
           <Icon icon="fluent:arrow-sync-24-regular" width="18" />
           Refresh
         </button>
       </div>
 
       {error && (
-        <div className="p-4 bg-rose-500/10 border border-rose-500/20 rounded-2xl text-rose-400 text-sm">{error}</div>
+        <div className="p-4 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-400 text-sm">{error}</div>
       )}
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-white/10">
-        <table className="w-full text-left bg-white dark:bg-white/5 border-collapse">
+      <div className="overflow-x-auto rounded-xl border border-line dark:border-line">
+        <table className="w-full text-left bg-surface dark:bg-surface border-collapse">
           <thead>
-            <tr className="border-b border-slate-200 dark:border-white/10 uppercase tracking-wider text-[11px] font-bold text-slate-500">
+            <tr className="border-b border-line dark:border-line uppercase tracking-wider text-[11px] font-bold text-subtle">
               <th className="px-6 py-4">User</th>
               <th className="px-6 py-4">Role</th>
               <th className="px-6 py-4">Verified</th>
@@ -144,37 +145,37 @@ const DashboardUsers = () => {
               <th className="px-6 py-4 text-center">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+          <tbody className="divide-y divide-line dark:divide-line">
             {loading ? (
               Array.from({ length: 4 }).map((_, i) => (
                 <tr key={i}>
                   {Array.from({ length: 5 }).map((_, j) => (
                     <td key={j} className="px-6 py-4">
-                      <div className="h-4 rounded-lg bg-white/5 animate-pulse w-24" />
+                      <div className="h-4 rounded-lg bg-surface animate-pulse w-24" />
                     </td>
                   ))}
                 </tr>
               ))
             ) : users.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-6 py-12 text-center text-slate-500 text-sm">No users found</td>
+                <td colSpan={5} className="px-6 py-12 text-center text-subtle text-sm">No users found</td>
               </tr>
             ) : users.map((u) => (
-              <tr key={u._id} className="hover:bg-slate-50 dark:hover:bg-white/[0.02] transition-colors">
+              <tr key={u._id} className="hover:bg-raised/50 dark:hover:bg-surface transition-colors">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-primary-100 dark:bg-primary-500/10 text-primary-500 flex items-center justify-center font-bold text-sm">
+                    <div className="w-9 h-9 rounded-lg bg-accent/15 dark:bg-accent/10 text-accent flex items-center justify-center font-bold text-sm">
                       {u.name?.charAt(0)?.toUpperCase()}
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-slate-900 dark:text-white">{u.name}</p>
-                      <p className="text-xs text-slate-500">{u.email}</p>
+                      <p className="text-sm font-bold text-fg dark:text-fg">{u.name}</p>
+                      <p className="text-xs text-subtle">{u.email}</p>
                     </div>
                   </div>
                 </td>
                 <td className="px-6 py-4">
                   <span className={`px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase ${
-                    u.roles?.includes('admin') ? 'bg-violet-500/10 text-violet-400' : 'bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-slate-400'
+                    u.roles?.includes('admin') ? 'bg-violet-500/10 text-violet-400' : 'bg-raised dark:bg-surface text-subtle dark:text-muted'
                   }`}>
                     {u.roles?.[0] || 'user'}
                   </span>
@@ -183,10 +184,10 @@ const DashboardUsers = () => {
                   <Icon
                     icon={u.isEmailVerified ? 'fluent:checkmark-circle-24-filled' : 'fluent:dismiss-circle-24-regular'}
                     width="20"
-                    className={u.isEmailVerified ? 'text-emerald-500' : 'text-slate-400'}
+                    className={u.isEmailVerified ? 'text-emerald-500' : 'text-muted'}
                   />
                 </td>
-                <td className="px-6 py-4 text-sm text-slate-500">
+                <td className="px-6 py-4 text-sm text-subtle">
                   {new Date(u.createdAt).toLocaleDateString()}
                 </td>
                 <td className="px-6 py-4">
@@ -196,7 +197,7 @@ const DashboardUsers = () => {
                       disabled={actionLoading === u._id || u._id === user._id}
                       aria-label={`Toggle role for ${u.name}`}
                       title={u.roles?.includes('admin') ? 'Demote to User' : 'Promote to Admin'}
-                      className="p-2 rounded-lg hover:bg-violet-500/10 text-slate-400 hover:text-violet-500 transition-colors disabled:opacity-30"
+                      className="p-2 rounded-lg hover:bg-violet-500/10 text-muted hover:text-violet-500 transition-colors disabled:opacity-30"
                     >
                       <Icon icon="fluent:shield-person-24-regular" width="20" />
                     </button>
@@ -204,7 +205,7 @@ const DashboardUsers = () => {
                       onClick={() => setDeleteTarget(u)}
                       disabled={actionLoading === u._id || u._id === user._id}
                       aria-label={`Delete ${u.name}`}
-                      className="p-2 rounded-lg hover:bg-rose-500/10 text-slate-400 hover:text-rose-500 transition-colors disabled:opacity-30"
+                      className="p-2 rounded-lg hover:bg-rose-500/10 text-muted hover:text-rose-500 transition-colors disabled:opacity-30"
                     >
                       <Icon icon="fluent:delete-24-regular" width="20" />
                     </button>

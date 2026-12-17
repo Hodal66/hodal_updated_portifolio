@@ -18,7 +18,8 @@ const Skills = () => {
           return (
             <div
               key={KEYS[i] || i}
-              className={`flex flex-col bg-surface/50 p-6 sm:p-8 ${i > 0 ? 'border-t border-line' : ''} ${i === 1 ? 'sm:border-t-0' : ''} ${i % 2 === 1 ? 'sm:border-l' : ''}`}
+              data-spotlight
+              className={`spotlight flex flex-col bg-surface/50 p-6 sm:p-8 ${i > 0 ? 'border-t border-line' : ''} ${i === 1 ? 'sm:border-t-0' : ''} ${i % 2 === 1 ? 'sm:border-l' : ''}`}
             >
               <div className="flex items-center gap-3">
                 <span className="grid size-9 place-items-center rounded-md border border-line-strong bg-raised text-accent">

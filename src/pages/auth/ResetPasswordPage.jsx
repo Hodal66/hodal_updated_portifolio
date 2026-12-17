@@ -74,26 +74,26 @@ const ResetPasswordPage = () => {
 
   const inputClass = `w-full pl-11 pr-11 py-3 rounded-xl outline-none transition-all ${
     isDark
-      ? 'bg-white/5 border border-white/10 text-white focus:border-primary-500'
-      : 'bg-slate-50 border border-slate-200 text-slate-900 focus:border-primary-500'
+      ? 'bg-surface border border-line text-white focus:border-accent'
+      : 'bg-raised/50 border border-line text-fg focus:border-accent'
   }`;
 
   if (success) {
     return (
       <div className="text-center">
-        <div className="w-20 h-20 rounded-2xl bg-emerald-500/10 flex items-center justify-center mx-auto mb-6 animate-bounce">
+        <div className="w-20 h-20 rounded-xl bg-emerald-500/10 flex items-center justify-center mx-auto mb-6 animate-bounce">
           <Icon icon="fluent:checkmark-circle-24-filled" width="48" className="text-emerald-500" />
         </div>
-        <h1 className={`text-2xl font-bold mb-3 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+        <h1 className={`text-2xl font-bold mb-3 ${isDark ? 'text-white' : 'text-fg'}`}>
           Password Reset! 🎉
         </h1>
-        <p className={`text-sm mb-6 ${isDark ? 'text-gray-400' : 'text-slate-600'}`}>
+        <p className={`text-sm mb-6 ${isDark ? 'text-muted' : 'text-muted'}`}>
           Your password has been reset successfully. Redirecting to login...
         </p>
         <div className="flex justify-center mb-4">
-          <div className="w-6 h-6 border-2 border-primary-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" />
         </div>
-        <Link to="/login" className="text-primary-500 hover:text-primary-400 font-medium text-sm">
+        <Link to="/login" className="text-accent hover:text-accent font-medium text-sm">
           Go to Login →
         </Link>
       </div>
@@ -104,18 +104,18 @@ const ResetPasswordPage = () => {
   if (!resetToken || !email) {
     return (
       <div className="text-center">
-        <div className="w-16 h-16 rounded-2xl bg-red-500/10 flex items-center justify-center mx-auto mb-6">
+        <div className="w-16 h-16 rounded-xl bg-red-500/10 flex items-center justify-center mx-auto mb-6">
           <Icon icon="fluent:warning-24-filled" width="36" className="text-red-500" />
         </div>
-        <h1 className={`text-2xl font-bold mb-3 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+        <h1 className={`text-2xl font-bold mb-3 ${isDark ? 'text-white' : 'text-fg'}`}>
           Invalid Reset Session
         </h1>
-        <p className={`text-sm mb-6 ${isDark ? 'text-gray-400' : 'text-slate-600'}`}>
+        <p className={`text-sm mb-6 ${isDark ? 'text-muted' : 'text-muted'}`}>
           Your password reset session is invalid or expired. Please start the process again.
         </p>
         <Link
           to="/forgot-password"
-          className="inline-block px-6 py-3 bg-gradient-to-r from-primary-500 to-cyan-500 rounded-xl text-white font-semibold shadow-lg transition-all hover:-translate-y-0.5"
+          className="inline-block px-6 py-3 bg-gradient-to-r from-accent to-accent-strong rounded-xl text-white font-semibold shadow-lg transition-all hover:-translate-y-0.5"
         >
           Start Over
         </Link>
@@ -129,13 +129,13 @@ const ResetPasswordPage = () => {
         <Link to="/" className="inline-block mb-6">
           <img src={logo} alt="Logo" className="h-12 w-auto mx-auto rounded-xl" />
         </Link>
-        <div className="w-16 h-16 rounded-2xl bg-primary-500/10 flex items-center justify-center mx-auto mb-6">
-          <Icon icon="fluent:lock-open-24-filled" width="36" className="text-primary-500" />
+        <div className="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-6">
+          <Icon icon="fluent:lock-open-24-filled" width="36" className="text-accent" />
         </div>
-        <h1 className={`text-2xl font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+        <h1 className={`text-2xl font-bold mb-2 ${isDark ? 'text-white' : 'text-fg'}`}>
           Set New Password
         </h1>
-        <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-slate-600'}`}>
+        <p className={`text-sm ${isDark ? 'text-muted' : 'text-muted'}`}>
           Create a strong new password for your account.
         </p>
       </div>
@@ -149,11 +149,11 @@ const ResetPasswordPage = () => {
         )}
 
         <div>
-          <label htmlFor="reset-password" className={`block text-sm font-medium mb-2 ${isDark ? 'text-gray-300' : 'text-slate-700'}`}>
+          <label htmlFor="reset-password" className={`block text-sm font-medium mb-2 ${isDark ? 'text-muted' : 'text-muted'}`}>
             New Password
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted">
               <Icon icon="fluent:lock-closed-24-regular" className="w-5 h-5" />
             </span>
             <input
@@ -170,7 +170,7 @@ const ResetPasswordPage = () => {
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               aria-label="Toggle password visibility"
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-muted hover:text-gray-600"
             >
               <Icon icon={showPassword ? 'fluent:eye-off-24-regular' : 'fluent:eye-24-regular'} className="w-5 h-5" />
             </button>
@@ -185,7 +185,7 @@ const ResetPasswordPage = () => {
                     className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
                       level <= passwordStrength.score
                         ? passwordStrength.color
-                        : isDark ? 'bg-white/10' : 'bg-slate-200'
+                        : isDark ? 'bg-raised' : 'bg-line'
                     }`}
                   />
                 ))}
@@ -202,11 +202,11 @@ const ResetPasswordPage = () => {
         </div>
 
         <div>
-          <label htmlFor="reset-confirm" className={`block text-sm font-medium mb-2 ${isDark ? 'text-gray-300' : 'text-slate-700'}`}>
+          <label htmlFor="reset-confirm" className={`block text-sm font-medium mb-2 ${isDark ? 'text-muted' : 'text-muted'}`}>
             Confirm New Password
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted">
               <Icon icon="fluent:lock-closed-key-24-regular" className="w-5 h-5" />
             </span>
             <input
@@ -237,7 +237,7 @@ const ResetPasswordPage = () => {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-3 bg-gradient-to-r from-primary-500 to-cyan-500 rounded-xl text-white font-semibold shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-300 transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-3 bg-gradient-to-r from-accent to-accent-strong rounded-xl text-white font-semibold shadow-lg shadow-accent/20 hover:shadow-accent/20 transition-all duration-300 transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? (
             <span className="flex items-center justify-center gap-2">
@@ -252,7 +252,7 @@ const ResetPasswordPage = () => {
       </form>
 
       <div className="mt-8 text-center">
-        <Link to="/login" className={`text-sm font-medium flex items-center justify-center gap-2 ${isDark ? 'text-gray-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'}`}>
+        <Link to="/login" className={`text-sm font-medium flex items-center justify-center gap-2 ${isDark ? 'text-muted hover:text-white' : 'text-muted hover:text-fg'}`}>
           <Icon icon="fluent:arrow-left-24-regular" className="w-4 h-4" />
           Back to Login
         </Link>

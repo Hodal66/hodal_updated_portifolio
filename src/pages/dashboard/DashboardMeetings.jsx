@@ -62,10 +62,10 @@ const DashboardMeetings = () => {
   const getStatusColor = (status) => {
     switch (status) {
       case 'active': return 'bg-green-500 text-white';
-      case 'scheduled': return 'bg-blue-500 text-white';
+      case 'scheduled': return 'bg-accent text-accent-ink';
       case 'completed': return 'bg-slate-400 text-white';
       case 'cancelled': return 'bg-red-500 text-white';
-      default: return 'bg-slate-200 text-slate-600';
+      default: return 'bg-line text-muted';
     }
   };
 
@@ -133,7 +133,7 @@ const DashboardMeetings = () => {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-full gap-4">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent" />
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-accent border-t-transparent" />
         <p className="font-bold opacity-50 uppercase tracking-widest text-[10px]">Loading meetings...</p>
       </div>
     );
@@ -143,29 +143,30 @@ const DashboardMeetings = () => {
     <div className="max-w-6xl mx-auto p-4 lg:p-10">
       <header className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-12">
         <div>
-          <h1 className={`text-5xl font-black tracking-tighter mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>Meetings</h1>
-          <p className="font-bold opacity-50 uppercase tracking-[0.2em] text-[10px]">Secure communication & collaboration</p>
+          <p className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle"><span className="h-px w-5 bg-accent" />Dashboard</p>
+          <h1 className={`text-[1.75rem] font-semibold leading-tight tracking-[-0.03em] sm:text-[2.125rem] mb-2 ${isDark ? 'text-white' : 'text-fg'}`}>Meetings</h1>
+          <p className="font-bold opacity-50 uppercase tracking-[0.14em] text-[10px]">Secure communication & collaboration</p>
         </div>
 
         <div className="flex items-center gap-4">
           {/* Schedule Button */}
           <button
             onClick={openScheduleModal}
-            className="flex items-center gap-2 px-6 py-3 bg-blue-500 text-white rounded-2xl font-bold text-xs uppercase tracking-widest shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:bg-blue-600 transition-all"
+            className="flex items-center gap-2 px-6 py-3 bg-accent text-accent-ink rounded-xl font-bold text-xs uppercase tracking-widest shadow-lg shadow-accent/20 hover:shadow-accent/20 hover:bg-accent-strong transition-all"
           >
             <Icon icon="fluent:calendar-add-24-filled" width="18" />
             Schedule
           </button>
 
-          <div className={`p-1 rounded-2xl flex gap-1 ${isDark ? 'bg-white/5' : 'bg-slate-100 shadow-inner'}`}>
+          <div className={`p-1 rounded-xl flex gap-1 ${isDark ? 'bg-surface' : 'bg-raised shadow-inner'}`}>
             {['scheduled', 'completed', 'cancelled'].map(f => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`px-5 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${
+                className={`px-5 py-2.5 rounded-xl text-[10px] font-semibold uppercase tracking-widest transition-all ${
                   filter === f
-                    ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
-                    : isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-accent text-accent-ink shadow-lg shadow-accent/20'
+                    : isDark ? 'text-muted hover:text-white' : 'text-muted hover:text-fg'
                 }`}
               >
                 {f}
@@ -176,14 +177,14 @@ const DashboardMeetings = () => {
       </header>
 
       {filteredMeetings.length === 0 ? (
-        <div className={`p-20 border-[3px] border-dashed rounded-[3rem] text-center flex flex-col items-center gap-6 transition-all ${
-           isDark ? 'border-white/5 bg-white/2' : 'border-slate-100 bg-slate-50'
+        <div className={`p-20 border-[3px] border-dashed rounded-xl text-center flex flex-col items-center gap-6 transition-all ${
+           isDark ? 'border-line bg-white/2' : 'border-line bg-raised/50'
         }`}>
-           <div className={`w-24 h-24 rounded-full flex items-center justify-center ${isDark ? 'bg-white/5' : 'bg-white shadow-xl'}`}>
+           <div className={`w-24 h-24 rounded-full flex items-center justify-center ${isDark ? 'bg-surface' : 'bg-surface shadow-xl'}`}>
               <Icon icon="fluent:calendar-cancel-24-filled" width="40" className="opacity-20" />
            </div>
            <div>
-              <h3 className={`text-2xl font-black mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>No {filter} meetings</h3>
+              <h3 className={`text-2xl font-semibold mb-2 ${isDark ? 'text-white' : 'text-fg'}`}>No {filter} meetings</h3>
               <p className="max-w-xs mx-auto text-sm font-medium opacity-50 leading-relaxed">
                 {filter === 'scheduled'
                   ? 'No upcoming meetings. Click "Schedule" to create one.'
@@ -201,18 +202,18 @@ const DashboardMeetings = () => {
                 initial={{ opacity: 0, scale: 0.9, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                className={`group relative p-8 rounded-[2.5rem] border shadow-xl transition-all hover:shadow-2xl hover:scale-[1.02] ${
-                  isDark ? 'bg-slate-900 border-white/10 hover:bg-slate-800' : 'bg-white border-slate-100 hover:border-blue-500/20 shadow-slate-200'
+                className={`group relative p-8 rounded-xl border shadow-xl transition-all hover:shadow-2xl hover:scale-[1.02] ${
+                  isDark ? 'bg-ink border-line hover:bg-surface' : 'bg-surface border-line hover:border-accent/20 shadow-black/5'
                 }`}
               >
                 <div className="flex justify-between items-start mb-6">
-                   <div className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest ${getStatusColor(meeting.status)} shadow-lg`}>
+                   <div className={`px-4 py-1.5 rounded-md text-[10px] font-semibold uppercase tracking-widest ${getStatusColor(meeting.status)} shadow-lg`}>
                       {meeting.status}
                    </div>
                    <div className="flex -space-x-3">
                       {meeting.participants?.map((p, idx) => (
-                         <div key={idx} className={`w-8 h-8 rounded-xl border-2 flex items-center justify-center text-[10px] font-black shadow-lg ${
-                            isDark ? 'bg-slate-800 border-slate-950' : 'bg-slate-100 border-white text-blue-500'
+                         <div key={idx} className={`w-8 h-8 rounded-xl border-2 flex items-center justify-center text-[10px] font-semibold shadow-lg ${
+                            isDark ? 'bg-surface border-slate-950' : 'bg-raised border-white text-accent'
                          }`} title={p.name}>
                             {p.name?.[0]}
                          </div>
@@ -220,7 +221,7 @@ const DashboardMeetings = () => {
                    </div>
                 </div>
 
-                <h3 className={`text-xl font-black mb-3 line-clamp-2 leading-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                <h3 className={`text-xl font-semibold mb-3 line-clamp-2 leading-tight ${isDark ? 'text-white' : 'text-fg'}`}>
                   {meeting.title}
                 </h3>
                 
@@ -228,18 +229,18 @@ const DashboardMeetings = () => {
                   {meeting.description || 'Scheduled meeting session.'}
                 </p>
 
-                <div className={`p-5 rounded-3xl mb-8 flex flex-col gap-3 ${isDark ? 'bg-white/5' : 'bg-slate-50'}`}>
+                <div className={`p-5 rounded-xl mb-8 flex flex-col gap-3 ${isDark ? 'bg-surface' : 'bg-raised/50'}`}>
                    <div className="flex items-center gap-3">
-                      <Icon icon="fluent:calendar-24-regular" width="20" className="text-blue-500" />
-                      <span className="text-xs font-black uppercase tracking-wider">{new Date(meeting.startTime).toLocaleDateString()}</span>
+                      <Icon icon="fluent:calendar-24-regular" width="20" className="text-accent" />
+                      <span className="text-xs font-semibold uppercase tracking-wider">{new Date(meeting.startTime).toLocaleDateString()}</span>
                    </div>
                    <div className="flex items-center gap-3">
-                      <Icon icon="fluent:clock-24-regular" width="20" className="text-blue-500" />
-                      <span className="text-xs font-black uppercase tracking-wider">{new Date(meeting.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                      <Icon icon="fluent:clock-24-regular" width="20" className="text-accent" />
+                      <span className="text-xs font-semibold uppercase tracking-wider">{new Date(meeting.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                    </div>
                    <div className="flex items-center gap-3">
-                      <Icon icon="fluent:people-24-regular" width="20" className="text-blue-500" />
-                      <span className="text-xs font-black uppercase tracking-wider">{(meeting.participants?.length || 0) + 1} participants</span>
+                      <Icon icon="fluent:people-24-regular" width="20" className="text-accent" />
+                      <span className="text-xs font-semibold uppercase tracking-wider">{(meeting.participants?.length || 0) + 1} participants</span>
                    </div>
                 </div>
 
@@ -248,15 +249,15 @@ const DashboardMeetings = () => {
                       <>
                         <button
                           onClick={() => handleJoinMeeting(meeting)}
-                          className="flex-1 bg-blue-500 text-white py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest text-center shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:bg-blue-600 transition-all flex items-center justify-center gap-2"
+                          className="flex-1 bg-accent text-accent-ink py-3.5 rounded-xl font-semibold text-xs uppercase tracking-widest text-center shadow-lg shadow-accent/20 hover:shadow-accent/20 hover:bg-accent-strong transition-all flex items-center justify-center gap-2"
                         >
                           <Icon icon="fluent:video-24-filled" width="18" />
                           Join Meeting
                         </button>
                         <button
                           onClick={() => handleUpdateStatus(meeting._id, 'cancelled')}
-                          className={`p-3.5 rounded-2xl border transition-all ${
-                            isDark ? 'border-white/10 text-red-400 hover:bg-red-400/10' : 'border-slate-200 text-slate-400 hover:bg-red-50/50 hover:text-red-500 hover:border-red-500/20'
+                          className={`p-3.5 rounded-xl border transition-all ${
+                            isDark ? 'border-line text-red-400 hover:bg-red-400/10' : 'border-line text-muted hover:bg-red-50/50 hover:text-red-500 hover:border-red-500/20'
                           }`}
                           title="Cancel Meeting"
                         >
@@ -266,7 +267,7 @@ const DashboardMeetings = () => {
                    ) : (
                       <button
                          disabled
-                         className={`w-full py-3.5 rounded-2xl font-black text-[10px] uppercase tracking-widest opacity-30 cursor-not-allowed ${isDark ? 'bg-white/10 text-white' : 'bg-slate-200 text-slate-500'}`}
+                         className={`w-full py-3.5 rounded-xl font-semibold text-[10px] uppercase tracking-widest opacity-30 cursor-not-allowed ${isDark ? 'bg-raised text-white' : 'bg-line text-subtle'}`}
                       >
                          {meeting.status === 'completed' ? 'Meeting Completed' : 'Meeting Cancelled'}
                       </button>
@@ -294,30 +295,30 @@ const DashboardMeetings = () => {
               initial={{ scale: 0.9, y: 40 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 40 }}
-              className={`relative w-full max-w-lg max-h-[90vh] overflow-auto rounded-[2rem] border shadow-2xl p-8 ${
-                isDark ? 'bg-slate-900 border-white/10' : 'bg-white border-slate-200'
+              className={`relative w-full max-w-lg max-h-[90vh] overflow-auto rounded-xl border shadow-2xl p-8 ${
+                isDark ? 'bg-ink border-line' : 'bg-surface border-line'
               }`}
             >
               <div className="flex items-center justify-between mb-8">
                 <div>
-                  <h2 className={`text-2xl font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>Schedule Meeting</h2>
+                  <h2 className={`text-2xl font-semibold ${isDark ? 'text-white' : 'text-fg'}`}>Schedule Meeting</h2>
                   <p className="text-xs font-bold opacity-40 uppercase tracking-widest mt-1">Create a new meeting room</p>
                 </div>
-                <button onClick={() => setShowScheduleModal(false)} className="p-2 rounded-xl bg-white/5 hover:bg-white/10 transition-all">
-                  <Icon icon="fluent:dismiss-24-filled" width="20" className={isDark ? 'text-white/50' : 'text-slate-400'} />
+                <button onClick={() => setShowScheduleModal(false)} className="p-2 rounded-xl bg-surface hover:bg-raised transition-all">
+                  <Icon icon="fluent:dismiss-24-filled" width="20" className={isDark ? 'text-white/50' : 'text-muted'} />
                 </button>
               </div>
 
               <form onSubmit={handleScheduleSubmit} className="space-y-5">
                 {scheduleError && (
-                  <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-bold">
+                  <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-bold">
                     {scheduleError}
                   </div>
                 )}
 
                 {/* Title */}
                 <div>
-                  <label className={`block text-xs font-black uppercase tracking-widest mb-2 ${isDark ? 'text-white/50' : 'text-slate-500'}`}>
+                  <label className={`block text-xs font-semibold uppercase tracking-widest mb-2 ${isDark ? 'text-white/50' : 'text-subtle'}`}>
                     Meeting Title *
                   </label>
                   <input
@@ -325,8 +326,8 @@ const DashboardMeetings = () => {
                     value={scheduleForm.title}
                     onChange={e => setScheduleForm({ ...scheduleForm, title: e.target.value })}
                     placeholder="e.g. Sprint Review"
-                    className={`w-full px-5 py-3.5 rounded-2xl border text-sm font-medium outline-none transition-all ${
-                      isDark ? 'bg-white/5 border-white/10 text-white placeholder-white/20 focus:border-blue-500/50' : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                    className={`w-full px-5 py-3.5 rounded-xl border text-sm font-medium outline-none transition-all ${
+                      isDark ? 'bg-surface border-line text-white placeholder-subtle focus:border-accent/50' : 'bg-raised/50 border-line text-fg placeholder-subtle focus:border-accent'
                     }`}
                     required
                   />
@@ -334,7 +335,7 @@ const DashboardMeetings = () => {
 
                 {/* Description */}
                 <div>
-                  <label className={`block text-xs font-black uppercase tracking-widest mb-2 ${isDark ? 'text-white/50' : 'text-slate-500'}`}>
+                  <label className={`block text-xs font-semibold uppercase tracking-widest mb-2 ${isDark ? 'text-white/50' : 'text-subtle'}`}>
                     Description
                   </label>
                   <textarea
@@ -342,8 +343,8 @@ const DashboardMeetings = () => {
                     onChange={e => setScheduleForm({ ...scheduleForm, description: e.target.value })}
                     placeholder="Meeting agenda or notes..."
                     rows={3}
-                    className={`w-full px-5 py-3.5 rounded-2xl border text-sm font-medium outline-none resize-none transition-all ${
-                      isDark ? 'bg-white/5 border-white/10 text-white placeholder-white/20 focus:border-blue-500/50' : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                    className={`w-full px-5 py-3.5 rounded-xl border text-sm font-medium outline-none resize-none transition-all ${
+                      isDark ? 'bg-surface border-line text-white placeholder-subtle focus:border-accent/50' : 'bg-raised/50 border-line text-fg placeholder-subtle focus:border-accent'
                     }`}
                   />
                 </div>
@@ -351,29 +352,29 @@ const DashboardMeetings = () => {
                 {/* Date/Time */}
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className={`block text-xs font-black uppercase tracking-widest mb-2 ${isDark ? 'text-white/50' : 'text-slate-500'}`}>
+                    <label className={`block text-xs font-semibold uppercase tracking-widest mb-2 ${isDark ? 'text-white/50' : 'text-subtle'}`}>
                       Start Time *
                     </label>
                     <input
                       type="datetime-local"
                       value={scheduleForm.startTime}
                       onChange={e => setScheduleForm({ ...scheduleForm, startTime: e.target.value })}
-                      className={`w-full px-4 py-3.5 rounded-2xl border text-sm font-medium outline-none transition-all ${
-                        isDark ? 'bg-white/5 border-white/10 text-white focus:border-blue-500/50' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-blue-500'
+                      className={`w-full px-4 py-3.5 rounded-xl border text-sm font-medium outline-none transition-all ${
+                        isDark ? 'bg-surface border-line text-white focus:border-accent/50' : 'bg-raised/50 border-line text-fg focus:border-accent'
                       }`}
                       required
                     />
                   </div>
                   <div>
-                    <label className={`block text-xs font-black uppercase tracking-widest mb-2 ${isDark ? 'text-white/50' : 'text-slate-500'}`}>
+                    <label className={`block text-xs font-semibold uppercase tracking-widest mb-2 ${isDark ? 'text-white/50' : 'text-subtle'}`}>
                       End Time *
                     </label>
                     <input
                       type="datetime-local"
                       value={scheduleForm.endTime}
                       onChange={e => setScheduleForm({ ...scheduleForm, endTime: e.target.value })}
-                      className={`w-full px-4 py-3.5 rounded-2xl border text-sm font-medium outline-none transition-all ${
-                        isDark ? 'bg-white/5 border-white/10 text-white focus:border-blue-500/50' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-blue-500'
+                      className={`w-full px-4 py-3.5 rounded-xl border text-sm font-medium outline-none transition-all ${
+                        isDark ? 'bg-surface border-line text-white focus:border-accent/50' : 'bg-raised/50 border-line text-fg focus:border-accent'
                       }`}
                       required
                     />
@@ -382,7 +383,7 @@ const DashboardMeetings = () => {
 
                 {/* Invite Participants */}
                 <div>
-                  <label className={`block text-xs font-black uppercase tracking-widest mb-2 ${isDark ? 'text-white/50' : 'text-slate-500'}`}>
+                  <label className={`block text-xs font-semibold uppercase tracking-widest mb-2 ${isDark ? 'text-white/50' : 'text-subtle'}`}>
                     Invite Participants ({scheduleForm.participants.length} selected)
                   </label>
                   <input
@@ -390,8 +391,8 @@ const DashboardMeetings = () => {
                     value={userSearch}
                     onChange={e => setUserSearch(e.target.value)}
                     placeholder="Search users..."
-                    className={`w-full px-5 py-3 rounded-2xl border text-sm font-medium outline-none mb-3 transition-all ${
-                      isDark ? 'bg-white/5 border-white/10 text-white placeholder-white/20 focus:border-blue-500/50' : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-blue-500'
+                    className={`w-full px-5 py-3 rounded-xl border text-sm font-medium outline-none mb-3 transition-all ${
+                      isDark ? 'bg-surface border-line text-white placeholder-subtle focus:border-accent/50' : 'bg-raised/50 border-line text-fg placeholder-subtle focus:border-accent'
                     }`}
                   />
                   <div className="max-h-40 overflow-y-auto space-y-1.5 custom-scrollbar">
@@ -402,14 +403,14 @@ const DashboardMeetings = () => {
                         onClick={() => toggleParticipant(u._id)}
                         className={`w-full flex items-center gap-3 p-3 rounded-xl transition-all ${
                           scheduleForm.participants.includes(u._id)
-                            ? 'bg-blue-500/20 border border-blue-500/30'
-                            : isDark ? 'bg-white/5 hover:bg-white/8 border border-transparent' : 'bg-slate-50 hover:bg-slate-100 border border-transparent'
+                            ? 'bg-accent/20 border border-accent/30'
+                            : isDark ? 'bg-surface hover:bg-white/8 border border-transparent' : 'bg-raised/50 hover:bg-raised border border-transparent'
                         }`}
                       >
-                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black ${
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-semibold ${
                           scheduleForm.participants.includes(u._id)
-                            ? 'bg-blue-500 text-white'
-                            : isDark ? 'bg-white/10 text-white/60' : 'bg-slate-200 text-slate-600'
+                            ? 'bg-accent text-accent-ink'
+                            : isDark ? 'bg-raised text-white/60' : 'bg-line text-muted'
                         }`}>
                           {scheduleForm.participants.includes(u._id) ? (
                             <Icon icon="fluent:checkmark-24-filled" width="16" />
@@ -418,8 +419,8 @@ const DashboardMeetings = () => {
                           )}
                         </div>
                         <div className="text-left flex-1 min-w-0">
-                          <p className={`text-sm font-bold truncate ${isDark ? 'text-white' : 'text-slate-900'}`}>{u.name}</p>
-                          <p className={`text-[10px] truncate ${isDark ? 'text-white/40' : 'text-slate-500'}`}>{u.email}</p>
+                          <p className={`text-sm font-bold truncate ${isDark ? 'text-white' : 'text-fg'}`}>{u.name}</p>
+                          <p className={`text-[10px] truncate ${isDark ? 'text-white/40' : 'text-subtle'}`}>{u.email}</p>
                         </div>
                       </button>
                     ))}
@@ -433,7 +434,7 @@ const DashboardMeetings = () => {
                 <button
                   type="submit"
                   disabled={scheduleLoading}
-                  className="w-full py-4 bg-blue-500 text-white rounded-2xl font-black text-sm uppercase tracking-widest shadow-lg shadow-blue-500/30 hover:bg-blue-600 hover:shadow-blue-500/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-3"
+                  className="w-full py-4 bg-accent text-accent-ink rounded-xl font-semibold text-sm uppercase tracking-widest shadow-lg shadow-accent/20 hover:bg-accent-strong hover:shadow-accent/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-3"
                 >
                   {scheduleLoading ? (
                     <>

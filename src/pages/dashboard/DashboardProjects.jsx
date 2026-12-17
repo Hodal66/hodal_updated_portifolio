@@ -29,7 +29,7 @@ const ProjectEditor = ({ project, onSave, onCancel }) => {
       duration: '', status: 'live', role: '', team: 'Solitary',
       description: '', overview: '', challenge: '', solution: '',
       image: 'https://res.cloudinary.com/dqd87p5cz/image/upload/v1774208280/TimtomAviation_sx1mrm.png', 
-      gradient: 'from-primary-600 to-cyan-600',
+      gradient: 'from-accent-strong to-cyan-600',
       featured: false, order: 0,
       tech: [], tags: [],
       links: { github: '', live: '', demo: '', docs: '', company: '' },
@@ -168,25 +168,25 @@ const ProjectEditor = ({ project, onSave, onCancel }) => {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}
-      className={`rounded-[2.5rem] overflow-hidden border ${isDark ? 'bg-slate-950/40 border-white/10' : 'bg-white border-slate-200'} shadow-2xl`}
+      className={`rounded-xl overflow-hidden border ${isDark ? 'bg-slate-950/40 border-line' : 'bg-surface border-line'} shadow-2xl`}
     >
       <div className="flex flex-col h-full min-h-[70vh]">
         {/* Editor Ribbon */}
-        <div className="px-8 py-6 border-b border-inherit flex items-center justify-between bg-primary-500/5">
+        <div className="px-8 py-6 border-b border-inherit flex items-center justify-between bg-accent/5">
           <div className="flex items-center gap-4">
-            <button onClick={onCancel} className={`p-2 rounded-xl hover:bg-white/10 transition-colors ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            <button onClick={onCancel} className={`p-2 rounded-xl hover:bg-raised transition-colors ${isDark ? 'text-muted' : 'text-subtle'}`}>
               <Icon icon="fluent:chevron-left-24-filled" width="24" />
             </button>
             <div>
-              <h2 className={`text-2xl font-black ${isDark ? 'text-white' : 'text-slate-900'}`}>{project ? 'Refine Project' : 'Initiate New Project'}</h2>
-              <p className={`text-[10px] font-black uppercase tracking-[0.2em] ${isDark ? 'text-primary-500' : 'text-primary-600'}`}>HodalTech CMS Active Session</p>
+              <h2 className={`text-2xl font-semibold ${isDark ? 'text-white' : 'text-fg'}`}>{project ? 'Refine Project' : 'Initiate New Project'}</h2>
+              <p className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${isDark ? 'text-accent' : 'text-accent'}`}>HodalTech CMS Active Session</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
-             <button onClick={onCancel} className={`px-4 py-2 rounded-xl text-xs font-bold ${isDark ? 'text-slate-400 hover:bg-white/5' : 'text-slate-500 hover:bg-slate-50'}`}>Cancel</button>
+             <button onClick={onCancel} className={`px-4 py-2 rounded-xl text-xs font-bold ${isDark ? 'text-muted hover:bg-surface' : 'text-subtle hover:bg-raised/50'}`}>Cancel</button>
              <button 
                 type="submit" form="project-editor-form" disabled={loading}
-                className="px-6 py-2.5 bg-primary-500 text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-primary-500/20 hover:scale-105 active:scale-95 transition-all"
+                className="px-6 py-2.5 bg-accent text-accent-ink rounded-xl text-xs font-semibold uppercase tracking-widest shadow-lg shadow-accent/20 hover:scale-105 active:scale-95 transition-all"
              >
                 {loading ? 'Propagating...' : (project ? 'Commit' : 'Initialize')}
              </button>
@@ -194,19 +194,19 @@ const ProjectEditor = ({ project, onSave, onCancel }) => {
         </div>
 
         {errors.message && (
-            <div className="mx-8 mt-6 p-4 bg-rose-500/10 border border-rose-500/20 rounded-2xl text-rose-500 text-xs font-bold animate-shake">
+            <div className="mx-8 mt-6 p-4 bg-rose-500/10 border border-rose-500/20 rounded-xl text-rose-500 text-xs font-bold animate-shake">
                ⚠️ Integrity Error: {errors.message}
             </div>
         )}
 
         <div className="flex flex-1 flex-col md:flex-row divide-x divide-inherit min-h-[600px]">
           {/* Navigation Tabs */}
-          <div className={`w-full md:w-64 p-4 flex md:flex-col gap-2 overflow-x-auto ${isDark ? 'bg-black/20' : 'bg-slate-50/50'}`}>
+          <div className={`w-full md:w-64 p-4 flex md:flex-col gap-2 overflow-x-auto ${isDark ? 'bg-black/20' : 'bg-raised/40'}`}>
             {tabs.map(tab => (
               <button
                 key={tab.id} onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all ${
-                  activeTab === tab.id ? 'bg-primary-500 text-white shadow-xl translate-x-1' : isDark ? 'text-slate-400 hover:bg-white/5' : 'text-slate-500 hover:bg-white shadow-sm'
+                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-[10px] font-semibold uppercase tracking-widest transition-all ${
+                  activeTab === tab.id ? 'bg-accent text-accent-ink shadow-xl translate-x-1' : isDark ? 'text-muted hover:bg-surface' : 'text-subtle hover:bg-surface shadow-sm'
                 }`}
               >
                 <Icon icon={tab.icon} width="18" />
@@ -233,12 +233,12 @@ const ProjectEditor = ({ project, onSave, onCancel }) => {
                            <Field label="Team" name="team" value={form.team} onChange={handleChange} />
                            <Field label="Rank Order" type="number" name="order" value={form.order} onChange={handleChange} />
                         </div>
-                        <div className="col-span-2 p-6 rounded-3xl bg-primary-500/5 border border-primary-500/10 flex items-center justify-between">
+                        <div className="col-span-2 p-6 rounded-xl bg-accent/5 border border-accent/10 flex items-center justify-between">
                             <div>
-                               <p className="font-black text-[10px] uppercase text-primary-500 mb-1">Feature Profile</p>
+                               <p className="font-semibold text-[10px] uppercase text-accent mb-1">Feature Profile</p>
                                <p className="text-xs opacity-60 font-medium">Prioritize this project on the homepage frontline.</p>
                             </div>
-                            <input type="checkbox" name="featured" checked={form.featured} onChange={handleChange} className="w-6 h-6 rounded-lg text-primary-500 border-inherit outline-none focus:ring-primary-500" />
+                            <input type="checkbox" name="featured" checked={form.featured} onChange={handleChange} className="w-6 h-6 rounded-lg text-accent border-inherit outline-none focus:ring-accent" />
                         </div>
                      </div>
                    )}
@@ -253,15 +253,15 @@ const ProjectEditor = ({ project, onSave, onCancel }) => {
                         </div>
                         
                         <div className="space-y-6">
-                           <div className="flex items-center justify-between bg-primary-500/5 p-4 rounded-2xl">
-                              <h4 className="text-[10px] font-black uppercase tracking-widest text-primary-500">Value Features</h4>
-                              <button type="button" onClick={() => addArrayItem('features', { title: '', description: '' })} className="flex items-center gap-2 px-3 py-1.5 bg-primary-500 text-white rounded-lg text-[9px] font-black uppercase"><Icon icon="fluent:add-24-filled" /> Add Feature</button>
+                           <div className="flex items-center justify-between bg-accent/5 p-4 rounded-xl">
+                              <h4 className="text-[10px] font-semibold uppercase tracking-widest text-accent">Value Features</h4>
+                              <button type="button" onClick={() => addArrayItem('features', { title: '', description: '' })} className="flex items-center gap-2 px-3 py-1.5 bg-accent text-accent-ink rounded-lg text-[9px] font-semibold uppercase"><Icon icon="fluent:add-24-filled" /> Add Feature</button>
                            </div>
                            <div className="grid gap-4">
                               {form.features.map((f, i) => (
-                                 <div key={i} className="group flex gap-4 p-5 rounded-3xl bg-white/5 border border-white/5 hover:border-primary-500/20 transition-all">
+                                 <div key={i} className="group flex gap-4 p-5 rounded-xl bg-surface border border-line hover:border-accent/20 transition-all">
                                     <div className="flex-1 space-y-3">
-                                       <input className="w-full bg-transparent border-b border-white/10 py-2 outline-none text-sm font-black" placeholder="Feature Title" value={f.title} onChange={e => handleArrayChange('features', i, 'title', e.target.value)} />
+                                       <input className="w-full bg-transparent border-b border-line py-2 outline-none text-sm font-semibold" placeholder="Feature Title" value={f.title} onChange={e => handleArrayChange('features', i, 'title', e.target.value)} />
                                        <textarea className="w-full bg-transparent outline-none text-xs opacity-60 leading-relaxed" placeholder="Detailed description..." rows={2} value={f.description} onChange={e => handleArrayChange('features', i, 'description', e.target.value)} />
                                     </div>
                                     <button type="button" onClick={() => removeArrayItem('features', i)} className="text-rose-500 opacity-0 group-hover:opacity-100 transition-opacity"><Icon icon="fluent:delete-24-regular" width="18" /></button>
@@ -284,13 +284,13 @@ const ProjectEditor = ({ project, onSave, onCancel }) => {
 
                         {/* Architecture Layers */}
                         <div className="space-y-6">
-                           <div className="flex items-center justify-between bg-primary-500/5 p-4 rounded-2xl">
-                              <h4 className="text-[10px] font-black uppercase tracking-widest text-primary-500">Architecture Layers</h4>
-                              <button type="button" onClick={() => addArrayItem('architecture', { layer: '', tech: '' })} className="flex items-center gap-2 px-3 py-1.5 bg-primary-500 text-white rounded-lg text-[9px] font-black uppercase"><Icon icon="fluent:add-24-filled" /> Add Layer</button>
+                           <div className="flex items-center justify-between bg-accent/5 p-4 rounded-xl">
+                              <h4 className="text-[10px] font-semibold uppercase tracking-widest text-accent">Architecture Layers</h4>
+                              <button type="button" onClick={() => addArrayItem('architecture', { layer: '', tech: '' })} className="flex items-center gap-2 px-3 py-1.5 bg-accent text-accent-ink rounded-lg text-[9px] font-semibold uppercase"><Icon icon="fluent:add-24-filled" /> Add Layer</button>
                            </div>
                            <div className="grid gap-3">
                               {form.architecture.map((a, i) => (
-                                 <div key={i} className="flex gap-4 items-center bg-white/5 p-3 rounded-2xl border border-white/5">
+                                 <div key={i} className="flex gap-4 items-center bg-surface p-3 rounded-xl border border-line">
                                     <input className="flex-1 p-3 rounded-xl bg-black/20 outline-none text-xs font-bold" placeholder="Layer (e.g. Engine)" value={a.layer} onChange={e => handleArrayChange('architecture', i, 'layer', e.target.value)} />
                                     <input className="flex-1 p-3 rounded-xl bg-black/20 outline-none text-xs font-bold" placeholder="Tech Blueprint" value={a.tech} onChange={e => handleArrayChange('architecture', i, 'tech', e.target.value)} />
                                     <button type="button" onClick={() => removeArrayItem('architecture', i)} className="text-rose-500 p-2"><Icon icon="fluent:delete-24-regular" /></button>
@@ -301,13 +301,13 @@ const ProjectEditor = ({ project, onSave, onCancel }) => {
 
                         {/* Performance Metrics */}
                         <div className="space-y-6">
-                           <div className="flex items-center justify-between bg-emerald-500/5 p-4 rounded-2xl">
-                              <h4 className="text-[10px] font-black uppercase tracking-widest text-emerald-500">Success Metrics</h4>
-                              <button type="button" onClick={() => addArrayItem('metrics', { label: '', value: '' })} className="flex items-center gap-2 px-3 py-1.5 bg-emerald-500 text-white rounded-lg text-[9px] font-black uppercase"><Icon icon="fluent:add-24-filled" /> Add Metric</button>
+                           <div className="flex items-center justify-between bg-emerald-500/5 p-4 rounded-xl">
+                              <h4 className="text-[10px] font-semibold uppercase tracking-widest text-emerald-500">Success Metrics</h4>
+                              <button type="button" onClick={() => addArrayItem('metrics', { label: '', value: '' })} className="flex items-center gap-2 px-3 py-1.5 bg-emerald-500 text-white rounded-lg text-[9px] font-semibold uppercase"><Icon icon="fluent:add-24-filled" /> Add Metric</button>
                            </div>
                            <div className="grid gap-3">
                               {form.metrics.map((m, i) => (
-                                 <div key={i} className="flex gap-4 items-center bg-emerald-500/5 p-3 rounded-2xl border border-emerald-500/10">
+                                 <div key={i} className="flex gap-4 items-center bg-emerald-500/5 p-3 rounded-xl border border-emerald-500/10">
                                     <input className="flex-1 p-3 rounded-xl bg-black/20 outline-none text-xs font-bold" placeholder="Metric Label (e.g. Speed)" value={m.label} onChange={e => handleArrayChange('metrics', i, 'label', e.target.value)} />
                                     <input className="flex-1 p-3 rounded-xl bg-black/20 outline-none text-xs font-bold" placeholder="Value (e.g. 150ms)" value={m.value} onChange={e => handleArrayChange('metrics', i, 'value', e.target.value)} />
                                     <button type="button" onClick={() => removeArrayItem('metrics', i)} className="text-rose-500 p-2"><Icon icon="fluent:delete-24-regular" /></button>
@@ -320,11 +320,11 @@ const ProjectEditor = ({ project, onSave, onCancel }) => {
 
                    {activeTab === 'media' && (
                      <div className="space-y-10">
-                        <div className="p-16 border-4 border-dashed border-primary-500/20 rounded-[3rem] text-center bg-primary-500/5 hover:bg-primary-500/10 transition-all group relative">
+                        <div className="p-16 border-4 border-dashed border-accent/20 rounded-xl text-center bg-accent/5 hover:bg-accent/10 transition-all group relative">
                            <input type="file" className="absolute inset-0 opacity-0 cursor-pointer" onChange={handleFileUpload} disabled={uploading || !project?._id} />
                            <div className="relative z-10">
-                              <Icon icon="fluent:cloud-arrow-up-24-filled" width="60" className="mx-auto text-primary-500 mb-4 group-hover:-translate-y-2 transition-transform" />
-                              <p className="font-black text-primary-500 uppercase tracking-[0.2em] text-sm mb-2">{uploading ? 'Synching with Cloudinary...' : 'Ingest New Visuals'}</p>
+                              <Icon icon="fluent:cloud-arrow-up-24-filled" width="60" className="mx-auto text-accent mb-4 group-hover:-translate-y-2 transition-transform" />
+                              <p className="font-semibold text-accent uppercase tracking-[0.14em] text-sm mb-2">{uploading ? 'Synching with Cloudinary...' : 'Ingest New Visuals'}</p>
                               <p className="max-w-xs mx-auto text-[10px] opacity-40 font-bold uppercase leading-relaxed">
                                  {project?._id ? 'Click or drop to propagate images to the content delivery network.' : 'Identity sync required. Save project details first to enable media propagation.'}
                               </p>
@@ -333,18 +333,18 @@ const ProjectEditor = ({ project, onSave, onCancel }) => {
 
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
                            {form.images.map((img, i) => (
-                              <div key={i} className={`relative group aspect-video rounded-[2.5rem] overflow-hidden border shadow-lg ${img.isFeatured ? 'border-primary-500 ring-4 ring-primary-500/20' : 'border-white/10'}`}>
+                              <div key={i} className={`relative group aspect-video rounded-xl overflow-hidden border shadow-lg ${img.isFeatured ? 'border-accent ring-4 ring-accent/20' : 'border-line'}`}>
                                  <img src={img.url} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Vault Asset" />
                                  <div className="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
-                                    <button type="button" onClick={() => handleSetFeatured(img.publicId)} className={`p-3 rounded-2xl ${img.isFeatured ? 'bg-primary-500' : 'bg-white/10 hover:bg-white/20'} text-white transition-all`} title="Define Core Visual">
+                                    <button type="button" onClick={() => handleSetFeatured(img.publicId)} className={`p-3 rounded-xl ${img.isFeatured ? 'bg-accent' : 'bg-raised hover:bg-raised'} text-white transition-all`} title="Define Core Visual">
                                        <Icon icon="fluent:star-24-filled" width="20" />
                                     </button>
-                                    <button type="button" onClick={() => handleDeleteImage(img.publicId)} className="p-3 rounded-2xl bg-rose-500/90 hover:bg-rose-600 text-white transition-all" title="Execute Removal">
+                                    <button type="button" onClick={() => handleDeleteImage(img.publicId)} className="p-3 rounded-xl bg-rose-500/90 hover:bg-rose-600 text-white transition-all" title="Execute Removal">
                                        <Icon icon="fluent:delete-24-filled" width="20" />
                                     </button>
                                  </div>
                                  {img.isFeatured && (
-                                    <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 bg-primary-500 rounded-full text-[8px] font-black uppercase text-white">
+                                    <div className="absolute top-4 left-4 flex items-center gap-2 px-3 py-1 bg-accent rounded-md text-[8px] font-semibold uppercase text-accent-ink">
                                        <Icon icon="fluent:star-24-filled" /> Core Visual
                                     </div>
                                  )}
@@ -356,7 +356,7 @@ const ProjectEditor = ({ project, onSave, onCancel }) => {
 
                    {activeTab === 'trans' && (
                      <div className="space-y-12">
-                        <SectionHeader title="French Translation Layer" color="text-primary-500" />
+                        <SectionHeader title="French Translation Layer" color="text-accent" />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                            <Field label="Titre (FR)" name="titleFr" value={form.titleFr} onChange={handleChange} />
                            <Field label="Sous-titre (FR)" name="subtitleFr" value={form.subtitleFr} onChange={handleChange} />
@@ -435,14 +435,15 @@ const DashboardProjects = () => {
             {/* Header Area */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                <div>
-                  <h1 className={`text-5xl font-black tracking-tighter mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>Master Project Vault</h1>
-                  <p className={`text-sm font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                  <p className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-subtle"><span className="h-px w-5 bg-accent" />Dashboard</p>
+                  <h1 className={`text-[1.75rem] font-semibold leading-tight tracking-[-0.03em] sm:text-[2.125rem] mb-2 ${isDark ? 'text-white' : 'text-fg'}`}>Master Project Vault</h1>
+                  <p className={`text-sm font-medium ${isDark ? 'text-muted' : 'text-subtle'}`}>
                     {loading ? 'Decrypting vault contents...' : (projects.length === 0 ? 'Vault currently unoccupied.' : `System online. ${projects.length} core entities managed.`)}
                   </p>
                </div>
                <button 
                 onClick={() => { setSelectedProject(null); setView('editor'); }}
-                className="group flex items-center gap-4 px-8 py-4 bg-primary-500 text-white rounded-[2rem] font-black uppercase tracking-[0.2em] text-[10px] shadow-2xl shadow-primary-500/40 hover:scale-105 active:scale-95 transition-all"
+                className="group flex items-center gap-4 px-8 py-4 bg-accent text-accent-ink rounded-xl font-semibold uppercase tracking-[0.14em] text-[10px] shadow-2xl shadow-accent/20 hover:scale-105 active:scale-95 transition-all"
                >
                  <Icon icon="fluent:add-24-filled" width="24" className="group-hover:rotate-90 transition-transform" />
                  Initialize Entity
@@ -450,20 +451,20 @@ const DashboardProjects = () => {
             </div>
 
             {/* Filtering Deck */}
-            <div className={`p-4 rounded-[2.5rem] border flex flex-col md:flex-row items-center gap-6 ${isDark ? 'bg-slate-900/50 border-white/10' : 'bg-white border-slate-200'} shadow-xl`}>
+            <div className={`p-4 rounded-xl border flex flex-col md:flex-row items-center gap-6 ${isDark ? 'bg-ink/50 border-line' : 'bg-surface border-line'} shadow-xl`}>
                <div className="relative flex-1 w-full flex items-center">
-                  <Icon icon="fluent:search-24-regular" className={`absolute left-6 text-2xl ${isDark ? 'text-slate-500' : 'text-slate-400'}`} />
+                  <Icon icon="fluent:search-24-regular" className={`absolute left-6 text-2xl ${isDark ? 'text-subtle' : 'text-muted'}`} />
                   <input 
                     type="text" placeholder="Scan vault records..." value={search} onChange={e => setSearch(e.target.value)}
-                    className={`w-full pl-16 pr-6 py-5 rounded-3xl outline-none font-bold text-sm transition-all ${isDark ? 'bg-black/30 text-white border border-white/5 focus:border-primary-500' : 'bg-slate-50 text-slate-900 border border-slate-100 focus:border-primary-500'}`}
+                    className={`w-full pl-16 pr-6 py-5 rounded-xl outline-none font-bold text-sm transition-all ${isDark ? 'bg-black/30 text-white border border-line focus:border-accent' : 'bg-raised/50 text-fg border border-line focus:border-accent'}`}
                   />
                </div>
                <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
                   {categories.map(cat => (
                     <button 
                         key={cat} onClick={() => setFilter(cat)}
-                        className={`px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all ${
-                            filter === cat ? 'bg-primary-500 text-white shadow-lg translate-y-[-2px]' : isDark ? 'bg-white/5 text-slate-500 hover:bg-white/10' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'
+                        className={`px-6 py-3 rounded-xl text-[10px] font-semibold uppercase tracking-widest transition-all ${
+                            filter === cat ? 'bg-accent text-accent-ink shadow-lg translate-y-[-2px]' : isDark ? 'bg-surface text-subtle hover:bg-raised' : 'bg-raised text-subtle hover:bg-line'
                         }`}
                     >
                         {cat}
@@ -475,14 +476,14 @@ const DashboardProjects = () => {
             {/* Content Display */}
             {loading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                   {[1,2,3,4,5,6].map(i => <div key={i} className={`aspect-[16/11] rounded-[3rem] animate-pulse ${isDark ? 'bg-white/5' : 'bg-slate-100'}`} />)}
+                   {[1,2,3,4,5,6].map(i => <div key={i} className={`aspect-[16/11] rounded-xl animate-pulse ${isDark ? 'bg-surface' : 'bg-raised'}`} />)}
                 </div>
             ) : projects.length === 0 ? (
-                <div className={`py-40 rounded-[4rem] border-4 border-dashed flex flex-col items-center justify-center gap-8 ${isDark ? 'border-white/5 bg-white/[0.02]' : 'border-slate-100 bg-slate-50'}`}>
+                <div className={`py-40 rounded-xl border-4 border-dashed flex flex-col items-center justify-center gap-8 ${isDark ? 'border-line bg-surface' : 'border-line bg-raised/50'}`}>
                    <Icon icon="fluent:box-24-regular" width="100" className="opacity-10" />
                    <div className="text-center">
-                      <p className="font-black opacity-20 uppercase tracking-[0.5em] text-sm mb-4">Vault Session Inactive</p>
-                      <button onClick={() => setView('editor')} className="px-6 py-3 bg-white/5 hover:bg-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all">Begin First Initialization</button>
+                      <p className="font-semibold opacity-20 uppercase tracking-[0.16em] text-sm mb-4">Vault Session Inactive</p>
+                      <button onClick={() => setView('editor')} className="px-6 py-3 bg-surface hover:bg-raised rounded-xl text-[10px] font-semibold uppercase tracking-widest transition-all">Begin First Initialization</button>
                    </div>
                 </div>
             ) : (
@@ -490,8 +491,8 @@ const DashboardProjects = () => {
                     {filteredProjects.map(p => (
                         <motion.div 
                             key={p._id} layoutId={p._id}
-                            className={`group relative flex flex-col rounded-[3.5rem] border overflow-hidden transition-all duration-700 ${
-                                isDark ? 'bg-slate-900/40 border-white/5 hover:border-primary-500/40' : 'bg-white border-slate-200 hover:shadow-3xl hover:shadow-primary-500/10'
+                            className={`group relative flex flex-col rounded-xl border overflow-hidden transition-all duration-700 ${
+                                isDark ? 'bg-slate-900/40 border-line hover:border-accent/40' : 'bg-surface border-line hover:shadow-3xl hover:shadow-accent/20'
                             }`}
                         >
                             <div className="aspect-[16/10] relative overflow-hidden">
@@ -502,16 +503,16 @@ const DashboardProjects = () => {
                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-60 group-hover:opacity-90 transition-opacity" />
                                 
                                 <div className="absolute top-6 right-6 flex gap-3 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                                   <button onClick={() => { setSelectedProject(p); setView('editor'); }} className="p-3 bg-white text-slate-900 rounded-2xl shadow-2xl hover:bg-primary-500 hover:text-white transition-all transform hover:scale-110">
+                                   <button onClick={() => { setSelectedProject(p); setView('editor'); }} className="p-3 bg-surface text-fg rounded-xl shadow-2xl hover:bg-accent hover:text-white transition-all transform hover:scale-110">
                                       <Icon icon="fluent:edit-24-filled" width="22" />
                                    </button>
-                                   <button onClick={() => handleDelete(p._id)} className="p-3 bg-white text-slate-900 rounded-2xl shadow-2xl hover:bg-rose-500 hover:text-white transition-all transform hover:scale-110">
+                                   <button onClick={() => handleDelete(p._id)} className="p-3 bg-surface text-fg rounded-xl shadow-2xl hover:bg-rose-500 hover:text-white transition-all transform hover:scale-110">
                                       <Icon icon="fluent:delete-24-filled" width="22" />
                                    </button>
                                 </div>
                                 <div className="absolute bottom-6 left-6 flex flex-wrap gap-2">
                                     {(p.tech || []).slice(0, 3).map((t, i) => (
-                                        <span key={i} className="px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-[8px] font-black uppercase text-white tracking-widest border border-white/10">
+                                        <span key={i} className="px-3 py-1 bg-raised backdrop-blur-md rounded-md text-[8px] font-semibold uppercase text-white tracking-widest border border-line">
                                             {t}
                                         </span>
                                     ))}
@@ -520,16 +521,16 @@ const DashboardProjects = () => {
 
                             <div className="p-8 flex-1 flex flex-col">
                                 <div className="flex items-center justify-between mb-4">
-                                   <span className="text-[10px] font-black uppercase tracking-widest text-primary-500">{p.category}</span>
+                                   <span className="text-[10px] font-semibold uppercase tracking-widest text-accent">{p.category}</span>
                                    <div className={`w-2 h-2 rounded-full ${p.status === 'live' ? 'bg-emerald-500 shadow-[0_0_10px_#10b981]' : 'bg-amber-500 animate-pulse'}`} />
                                 </div>
-                                <h3 className={`text-2xl font-black mb-3 ${isDark ? 'text-white' : 'text-slate-900'}`}>{p.title}</h3>
-                                <p className={`text-xs line-clamp-3 leading-relaxed font-medium mb-6 flex-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{p.description}</p>
+                                <h3 className={`text-2xl font-semibold mb-3 ${isDark ? 'text-white' : 'text-fg'}`}>{p.title}</h3>
+                                <p className={`text-xs line-clamp-3 leading-relaxed font-medium mb-6 flex-1 ${isDark ? 'text-muted' : 'text-subtle'}`}>{p.description}</p>
                                 
                                 <button 
                                     onClick={() => { setSelectedProject(p); setView('editor'); }}
-                                    className={`w-full py-4 rounded-2xl border flex items-center justify-center gap-3 text-[10px] font-black uppercase tracking-widest transition-all ${
-                                        isDark ? 'border-white/10 text-white hover:bg-white/5' : 'border-slate-100 text-slate-600 hover:bg-slate-50'
+                                    className={`w-full py-4 rounded-xl border flex items-center justify-center gap-3 text-[10px] font-semibold uppercase tracking-widest transition-all ${
+                                        isDark ? 'border-line text-white hover:bg-surface' : 'border-line text-muted hover:bg-raised/50'
                                     }`}
                                 >
                                     Access Record <Icon icon="fluent:arrow-right-24-filled" />
@@ -559,7 +560,7 @@ const DashboardProjects = () => {
 const SectionHeader = ({ title, color }) => (
     <div className="flex items-center gap-4 mb-6">
        <div className={`w-1 h-6 ${color.replace('text-', 'bg-')} rounded-full`} />
-       <h3 className={`text-xs font-black uppercase tracking-[0.2em] ${color}`}>{title}</h3>
+       <h3 className={`text-xs font-semibold uppercase tracking-[0.14em] ${color}`}>{title}</h3>
     </div>
 );
 
@@ -567,17 +568,17 @@ const Field = ({ label, name, value, onChange, type = 'text', required = false, 
   const { isDark } = useTheme();
   return (
     <div className={colSpan === '2' ? 'col-span-1 md:col-span-2' : ''}>
-      <label className={`block text-[10px] font-black uppercase tracking-widest mb-3 px-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
-        {label} {required && <span className="text-primary-500">*</span>}
+      <label className={`block text-[10px] font-semibold uppercase tracking-widest mb-3 px-1 ${isDark ? 'text-subtle' : 'text-muted'}`}>
+        {label} {required && <span className="text-accent">*</span>}
       </label>
       <div className="relative group">
-        {icon && <Icon icon={icon} className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 text-xl" />}
+        {icon && <Icon icon={icon} className="absolute left-6 top-1/2 -translate-y-1/2 text-muted text-xl" />}
         <input
           type={type} name={name} value={value} onChange={onChange} required={required} placeholder={placeholder}
-          className={`w-full px-6 py-4 rounded-2xl outline-none transition-all font-bold text-sm ${icon ? 'pl-16' : ''} ${
+          className={`w-full px-6 py-4 rounded-xl outline-none transition-all font-bold text-sm ${icon ? 'pl-16' : ''} ${
             isDark 
-              ? 'bg-white/5 border border-white/5 text-white focus:bg-white/10 focus:border-primary-500' 
-              : 'bg-slate-50 border border-slate-100 text-slate-900 focus:bg-white focus:border-primary-500'
+              ? 'bg-surface border border-line text-white focus:bg-raised focus:border-accent' 
+              : 'bg-raised/50 border border-line text-fg focus:bg-surface focus:border-accent'
           } ${error ? 'border-rose-500 bg-rose-500/5' : ''}`}
         />
         {error && <p className="absolute -bottom-5 left-1 text-[9px] font-bold text-rose-500 uppercase">{error}</p>}
@@ -590,15 +591,15 @@ const Area = ({ label, name, value, onChange, required = false, rows = 4, colSpa
   const { isDark } = useTheme();
   return (
     <div className={colSpan === '2' ? 'col-span-1 md:col-span-2' : ''}>
-      <label className={`block text-[10px] font-black uppercase tracking-widest mb-3 px-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
-        {label} {required && <span className="text-primary-500">*</span>}
+      <label className={`block text-[10px] font-semibold uppercase tracking-widest mb-3 px-1 ${isDark ? 'text-subtle' : 'text-muted'}`}>
+        {label} {required && <span className="text-accent">*</span>}
       </label>
       <textarea
         name={name} value={value} onChange={onChange} required={required} rows={rows} placeholder={placeholder}
-        className={`w-full px-6 py-5 rounded-[2rem] outline-none transition-all font-medium text-sm leading-relaxed ${
+        className={`w-full px-6 py-5 rounded-xl outline-none transition-all font-medium text-sm leading-relaxed ${
           isDark 
-            ? 'bg-white/5 border border-white/5 text-slate-200 focus:bg-white/10 focus:border-primary-500' 
-            : 'bg-slate-50 border border-slate-100 text-slate-900 focus:bg-white focus:border-primary-500'
+            ? 'bg-surface border border-line text-slate-200 focus:bg-raised focus:border-accent' 
+            : 'bg-raised/50 border border-line text-fg focus:bg-surface focus:border-accent'
         } ${error ? 'border-rose-500 bg-rose-500/5' : ''}`}
       />
       {error && <p className="mt-1 text-[9px] font-bold text-rose-500 uppercase">{error}</p>}
@@ -610,15 +611,15 @@ const Select = ({ label, name, value, onChange, options }) => {
   const { isDark } = useTheme();
   return (
     <div>
-      <label className={`block text-[10px] font-black uppercase tracking-widest mb-3 px-1 ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{label}</label>
+      <label className={`block text-[10px] font-semibold uppercase tracking-widest mb-3 px-1 ${isDark ? 'text-subtle' : 'text-muted'}`}>{label}</label>
       <div className="relative">
          <select
             name={name} value={value} onChange={onChange}
-            className={`w-full px-6 py-4 rounded-2xl outline-none font-black uppercase tracking-widest text-[10px] appearance-none cursor-pointer pr-12 ${
-            isDark ? 'bg-white/5 border border-white/5 text-primary-400' : 'bg-slate-50 border border-slate-100 text-slate-600'
+            className={`w-full px-6 py-4 rounded-xl outline-none font-semibold uppercase tracking-widest text-[10px] appearance-none cursor-pointer pr-12 ${
+            isDark ? 'bg-surface border border-line text-accent' : 'bg-raised/50 border border-line text-muted'
             }`}
          >
-            {options.map(opt => <option key={opt} value={opt} className={isDark ? 'bg-slate-900' : ''}>{opt}</option>)}
+            {options.map(opt => <option key={opt} value={opt} className={isDark ? 'bg-ink' : ''}>{opt}</option>)}
          </select>
          <Icon icon="fluent:chevron-down-24-filled" className="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none opacity-40" />
       </div>

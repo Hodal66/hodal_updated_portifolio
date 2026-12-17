@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { siteCopy } from '../../translations/site';
+import { motion, useReducedMotion } from 'framer-motion';
+import { EASE_OUT } from '../../lib/motion';
 
 /** Copy for the current language, with English as the fallback. */
 export function useCopy() {
@@ -36,10 +38,33 @@ export function Reveal({ children, className = '', delay = 0, as: Tag = 'div' })
     <Tag
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] ${shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'} ${className}`}
+      className={`transition-[opacity,transform,filter] duration-[900ms] ease-[cubic-bezier(0.23,1,0.32,1)] ${shown ? 'translate-y-0 opacity-100 blur-0' : 'translate-y-6 opacity-0 blur-[2px]'} ${className}`}
     >
       {children}
     </Tag>
+  );
+}
+
+/** Splits a line into words that rise out of a mask one after another. */
+export function SplitText({ text, className = '', delay = 0, stagger = 0.06 }) {
+  const reduce = useReducedMotion();
+  const words = String(text).split(' ');
+  return (
+    <span className={className} aria-label={text} role="text">
+      {words.map((w, i) => (
+        <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+          <motion.span
+            className="inline-block will-change-transform"
+            initial={reduce ? false : { y: '105%' }}
+            animate={{ y: '0%' }}
+            transition={{ duration: 0.9, delay: delay + i * stagger, ease: EASE_OUT }}
+          >
+            {w}
+            {i < words.length - 1 ? '\u00a0' : ''}
+          </motion.span>
+        </span>
+      ))}
+    </span>
   );
 }
 
