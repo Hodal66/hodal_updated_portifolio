@@ -4,6 +4,34 @@
 
 /* Base Styles */
 @layer base {
+  /* Portfolio design tokens: dark is the default, light overrides */
+  :root, .dark {
+    --c-ink: 8 9 10;
+    --c-surface: 14 16 18;
+    --c-raised: 20 23 26;
+    --c-line: 31 35 40;
+    --c-line-strong: 43 48 54;
+    --c-fg: 237 237 238;
+    --c-muted: 154 160 166;
+    --c-subtle: 107 113 119;
+    --c-accent: 45 212 191;
+    --c-accent-strong: 94 234 212;
+    --c-accent-ink: 4 47 42;
+  }
+  .light {
+    --c-ink: 247 247 244;
+    --c-surface: 255 255 255;
+    --c-raised: 239 239 235;
+    --c-line: 226 226 221;
+    --c-line-strong: 208 208 202;
+    --c-fg: 12 14 15;
+    --c-muted: 74 80 86;
+    --c-subtle: 112 118 124;
+    --c-accent: 13 148 136;
+    --c-accent-strong: 15 118 110;
+    --c-accent-ink: 255 255 255;
+  }
+
   html {
     scroll-behavior: smooth;
   }
@@ -152,6 +180,13 @@
 
 /* Utility Classes */
 @layer utilities {
+  .bg-hairline-grid {
+    background-image:
+      linear-gradient(to right, rgb(var(--c-fg) / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--c-fg) / 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
   .text-balance {
     text-wrap: balance;
   }
@@ -185,4 +220,9 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+}
+
+/* Portfolio selection colour */
+.portfolio ::selection {
+  background: rgb(var(--c-accent) / 0.35);
 }
