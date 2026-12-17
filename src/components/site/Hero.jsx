@@ -5,6 +5,7 @@ import { config, techStack, stats } from '../../data/config';
 import { useKigaliTime } from '../../hooks/useKigaliTime';
 import { useCopy, SplitText } from './ui';
 import CvButton from './CvButton';
+import PrecisionTarget from './PrecisionTarget';
 
 /** Counts up to a stat like "15+" once it scrolls into view. */
 function CountUp({ value }) {
@@ -44,7 +45,7 @@ function CountUp({ value }) {
   );
 }
 
-const Hero = () => {
+const Hero = ({ onReplayIntro }) => {
   const reduce = useReducedMotion();
   const { time } = useKigaliTime();
   const c = useCopy();
@@ -91,6 +92,12 @@ const Hero = () => {
             {c.hero.lead} <span className="font-serif font-normal italic tracking-normal text-accent-strong">{c.hero.accent}</span>
           </motion.p>
 
+          {c.hero.description && (
+            <motion.p {...rise(3)} className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
+              {c.hero.description}
+            </motion.p>
+          )}
+
           <motion.div {...rise(4)} className="mt-10 flex flex-wrap items-center gap-3">
             <a
               href="#work"
@@ -109,7 +116,9 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        <motion.aside {...rise(5)} data-spotlight className="spotlight rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-sm">
+        <motion.div {...rise(5)} className="flex flex-col gap-4">
+        <PrecisionTarget onReplay={onReplayIntro} />
+        <aside data-spotlight className="spotlight rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-sm">
           <div className="flex items-center justify-between font-mono text-[11px] text-subtle">
             <span>~/hodal/stack</span>
             <span className="flex items-center gap-1">
@@ -124,7 +133,8 @@ const Hero = () => {
             ))}
           </ul>
           <p className="mt-5 border-t border-line pt-4 text-[13px] leading-relaxed text-muted">{c.hero.stackNote}</p>
-        </motion.aside>
+        </aside>
+        </motion.div>
       </div>
 
       <div className="relative mx-auto max-w-6xl px-5 pb-16 sm:px-8">

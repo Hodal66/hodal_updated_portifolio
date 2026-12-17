@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { config } from '../data/config';
@@ -17,9 +17,16 @@ import Contact from '../components/site/Contact';
 import SiteFooter from '../components/site/SiteFooter';
 import CommandPalette from '../components/site/CommandPalette';
 import ParticleField from '../components/site/ParticleField';
+import { shouldPlayIntro } from '../components/intro/shouldPlay';
+
+// The intro (and Three.js) only download when the intro actually plays.
+const CinematicIntro = lazy(() => import('../components/intro/CinematicIntro'));
 
 const HomePage = () => {
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [introOpen, setIntroOpen] = useState(shouldPlayIntro);
+  // Remount the hero when the intro ends so its entrance plays in view.
+  const [heroKey, setHeroKey] = useState(0);
   const { hash } = useLocation();
 
   // Arriving at /#contact (e.g. from a case study) should land on that section.
@@ -37,7 +44,7 @@ const HomePage = () => {
     jobTitle: config.title,
     email: `mailto:${config.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Kigali', addressCountry: 'RW' },
-    knowsAbout: ['Web Development', 'Software Engineering', 'UI/UX Design', 'React', 'Node.js', 'Spring Boot', 'Cloud Computing'],
+    knowsAbout: ['Software Engineering', 'Artificial Intelligence', 'Web Development', 'UI/UX Design', 'React', 'Node.js', 'Spring Boot', 'Cloud Computing'],
     image: 'https://res.cloudinary.com/dqd87p5cz/image/upload/v1774207737/HodalTechLogo_xrm8ah.png',
     sameAs: [`https://${config.github}`, `https://${config.linkedin}`],
   };
@@ -45,7 +52,7 @@ const HomePage = () => {
   return (
     <div className="portfolio min-h-screen overflow-x-clip bg-ink font-geist text-fg antialiased">
       <Helmet>
-        <title>Muheto Hodal | Full-Stack Developer & UI/UX Engineer in Kigali</title>
+        <title>Muheto Hodal | Software Engineer & AI Specialist in Kigali</title>
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
       <a href="#about" className="sr-only z-[200] rounded-md bg-accent px-3 py-2 text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
@@ -54,7 +61,7 @@ const HomePage = () => {
       <ParticleField />
       <SiteNavbar onHome onOpenPalette={() => setPaletteOpen(true)} />
       <main className="relative z-10">
-        <Hero />
+        <Hero key={heroKey} onReplayIntro={() => setIntroOpen(true)} />
         <About />
         <Services />
         <Skills />
@@ -68,6 +75,16 @@ const HomePage = () => {
       </main>
       <div className="relative z-10"><SiteFooter /></div>
       <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} />
+      {introOpen && (
+        <Suspense fallback={<div className="fixed inset-0 z-[300] bg-[#040a14]" aria-hidden />}>
+          <CinematicIntro
+            onClose={() => {
+              setIntroOpen(false);
+              setHeroKey((k) => k + 1);
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };
