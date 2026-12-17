@@ -3,6 +3,7 @@ import { ArrowUpRight, GitFork, Star } from 'lucide-react';
 import { config } from '../../data/config';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { Accent, GithubIcon, Reveal, Section, useCopy } from './ui';
+import { ContributionCalendar, ProfileStats, useGithubActivity } from './GithubActivity';
 
 const USER = (config.github || 'github.com/Hodal66').split('/').pop();
 const CACHE_KEY = `gh-repos-${USER}`;
@@ -64,6 +65,7 @@ const Shipped = () => {
   const c = useCopy();
   const { repos, status } = useRepos();
   const ago = useAgo();
+  const activity = useGithubActivity(USER);
   const profile = `https://github.com/${USER}`;
 
   return (
@@ -72,6 +74,7 @@ const Shipped = () => {
       label={c.shipped.label}
       meta={status === 'live' ? c.shipped.live : c.shipped.meta}
       title={<>{c.shipped.title} <Accent>{c.shipped.accent}</Accent></>}
+      intro={c.shipped.intro}
       aside={
         <a href={profile} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-medium text-muted transition-colors duration-150 hover:text-fg">
           <GithubIcon className="size-4" />
@@ -80,6 +83,14 @@ const Shipped = () => {
         </a>
       }
     >
+      {activity.status !== 'error' && (
+        <div className="mb-14">
+          <ProfileStats user={USER} profile={activity.profile} status={activity.status} />
+          {activity.status === 'loading' && <div className="h-56 animate-pulse rounded-xl border border-line bg-surface/70" aria-label={c.shipped.loading} />}
+          {activity.status === 'live' && activity.days.length > 0 && <ContributionCalendar user={USER} days={activity.days} />}
+        </div>
+      )}
+
       {status === 'loading' && (
         <ul className="divide-y divide-line border-y border-line" aria-label={c.shipped.loading}>
           {[0, 1, 2, 3].map((i) => (

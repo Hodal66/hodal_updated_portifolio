@@ -60,6 +60,7 @@ export const siteCopy = {
     shipped: {
       label: 'Recently shipped', live: 'Live from GitHub', meta: 'GitHub', title: 'Fresh from the', accent: 'repo.',
       noDescription: 'No description yet.', loading: 'Loading repositories…', error: "GitHub didn't answer right now. Browse everything on my profile.", updated: 'Updated',
+      intro: "Pulled live from GitHub. What I've been pushing lately.", publicRepos: 'Public repos', followers: 'Followers', inLastYear: 'Contributions in the last year', dayStreak: 'Day streak', busiestDay: 'Busiest day', noContributions: 'No contributions on {date}', contributionsOn: '{n} contributions on {date}', less: 'Less', more: 'More',
     },
     now: {
       label: 'Now', meta: 'Updated', title: "What I'm focused on", accent: 'right now.',
@@ -169,6 +170,7 @@ export const siteCopy = {
     shipped: {
       label: 'Récemment publié', live: 'En direct de GitHub', meta: 'GitHub', title: 'Tout frais du', accent: 'dépôt.',
       noDescription: 'Pas encore de description.', loading: 'Chargement des dépôts…', error: "GitHub ne répond pas pour l'instant. Tout est visible sur mon profil.", updated: 'Mis à jour',
+      intro: 'En direct de GitHub. Ce que je publie ces derniers temps.', publicRepos: 'Dépôts publics', followers: 'Abonnés', inLastYear: 'Contributions sur un an', dayStreak: 'Jours de suite', busiestDay: 'Jour record', noContributions: 'Aucune contribution le {date}', contributionsOn: '{n} contributions le {date}', less: 'Moins', more: 'Plus',
     },
     now: {
       label: 'En ce moment', meta: 'Mis à jour', title: 'Ce sur quoi je travaille', accent: 'en ce moment.',
@@ -278,6 +280,7 @@ export const siteCopy = {
     shipped: {
       label: 'Iliyotolewa karibuni', live: 'Moja kwa moja kutoka GitHub', meta: 'GitHub', title: 'Mpya kutoka', accent: 'hazina.',
       noDescription: 'Hakuna maelezo bado.', loading: 'Inapakia hazina…', error: 'GitHub haijajibu sasa hivi. Tazama kila kitu kwenye wasifu wangu.', updated: 'Imesasishwa',
+      intro: 'Moja kwa moja kutoka GitHub. Ninachosukuma hivi karibuni.', publicRepos: 'Hazina za umma', followers: 'Wafuasi', inLastYear: 'Michango mwaka uliopita', dayStreak: 'Siku mfululizo', busiestDay: 'Siku yenye shughuli nyingi', noContributions: 'Hakuna michango tarehe {date}', contributionsOn: 'Michango {n} tarehe {date}', less: 'Kidogo', more: 'Zaidi',
     },
     now: {
       label: 'Sasa', meta: 'Imesasishwa', title: 'Ninachoshughulikia', accent: 'sasa hivi.',
@@ -387,6 +390,7 @@ export const siteCopy = {
     shipped: {
       label: 'Ibyasohotse vuba', live: 'Biturutse kuri GitHub', meta: 'GitHub', title: 'Bishya muri', accent: 'repo.',
       noDescription: 'Nta bisobanuro biraboneka.', loading: 'Birimo gufungura…', error: 'GitHub ntisubiza ubu. Reba byose kuri profile yanjye.', updated: 'Byavuguruwe',
+      intro: 'Biturutse kuri GitHub. Ibyo maze iminsi nshyiraho.', publicRepos: 'Repo rusange', followers: 'Abankurikira', inLastYear: 'Imisanzu mu mwaka ushize', dayStreak: 'Iminsi ikurikiranye', busiestDay: 'Umunsi wakozwemo byinshi', noContributions: 'Nta musanzu ku itariki {date}', contributionsOn: 'Imisanzu {n} ku itariki {date}', less: 'Bike', more: 'Byinshi',
     },
     now: {
       label: 'Ubu', meta: 'Byavuguruwe', title: 'Ibyo nibandaho', accent: 'ubu.',

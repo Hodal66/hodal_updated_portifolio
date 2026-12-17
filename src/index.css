@@ -226,3 +226,9 @@
 .portfolio ::selection {
   background: rgb(var(--c-accent) / 0.35);
 }
+
+/* GitHub contribution cells pop in, week by week */
+@keyframes cellIn {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}

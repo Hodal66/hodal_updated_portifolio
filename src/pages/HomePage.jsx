@@ -16,6 +16,7 @@ import Faq from '../components/site/Faq';
 import Contact from '../components/site/Contact';
 import SiteFooter from '../components/site/SiteFooter';
 import CommandPalette from '../components/site/CommandPalette';
+import ParticleField from '../components/site/ParticleField';
 
 const HomePage = () => {
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -50,8 +51,9 @@ const HomePage = () => {
       <a href="#about" className="sr-only z-[200] rounded-md bg-accent px-3 py-2 text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to content
       </a>
+      <ParticleField />
       <SiteNavbar onHome onOpenPalette={() => setPaletteOpen(true)} />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <About />
         <Services />
@@ -64,7 +66,7 @@ const HomePage = () => {
         <Faq />
         <Contact />
       </main>
-      <SiteFooter />
+      <div className="relative z-10"><SiteFooter /></div>
       <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} />
     </div>
   );
