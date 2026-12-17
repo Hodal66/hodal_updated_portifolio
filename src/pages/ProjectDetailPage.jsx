@@ -12,7 +12,6 @@ import { Accent, GithubIcon, Label, Reveal, useCopy, useLocalizedField } from '.
 // Private-network links and the lapsed hodaltech.space domain would send visitors to dead pages.
 const DEAD_LINK = /\/\/(192\.168\.|10\.|127\.|localhost|[^/]*hodaltech\.space)/;
 const LINK_ICON = { github: GithubIcon };
-const LINK_LABEL = { github: 'GitHub', live: 'Live site', docs: 'Docs', company: 'Company', demo: 'Demo', website: 'Website' };
 
 function Block({ label, children }) {
   return (
@@ -80,13 +79,17 @@ const ProjectDetailPage = () => {
   const description = lf(project, 'description');
   const gallery = (project.images || []).filter((img) => !img.isFeatured && img.url);
   const featured = project.images?.find((img) => img.isFeatured)?.url || project.image;
-  const metrics = project.metrics && typeof project.metrics === 'object' ? Object.entries(project.metrics) : [];
+  const localizedMetrics = lf(project, 'metrics');
+  const metrics = localizedMetrics && typeof localizedMetrics === 'object' ? Object.entries(localizedMetrics) : [];
+  const features = lf(project, 'features') || [];
+  const architecture = lf(project, 'architecture') || [];
+  const lessons = lf(project, 'lessons') || [];
   const links = project.links && typeof project.links === 'object' ? Object.entries(project.links).filter(([, url]) => url && /^https?:\/\//.test(url) && !DEAD_LINK.test(url)) : [];
   const facts = [
     [c.project.role, lf(project, 'role')],
     [c.project.year, project.year],
-    [c.project.duration, project.duration],
-    [c.project.team, project.team],
+    [c.project.duration, lf(project, 'duration')],
+    [c.project.team, lf(project, 'team')],
   ].filter(([, v]) => v);
 
   const structuredData = {
@@ -144,7 +147,7 @@ const ProjectDetailPage = () => {
                       i === 0 ? 'bg-accent text-accent-ink hover:bg-accent-strong' : 'border border-line-strong text-fg hover:border-fg/30 hover:bg-raised'
                     }`}
                   >
-                    <Icon className="size-4" /> <span className="capitalize">{LINK_LABEL[key] || key}</span> <ArrowUpRight className="size-3.5" />
+                    <Icon className="size-4" /> <span>{c.project.linkLabels?.[key] || key}</span> <ArrowUpRight className="size-3.5" />
                   </a>
                 );
               })}
@@ -205,10 +208,10 @@ const ProjectDetailPage = () => {
           </Block>
         )}
 
-        {project.features?.length > 0 && (
+        {features.length > 0 && (
           <Block label={c.project.features}>
             <ol className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-              {project.features.map((f, i) => (
+              {features.map((f, i) => (
                 <li key={i} className="border-t border-line-strong pt-5">
                   <div className="flex items-baseline gap-3">
                     <span className="font-mono text-[12px] text-accent">{String(i + 1).padStart(2, '0')}</span>
@@ -221,11 +224,11 @@ const ProjectDetailPage = () => {
           </Block>
         )}
 
-        {(project.architecture?.length > 0 || project.tech?.length > 0) && (
-          <Block label={project.architecture?.length ? c.project.architecture : c.project.stack}>
-            {project.architecture?.length > 0 && (
+        {(architecture.length > 0 || project.tech?.length > 0) && (
+          <Block label={architecture.length ? c.project.architecture : c.project.stack}>
+            {architecture.length > 0 && (
               <dl className="divide-y divide-line border-y border-line">
-                {project.architecture.map((a, i) => (
+                {architecture.map((a, i) => (
                   <div key={i} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
                     <dt className="font-mono text-[12px] uppercase tracking-[0.12em] text-subtle">{a.layer}</dt>
                     <dd className="text-[15px] text-fg">{a.tech}</dd>
@@ -244,21 +247,21 @@ const ProjectDetailPage = () => {
         )}
 
         {gallery.length > 0 && (
-          <Block label="Gallery">
+          <Block label={c.project.gallery}>
             <div className="grid gap-4 sm:grid-cols-2">
               {gallery.map((img, i) => (
                 <a key={i} href={img.url} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-xl border border-line">
-                  <img src={getOptimizedImageUrl(img.url, 900)} alt={`${title} screenshot ${i + 1}`} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                  <img src={getOptimizedImageUrl(img.url, 900)} alt={`${title}, ${c.project.screenshot} ${i + 1}`} loading="lazy" className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                 </a>
               ))}
             </div>
           </Block>
         )}
 
-        {project.lessons?.length > 0 && (
+        {lessons.length > 0 && (
           <Block label={c.project.lessons}>
             <ul className="space-y-3">
-              {project.lessons.map((l, i) => (
+              {lessons.map((l, i) => (
                 <li key={i} className="flex gap-3 text-[16px] leading-relaxed text-fg/85">
                   <Check className="mt-1 size-4 shrink-0 text-accent" /> {l}
                 </li>
@@ -267,7 +270,7 @@ const ProjectDetailPage = () => {
           </Block>
         )}
 
-        <nav className="grid gap-4 border-t border-line py-14 sm:grid-cols-2" aria-label="More projects">
+        <nav className="grid gap-4 border-t border-line py-14 sm:grid-cols-2" aria-label={c.project.moreProjects}>
           {prev ? (
             <Link to={`/project/${prev.slug}`} className="group rounded-xl border border-line bg-surface p-6 transition-colors hover:border-line-strong">
               <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-subtle"><ArrowLeft className="size-3.5" /> {c.project.prev}</span>
