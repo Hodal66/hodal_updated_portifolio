@@ -4,7 +4,7 @@ import { Icon } from '@iconify/react';
 import { useTheme } from '../contexts/ThemeContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Footer } from '../components';
+import SiteFooter from '../components/site/SiteFooter';
 const authBg = "https://res.cloudinary.com/dqd87p5cz/image/upload/v1774207738/auth-side-logo_zmvqbu.jpg";
 
 const AuthLayout = () => {

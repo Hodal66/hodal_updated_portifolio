@@ -462,3 +462,6 @@ export const contactItems = [
   { icon: 'simple-icons:linkedin', label: 'LinkedIn', value: 'Connect with me', link: `https://${config.linkedin}` },
   { icon: 'simple-icons:github', label: 'GitHub', value: 'View my code', link: `https://${config.github}` }
 ];
+
+// Date the "Now" section was last updated (shown on the home page). Edit the text in src/translations/site.js.
+export const nowUpdated = '2026-12-17';
