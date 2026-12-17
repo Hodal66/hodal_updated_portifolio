@@ -2,20 +2,22 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { projects as staticProjects } from '../../data/config';
+import { withFeaturedProjects } from '../../data/featuredProjects';
 import { fetchProjects, getOptimizedImageUrl } from '../../services/api';
 import { Accent, Reveal, Section, useCopy, useLocalizedField } from './ui';
 
 const INITIAL = 5;
 
-/** Projects from the API, falling back to the static list when the API is down or empty. */
+/** Projects from the API, falling back to the static list when the API is down or empty.
+ * The ZEBRACODE products (SwiftMarket, ZEBRACODE) always come first. */
 export function useProjects() {
-  const [list, setList] = useState(staticProjects);
+  const [list, setList] = useState(() => withFeaturedProjects(staticProjects));
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     let cancelled = false;
     fetchProjects()
       .then((data) => {
-        if (!cancelled && Array.isArray(data) && data.length > 0) setList(data);
+        if (!cancelled && Array.isArray(data) && data.length > 0) setList(withFeaturedProjects(data));
       })
       .catch(() => {})
       .finally(() => !cancelled && setLoading(false));
@@ -114,7 +116,7 @@ const Work = () => {
   return (
     <Section id="work" label={c.work.label} meta={meta} title={<>{c.work.title} <Accent>{c.work.accent}</Accent></>} intro={c.work.intro}>
       {categories.length > 1 && (
-        <div className="-mt-4 mb-10 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+        <div className="-mt-4 mb-10 flex flex-wrap gap-2" role="tablist" aria-label={c.work.filter}>
           {[['all', c.work.all], ...categories].map(([key, label]) => (
             <button
               key={key}

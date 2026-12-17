@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
 import { config, techStack, stats } from '../../data/config';
 import { useKigaliTime } from '../../hooks/useKigaliTime';
 import { useCopy, SplitText } from './ui';
+import CvButton from './CvButton';
 
 /** Counts up to a stat like "15+" once it scrolls into view. */
 function CountUp({ value }) {
@@ -71,7 +72,7 @@ const Hero = () => {
               </span>
               {c.hero.available}
             </a>
-            <span className="inline-flex items-center gap-2 font-mono text-[12px] tracking-wide text-subtle" aria-label={`Kigali time ${time}`}>
+            <span className="inline-flex items-center gap-2 font-mono text-[12px] tracking-wide text-subtle" aria-label={`${c.hero.kigaliTime} ${time}`}>
               <span className="uppercase text-muted">Kigali</span>
               <span className="tabular-nums text-fg/85">{time}</span>
               <span>GMT+2</span>
@@ -104,6 +105,7 @@ const Hero = () => {
             >
               {c.hero.getInTouch}
             </a>
+            <CvButton variant="hero" />
           </motion.div>
         </div>
 
