@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, ChevronDown, Menu, Moon, Search, Sun, X } from 'lu
 import { useTheme } from '../../contexts/ThemeContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useCopy } from './ui';
+import CvButton from './CvButton';
 
 export const NAV_SECTIONS = ['about', 'services', 'work', 'experience', 'contact'];
 
@@ -100,7 +101,13 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
                 className={`relative rounded-md px-3 py-2 text-sm transition-colors duration-150 hover:text-fg ${active === id ? 'text-fg' : 'text-muted'}`}
               >
                 {c.nav[id]}
-                {active === id && <span className="absolute inset-x-3 -bottom-[13px] h-px bg-accent" />}
+                {active === id && (
+                  <motion.span
+                    layoutId="nav-active-rule"
+                    transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                    className="absolute inset-x-3 -bottom-[13px] h-px bg-accent"
+                  />
+                )}
               </a>
             </li>
           ))}
@@ -124,7 +131,7 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
               className={`${iconBtn} w-auto gap-1 px-2.5 font-mono text-[12px] uppercase`}
               aria-haspopup="listbox"
               aria-expanded={langOpen}
-              aria-label="Language"
+              aria-label={c.palette.language}
             >
               {language}
               <ChevronDown className={`size-3 transition-transform ${langOpen ? 'rotate-180' : ''}`} />
@@ -162,9 +169,11 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
             </AnimatePresence>
           </div>
 
-          <button type="button" onClick={toggleTheme} className={iconBtn} aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}>
+          <button type="button" onClick={toggleTheme} className={iconBtn} aria-label={isDark ? c.nav.lightTheme : c.nav.darkTheme}>
             {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </button>
+
+          <CvButton variant="nav" />
 
           <Link
             to="/login"
@@ -216,6 +225,7 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
                 </button>
               ))}
             </div>
+            <CvButton variant="menu" onDone={() => setOpen(false)} />
             <Link to="/login" className="mt-3 block w-full rounded-md border border-line-strong bg-raised py-2.5 text-center text-sm font-medium text-fg">
               {c.nav.login}
             </Link>

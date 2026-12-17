@@ -2,20 +2,22 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { projects as staticProjects } from '../../data/config';
+import { withFeaturedProjects } from '../../data/featuredProjects';
 import { fetchProjects, getOptimizedImageUrl } from '../../services/api';
 import { Accent, Reveal, Section, useCopy, useLocalizedField } from './ui';
 
 const INITIAL = 5;
 
-/** Projects from the API, falling back to the static list when the API is down or empty. */
+/** Projects from the API, falling back to the static list when the API is down or empty.
+ * The ZEBRACODE products (SwiftMarket, ZEBRACODE) always come first. */
 export function useProjects() {
-  const [list, setList] = useState(staticProjects);
+  const [list, setList] = useState(() => withFeaturedProjects(staticProjects));
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     let cancelled = false;
     fetchProjects()
       .then((data) => {
-        if (!cancelled && Array.isArray(data) && data.length > 0) setList(data);
+        if (!cancelled && Array.isArray(data) && data.length > 0) setList(withFeaturedProjects(data));
       })
       .catch(() => {})
       .finally(() => !cancelled && setLoading(false));
@@ -114,7 +116,7 @@ const Work = () => {
   return (
     <Section id="work" label={c.work.label} meta={meta} title={<>{c.work.title} <Accent>{c.work.accent}</Accent></>} intro={c.work.intro}>
       {categories.length > 1 && (
-        <div className="-mt-4 mb-10 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+        <div className="-mt-4 mb-10 flex flex-wrap gap-2" role="tablist" aria-label={c.work.filter}>
           {[['all', c.work.all], ...categories].map(([key, label]) => (
             <button
               key={key}
@@ -143,7 +145,8 @@ const Work = () => {
         <Reveal>
           <Link
             to={`/project/${featured.slug}`}
-            className="group grid overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-line-strong md:grid-cols-[1.35fr_1fr]"
+            data-spotlight
+            className="spotlight panel-hover group grid overflow-hidden rounded-xl border border-line bg-surface md:grid-cols-[1.35fr_1fr]"
           >
             <ProjectImage project={featured} className="aspect-[16/10] md:aspect-auto md:h-full" width={1200} />
             <ProjectBody project={featured} large />
@@ -157,7 +160,8 @@ const Work = () => {
             <Reveal key={p.slug || p._id || p.id} delay={(i % 2) * 100}>
               <Link
                 to={`/project/${p.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors hover:border-line-strong"
+                data-spotlight
+                className="spotlight panel-hover group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface"
               >
                 <ProjectImage project={p} className="aspect-[16/9]" />
                 <ProjectBody project={p} />

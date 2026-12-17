@@ -1,5 +1,8 @@
 import React, { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { pageVariants } from './lib/motion';
+import { useSpotlight } from './hooks/useSpotlight';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { AuthProvider } from './contexts/AuthContext';
@@ -57,59 +60,93 @@ const DashboardContactMessages = lazyWithRetry(() => import('./pages/dashboard/D
 const MeetingRoom = lazyWithRetry(() => import('./pages/dashboard/MeetingRoom'));
 
 const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-slate-900">
-    <div className="relative w-16 h-16">
-      <div className="absolute inset-0 border-4 border-primary-500/20 rounded-full"></div>
-      <div className="absolute inset-0 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
+  <div className="flex min-h-screen items-center justify-center bg-ink" role="status" aria-label="Loading">
+    <div className="flex flex-col items-center gap-4">
+      <div className="relative h-[2px] w-40 overflow-hidden rounded-full bg-line">
+        <span className="absolute inset-y-0 left-0 w-1/3 animate-loader rounded-full bg-accent" />
+      </div>
+      <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-subtle">Loading</span>
     </div>
   </div>
 );
 
+/**
+ * Pages are grouped (site, case study, auth, dashboard). Moving between groups
+ * plays a full page transition; moving inside a group is left to that group's
+ * own layout, so the dashboard sidebar or auth panel never remounts.
+ */
+const routeGroup = (pathname) => {
+  if (pathname.startsWith('/dashboard')) return 'dashboard';
+  if (pathname.startsWith('/project/')) return pathname; // each case study is its own page
+  if (/^\/(login|register|verify-otp|forgot-password|reset-password)/.test(pathname)) return 'auth';
+  return 'site';
+};
+
+const AnimatedRoutes = () => {
+  const location = useLocation();
+  const group = routeGroup(location.pathname);
+
+  React.useEffect(() => {
+    if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [group]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div key={group} variants={pageVariants} initial="initial" animate="animate" exit="exit">
+        <Suspense fallback={<PageLoader />}>
+          <Routes location={location}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/project/:slug" element={<ProjectDetailPage />} />
+
+            {/* Auth Routes */}
+            <Route element={<AuthLayout />}>
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+              <Route path="/verify-otp" element={<OtpVerificationPage />} />
+              <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+              <Route path="/reset-password" element={<ResetPasswordPage />} />
+            </Route>
+
+            {/* Dashboard Routes — protection handled inside DashboardLayout */}
+            <Route path="/dashboard" element={<DashboardLayout />}>
+              <Route index element={<DashboardOverview />} />
+              <Route path="users" element={<DashboardUsers />} />
+              <Route path="projects" element={<DashboardProjects />} />
+              <Route path="analytics" element={<DashboardAnalytics />} />
+              <Route path="notifications" element={<DashboardNotifications />} />
+              <Route path="messages" element={<DashboardMessages />} />
+              <Route path="meetings" element={<DashboardMeetings />} />
+              <Route path="meeting/:meetingId" element={<MeetingRoom />} />
+              <Route path="contact-messages" element={<DashboardContactMessages />} />
+              <Route path="files" element={<DashboardFiles />} />
+              <Route path="settings" element={<DashboardSettings />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </motion.div>
+    </AnimatePresence>
+  );
+};
+
 const App = () => {
+  useSpotlight();
   return (
     <ErrorBoundary>
+      <MotionConfig reducedMotion="user">
       <ThemeProvider>
         <LanguageProvider>
           <AuthProvider>
             <SocketProvider>
               <NotificationProvider>
                 <Router>
-                  <Suspense fallback={<PageLoader />}>
-                    <Routes>
-                      <Route path="/" element={<HomePage />} />
-                      <Route path="/project/:slug" element={<ProjectDetailPage />} />
-
-                      {/* Auth Routes */}
-                      <Route element={<AuthLayout />}>
-                        <Route path="/login" element={<LoginPage />} />
-                        <Route path="/register" element={<RegisterPage />} />
-                        <Route path="/verify-otp" element={<OtpVerificationPage />} />
-                        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-                        <Route path="/reset-password" element={<ResetPasswordPage />} />
-                      </Route>
-
-                      {/* Dashboard Routes — protection handled inside DashboardLayout */}
-                      <Route path="/dashboard" element={<DashboardLayout />}>
-                        <Route index element={<DashboardOverview />} />
-                        <Route path="users" element={<DashboardUsers />} />
-                        <Route path="projects" element={<DashboardProjects />} />
-                        <Route path="analytics" element={<DashboardAnalytics />} />
-                        <Route path="notifications" element={<DashboardNotifications />} />
-                        <Route path="messages" element={<DashboardMessages />} />
-                        <Route path="meetings" element={<DashboardMeetings />} />
-                        <Route path="meeting/:meetingId" element={<MeetingRoom />} />
-                        <Route path="contact-messages" element={<DashboardContactMessages />} />
-                        <Route path="files" element={<DashboardFiles />} />
-                        <Route path="settings" element={<DashboardSettings />} />
-                      </Route>
-                    </Routes>
-                  </Suspense>
+                  <AnimatedRoutes />
                 </Router>
               </NotificationProvider>
             </SocketProvider>
           </AuthProvider>
         </LanguageProvider>
       </ThemeProvider>
+      </MotionConfig>
     </ErrorBoundary>
   );
 };

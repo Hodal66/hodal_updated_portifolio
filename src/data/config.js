@@ -3,7 +3,7 @@
 
 export const config = {
   name: 'Muheto Hodal',
-  title: 'Full-Stack Developer & UI/UX Engineer',
+  title: 'Software Engineer & AI Specialist',
   tagline: 'Crafting Digital Experiences That Matter',
   email: 'mhthodol@gmail.com',
   location: 'Kigali, Rwanda',

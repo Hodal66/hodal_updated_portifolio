@@ -4,17 +4,48 @@
 
 export const siteCopy = {
   en: {
-    nav: { about: 'About', services: 'Services', work: 'Work', experience: 'Experience', contact: 'Contact', login: 'Client login', menu: 'Menu', close: 'Close menu', search: 'Search' },
+    nav: { lightTheme: 'Switch to light theme', darkTheme: 'Switch to dark theme', about: 'About', services: 'Services', work: 'Work', experience: 'Experience', contact: 'Contact', login: 'Client login', menu: 'Menu', close: 'Close menu', search: 'Search' },
     hero: {
+      kigaliTime: 'Time in Kigali',
       available: 'Available for new projects',
-      role: 'Full-Stack Developer & UI/UX Engineer',
-      lead: 'Crafting digital experiences',
-      accent: 'that matter.',
-      viewWork: 'View my work',
-      getInTouch: 'Get in touch',
+      role: "Software Engineer & AI Specialist",
+      lead: "Turning ideas into",
+      accent: "intelligent digital solutions.",
+      viewWork: "Explore my work",
+      getInTouch: "Let's connect",
       stackNote: 'Shipping production systems end to end, from database schema to the last pixel of the interface.',
       stats: ['Years of experience', 'Projects completed', 'Technologies', 'Happy clients'],
       scroll: 'Scroll',
+      description: "I build intelligent digital experiences, engineer innovative software solutions, and explore the possibilities of artificial intelligence to solve real-world problems.",
+    },
+    intro: {
+      "label": "Opening animation",
+      "loading": "Loading",
+      "skip": "Skip intro",
+      "enter": "Enter portfolio",
+      "soundOn": "Sound on",
+      "soundOff": "Sound off",
+      "replay": "Replay intro",
+      "roleA": "Software Engineer",
+      "roleB": "AI Specialist",
+      "tagline": "Turning ideas into intelligent digital solutions.",
+      "chapters": [
+        "Focus",
+        "Draw",
+        "Release",
+        "Impact",
+        "Identity"
+      ],
+      "ringsTitle": "Precision target",
+      "ringsHint": "Hover, focus or tap a ring",
+      "ring": "Ring",
+      "rings": [
+        "Software engineering",
+        "Artificial intelligence",
+        "Problem solving",
+        "Innovation",
+        "Digital solutions"
+      ]
     },
     services: {
       label: 'What I do', meta: 'Services', title: 'Ideas into', accent: 'impact.',
@@ -42,6 +73,7 @@ export const siteCopy = {
       },
     },
     work: {
+      filter: 'Filter projects',
       label: 'Selected work', title: 'Systems in', accent: 'production.',
       intro: 'Recent engagements, from enterprise platforms to the internal tools that run small businesses.',
       all: 'All', caseStudy: 'View case study', showAll: 'Show all projects', showLess: 'Show fewer', empty: 'No projects in this category yet.',
@@ -60,6 +92,7 @@ export const siteCopy = {
     shipped: {
       label: 'Recently shipped', live: 'Live from GitHub', meta: 'GitHub', title: 'Fresh from the', accent: 'repo.',
       noDescription: 'No description yet.', loading: 'Loading repositories…', error: "GitHub didn't answer right now. Browse everything on my profile.", updated: 'Updated',
+      intro: "Pulled live from GitHub. What I've been pushing lately.", publicRepos: 'Public repos', followers: 'Followers', inLastYear: 'Contributions in the last year', dayStreak: 'Day streak', busiestDay: 'Busiest day', noContributions: 'No contributions on {date}', contributionsOn: '{n} contributions on {date}', less: 'Less', more: 'More',
     },
     now: {
       label: 'Now', meta: 'Updated', title: "What I'm focused on", accent: 'right now.',
@@ -103,27 +136,65 @@ export const siteCopy = {
       copyEmail: 'Copy email address', github: 'Open GitHub', login: 'Client login', language: 'Language', empty: 'No results.', hint: 'to open',
     },
     project: {
+      gallery: 'Gallery', screenshot: 'screenshot', moreProjects: 'More projects',
+      linkLabels: { github: 'GitHub', live: 'Live site', docs: 'Docs', company: 'Company', demo: 'Demo', website: 'Case study' },
       back: 'All projects', overview: 'Overview', challenge: 'The challenge', solution: 'The solution', features: 'Key features',
       architecture: 'Architecture', stack: 'Tech stack', lessons: 'Lessons learned', results: 'Results', links: 'Links',
       role: 'Role', duration: 'Duration', team: 'Team', year: 'Year', prev: 'Previous', next: 'Next',
       notFound: 'Project not found', notFoundBody: "The project you're looking for doesn't exist or has moved.", home: 'Back to home', loading: 'Loading project…',
       cta: 'Want something like this?', ctaBody: "Tell me about your project and I'll reply within a working day.", ctaButton: 'Start a conversation',
     },
+    cv: {
+      download: 'Download CV', short: 'CV', preparing: 'Preparing…', subject: 'CV request',
+      missing: "My latest CV is being updated right now. Send me an email and I'll share the newest version with you today.",
+      request: 'Request it by email',
+    },
     status: { Production: 'Production', Development: 'In development', 'Academic Project': 'Academic', Completed: 'Completed' },
   },
 
   fr: {
-    nav: { about: 'À propos', services: 'Services', work: 'Projets', experience: 'Expérience', contact: 'Contact', login: 'Espace client', menu: 'Menu', close: 'Fermer le menu', search: 'Rechercher' },
+    nav: { lightTheme: 'Passer au thème clair', darkTheme: 'Passer au thème sombre', about: 'À propos', services: 'Services', work: 'Projets', experience: 'Expérience', contact: 'Contact', login: 'Espace client', menu: 'Menu', close: 'Fermer le menu', search: 'Rechercher' },
     hero: {
+      kigaliTime: 'Heure à Kigali',
       available: 'Disponible pour de nouveaux projets',
-      role: 'Développeur Full-Stack & Ingénieur UI/UX',
-      lead: 'Créer des expériences numériques',
-      accent: 'qui comptent.',
-      viewWork: 'Voir mes projets',
-      getInTouch: 'Me contacter',
+      role: "Ingénieur logiciel & spécialiste IA",
+      lead: "Transformer les idées en",
+      accent: "solutions numériques intelligentes.",
+      viewWork: "Découvrir mes projets",
+      getInTouch: "Échangeons",
       stackNote: "Des systèmes en production livrés de bout en bout, du schéma de base de données au dernier pixel de l'interface.",
       stats: ["Années d'expérience", 'Projets réalisés', 'Technologies', 'Clients satisfaits'],
       scroll: 'Défiler',
+      description: "Je crée des expériences numériques intelligentes, je conçois des solutions logicielles innovantes et j'explore les possibilités de l'intelligence artificielle pour résoudre des problèmes concrets.",
+    },
+    intro: {
+      "label": "Animation d'ouverture",
+      "loading": "Chargement",
+      "skip": "Passer l'intro",
+      "enter": "Entrer dans le portfolio",
+      "soundOn": "Son activé",
+      "soundOff": "Son coupé",
+      "replay": "Revoir l'intro",
+      "roleA": "Ingénieur logiciel",
+      "roleB": "Spécialiste IA",
+      "tagline": "Transformer les idées en solutions numériques intelligentes.",
+      "chapters": [
+        "Concentration",
+        "Armement",
+        "Décoche",
+        "Impact",
+        "Identité"
+      ],
+      "ringsTitle": "Cible de précision",
+      "ringsHint": "Survolez, sélectionnez ou touchez un anneau",
+      "ring": "Anneau",
+      "rings": [
+        "Génie logiciel",
+        "Intelligence artificielle",
+        "Résolution de problèmes",
+        "Innovation",
+        "Solutions numériques"
+      ]
     },
     services: {
       label: 'Ce que je fais', meta: 'Services', title: "Des idées à", accent: "l'impact.",
@@ -151,6 +222,7 @@ export const siteCopy = {
       },
     },
     work: {
+      filter: 'Filtrer les projets',
       label: 'Projets choisis', title: 'Des systèmes en', accent: 'production.',
       intro: "Des missions récentes, des plateformes d'entreprise aux outils internes des petites entreprises.",
       all: 'Tous', caseStudy: "Voir l'étude de cas", showAll: 'Voir tous les projets', showLess: 'Voir moins', empty: 'Aucun projet dans cette catégorie.',
@@ -169,6 +241,7 @@ export const siteCopy = {
     shipped: {
       label: 'Récemment publié', live: 'En direct de GitHub', meta: 'GitHub', title: 'Tout frais du', accent: 'dépôt.',
       noDescription: 'Pas encore de description.', loading: 'Chargement des dépôts…', error: "GitHub ne répond pas pour l'instant. Tout est visible sur mon profil.", updated: 'Mis à jour',
+      intro: 'En direct de GitHub. Ce que je publie ces derniers temps.', publicRepos: 'Dépôts publics', followers: 'Abonnés', inLastYear: 'Contributions sur un an', dayStreak: 'Jours de suite', busiestDay: 'Jour record', noContributions: 'Aucune contribution le {date}', contributionsOn: '{n} contributions le {date}', less: 'Moins', more: 'Plus',
     },
     now: {
       label: 'En ce moment', meta: 'Mis à jour', title: 'Ce sur quoi je travaille', accent: 'en ce moment.',
@@ -212,27 +285,65 @@ export const siteCopy = {
       copyEmail: "Copier l'adresse e-mail", github: 'Ouvrir GitHub', login: 'Espace client', language: 'Langue', empty: 'Aucun résultat.', hint: 'pour ouvrir',
     },
     project: {
+      gallery: 'Galerie', screenshot: 'capture d’écran', moreProjects: 'Autres projets',
+      linkLabels: { github: 'GitHub', live: 'Site en ligne', docs: 'Documentation', company: 'Entreprise', demo: 'Démo', website: 'Étude de cas' },
       back: 'Tous les projets', overview: 'Aperçu', challenge: 'Le défi', solution: 'La solution', features: 'Fonctionnalités clés',
       architecture: 'Architecture', stack: 'Technologies', lessons: 'Leçons apprises', results: 'Résultats', links: 'Liens',
       role: 'Rôle', duration: 'Durée', team: 'Équipe', year: 'Année', prev: 'Précédent', next: 'Suivant',
       notFound: 'Projet introuvable', notFoundBody: "Le projet que vous cherchez n'existe pas ou a été déplacé.", home: "Retour à l'accueil", loading: 'Chargement du projet…',
       cta: 'Vous voulez quelque chose de similaire ?', ctaBody: 'Parlez-moi de votre projet, je réponds sous un jour ouvré.', ctaButton: 'Lancer la conversation',
     },
+    cv: {
+      download: 'Télécharger mon CV', short: 'CV', preparing: 'Préparation…', subject: 'Demande de CV',
+      missing: 'Mon CV est en cours de mise à jour. Écrivez-moi un e-mail et je vous enverrai la version la plus récente dès aujourd’hui.',
+      request: 'Le demander par e-mail',
+    },
     status: { Production: 'En production', Development: 'En développement', 'Academic Project': 'Académique', Completed: 'Terminé' },
   },
 
   sw: {
-    nav: { about: 'Kunihusu', services: 'Huduma', work: 'Kazi', experience: 'Uzoefu', contact: 'Mawasiliano', login: 'Ingia (wateja)', menu: 'Menyu', close: 'Funga menyu', search: 'Tafuta' },
+    nav: { lightTheme: 'Badili kwenda mandhari angavu', darkTheme: 'Badili kwenda mandhari ya giza', about: 'Kunihusu', services: 'Huduma', work: 'Kazi', experience: 'Uzoefu', contact: 'Mawasiliano', login: 'Ingia (wateja)', menu: 'Menyu', close: 'Funga menyu', search: 'Tafuta' },
     hero: {
+      kigaliTime: 'Saa za Kigali',
       available: 'Ninapatikana kwa miradi mipya',
-      role: 'Msanidi wa Full-Stack na Mhandisi wa UI/UX',
-      lead: 'Kuunda uzoefu wa kidijitali',
-      accent: 'wenye maana.',
-      viewWork: 'Tazama kazi zangu',
-      getInTouch: 'Wasiliana nami',
+      role: "Mhandisi wa Programu na Mtaalamu wa AI",
+      lead: "Kugeuza mawazo kuwa",
+      accent: "suluhisho za kidijitali zenye akili.",
+      viewWork: "Tazama kazi zangu",
+      getInTouch: "Tuwasiliane",
       stackNote: 'Ninatengeneza mifumo kamili ya uzalishaji, kutoka muundo wa hifadhidata hadi pikseli ya mwisho ya kiolesura.',
       stats: ['Miaka ya uzoefu', 'Miradi iliyokamilika', 'Teknolojia', 'Wateja walioridhika'],
       scroll: 'Shuka',
+      description: "Ninaunda uzoefu wa kidijitali wenye akili, ninatengeneza suluhisho bunifu za programu, na ninachunguza uwezo wa akili bandia kutatua changamoto halisi.",
+    },
+    intro: {
+      "label": "Uhuishaji wa ufunguzi",
+      "loading": "Inapakia",
+      "skip": "Ruka utangulizi",
+      "enter": "Ingia kwenye portfolio",
+      "soundOn": "Sauti imewashwa",
+      "soundOff": "Sauti imezimwa",
+      "replay": "Rudia utangulizi",
+      "roleA": "Mhandisi wa Programu",
+      "roleB": "Mtaalamu wa AI",
+      "tagline": "Kugeuza mawazo kuwa suluhisho za kidijitali zenye akili.",
+      "chapters": [
+        "Umakini",
+        "Kuvuta",
+        "Kuachia",
+        "Kugonga",
+        "Utambulisho"
+      ],
+      "ringsTitle": "Shabaha ya usahihi",
+      "ringsHint": "Elekeza, chagua au gusa pete",
+      "ring": "Pete",
+      "rings": [
+        "Uhandisi wa programu",
+        "Akili bandia",
+        "Kutatua matatizo",
+        "Ubunifu",
+        "Suluhisho za kidijitali"
+      ]
     },
     services: {
       label: 'Ninachofanya', meta: 'Huduma', title: 'Mawazo kuwa', accent: 'matokeo.',
@@ -260,6 +371,7 @@ export const siteCopy = {
       },
     },
     work: {
+      filter: 'Chuja miradi',
       label: 'Kazi teule', title: 'Mifumo iliyo', accent: 'hewani.',
       intro: 'Kazi za hivi karibuni, kutoka majukwaa ya makampuni hadi zana za ndani za biashara ndogo.',
       all: 'Zote', caseStudy: 'Tazama uchambuzi', showAll: 'Onyesha miradi yote', showLess: 'Onyesha michache', empty: 'Hakuna miradi katika kundi hili bado.',
@@ -278,6 +390,7 @@ export const siteCopy = {
     shipped: {
       label: 'Iliyotolewa karibuni', live: 'Moja kwa moja kutoka GitHub', meta: 'GitHub', title: 'Mpya kutoka', accent: 'hazina.',
       noDescription: 'Hakuna maelezo bado.', loading: 'Inapakia hazina…', error: 'GitHub haijajibu sasa hivi. Tazama kila kitu kwenye wasifu wangu.', updated: 'Imesasishwa',
+      intro: 'Moja kwa moja kutoka GitHub. Ninachosukuma hivi karibuni.', publicRepos: 'Hazina za umma', followers: 'Wafuasi', inLastYear: 'Michango mwaka uliopita', dayStreak: 'Siku mfululizo', busiestDay: 'Siku yenye shughuli nyingi', noContributions: 'Hakuna michango tarehe {date}', contributionsOn: 'Michango {n} tarehe {date}', less: 'Kidogo', more: 'Zaidi',
     },
     now: {
       label: 'Sasa', meta: 'Imesasishwa', title: 'Ninachoshughulikia', accent: 'sasa hivi.',
@@ -321,27 +434,65 @@ export const siteCopy = {
       copyEmail: 'Nakili barua pepe', github: 'Fungua GitHub', login: 'Ingia (wateja)', language: 'Lugha', empty: 'Hakuna matokeo.', hint: 'kufungua',
     },
     project: {
+      gallery: 'Picha', screenshot: 'picha ya skrini', moreProjects: 'Miradi mingine',
+      linkLabels: { github: 'GitHub', live: 'Tovuti hai', docs: 'Nyaraka', company: 'Kampuni', demo: 'Onyesho', website: 'Maelezo ya mradi' },
       back: 'Miradi yote', overview: 'Muhtasari', challenge: 'Changamoto', solution: 'Suluhisho', features: 'Vipengele muhimu',
       architecture: 'Usanifu', stack: 'Teknolojia', lessons: 'Mafunzo', results: 'Matokeo', links: 'Viungo',
       role: 'Jukumu', duration: 'Muda', team: 'Timu', year: 'Mwaka', prev: 'Uliopita', next: 'Unaofuata',
       notFound: 'Mradi haukupatikana', notFoundBody: 'Mradi unaoutafuta haupo au umehamishwa.', home: 'Rudi mwanzo', loading: 'Inapakia mradi…',
       cta: 'Unataka kitu kama hiki?', ctaBody: 'Niambie kuhusu mradi wako na nitajibu ndani ya siku moja ya kazi.', ctaButton: 'Anza mazungumzo',
     },
+    cv: {
+      download: 'Pakua CV', short: 'CV', preparing: 'Inaandaliwa…', subject: 'Ombi la CV',
+      missing: 'CV yangu ya hivi karibuni inasasishwa sasa hivi. Nitumie barua pepe na nitakutumia toleo jipya zaidi leo.',
+      request: 'Iombe kwa barua pepe',
+    },
     status: { Production: 'Hewani', Development: 'Inaendelezwa', 'Academic Project': 'Kitaaluma', Completed: 'Imekamilika' },
   },
 
   rw: {
-    nav: { about: 'Ibyanjye', services: 'Serivisi', work: 'Imishinga', experience: 'Uburambe', contact: 'Twandikire', login: 'Kwinjira (abakiriya)', menu: 'Menu', close: 'Funga menu', search: 'Shakisha' },
+    nav: { lightTheme: 'Hindura ujye ku rumuri', darkTheme: 'Hindura ujye ku mwijima', about: 'Ibyanjye', services: 'Serivisi', work: 'Imishinga', experience: 'Uburambe', contact: 'Twandikire', login: 'Kwinjira (abakiriya)', menu: 'Menu', close: 'Funga menu', search: 'Shakisha' },
     hero: {
+      kigaliTime: 'Isaha y’i Kigali',
       available: 'Niteguye imishinga mishya',
-      role: 'Umuhanga wa Full-Stack n’Umuhanga wa UI/UX',
-      lead: 'Nkora ibikorwa by’ikoranabuhanga',
-      accent: 'bifite akamaro.',
-      viewWork: 'Reba imishinga yanjye',
-      getInTouch: 'Twandikire',
+      role: "Injeniyeri wa porogaramu & Inzobere muri AI",
+      lead: "Mpindura ibitekerezo",
+      accent: "ibisubizo by’ikoranabuhanga bifite ubwenge.",
+      viewWork: "Reba ibikorwa byanjye",
+      getInTouch: "Tuvugane",
       stackNote: 'Nkora sisitemu zikoreshwa koko kuva ku miterere ya database kugeza ku kantu ka nyuma k’ishusho.',
       stats: ['Imyaka y’uburambe', 'Imishinga yarangiye', 'Ikoranabuhanga', 'Abakiriya banyuzwe'],
       scroll: 'Manuka',
+      description: "Nkora porogaramu z’ikoranabuhanga zifite ubwenge, nkubaka ibisubizo bishya bya porogaramu, kandi nkiga uko ubwenge bw’ubukorano (AI) bwakemura ibibazo nyabyo.",
+    },
+    intro: {
+      "label": "Animasiyo y’itangiriro",
+      "loading": "Biratangira",
+      "skip": "Simbuka intangiriro",
+      "enter": "Injira muri portfolio",
+      "soundOn": "Ijwi rirafunguye",
+      "soundOff": "Ijwi rirafunze",
+      "replay": "Ongera urebe intangiriro",
+      "roleA": "Injeniyeri wa porogaramu",
+      "roleB": "Inzobere muri AI",
+      "tagline": "Mpindura ibitekerezo ibisubizo by’ikoranabuhanga bifite ubwenge.",
+      "chapters": [
+        "Kwitegura",
+        "Gukurura",
+        "Kurekura",
+        "Kugera ku ntego",
+        "Umwirondoro"
+      ],
+      "ringsTitle": "Intego",
+      "ringsHint": "Kanda cyangwa ugere ku ruziga",
+      "ring": "Uruziga",
+      "rings": [
+        "Ubuhanga bwa porogaramu",
+        "Ubwenge bw’ubukorano",
+        "Gukemura ibibazo",
+        "Udushya",
+        "Ibisubizo by’ikoranabuhanga"
+      ]
     },
     services: {
       label: 'Ibyo nkora', meta: 'Serivisi', title: 'Ibitekerezo bihinduka', accent: 'umusaruro.',
@@ -369,6 +520,7 @@ export const siteCopy = {
       },
     },
     work: {
+      filter: 'Hitamo imishinga',
       label: 'Imishinga yatoranyijwe', title: 'Sisitemu zikoreshwa', accent: 'koko.',
       intro: 'Imishinga ya vuba, kuva ku mbuga z’ibigo binini kugeza ku bikoresho by’imbere by’ubucuruzi buto.',
       all: 'Yose', caseStudy: 'Reba umushinga', showAll: 'Erekana imishinga yose', showLess: 'Erekana mike', empty: 'Nta mushinga uri muri iki cyiciro.',
@@ -387,6 +539,7 @@ export const siteCopy = {
     shipped: {
       label: 'Ibyasohotse vuba', live: 'Biturutse kuri GitHub', meta: 'GitHub', title: 'Bishya muri', accent: 'repo.',
       noDescription: 'Nta bisobanuro biraboneka.', loading: 'Birimo gufungura…', error: 'GitHub ntisubiza ubu. Reba byose kuri profile yanjye.', updated: 'Byavuguruwe',
+      intro: 'Biturutse kuri GitHub. Ibyo maze iminsi nshyiraho.', publicRepos: 'Repo rusange', followers: 'Abankurikira', inLastYear: 'Imisanzu mu mwaka ushize', dayStreak: 'Iminsi ikurikiranye', busiestDay: 'Umunsi wakozwemo byinshi', noContributions: 'Nta musanzu ku itariki {date}', contributionsOn: 'Imisanzu {n} ku itariki {date}', less: 'Bike', more: 'Byinshi',
     },
     now: {
       label: 'Ubu', meta: 'Byavuguruwe', title: 'Ibyo nibandaho', accent: 'ubu.',
@@ -430,11 +583,18 @@ export const siteCopy = {
       copyEmail: 'Koporora imeri', github: 'Fungura GitHub', login: 'Kwinjira (abakiriya)', language: 'Ururimi', empty: 'Nta bisubizo.', hint: 'gufungura',
     },
     project: {
+      gallery: 'Amafoto', screenshot: 'ifoto', moreProjects: 'Indi mishinga',
+      linkLabels: { github: 'GitHub', live: 'Urubuga rukora', docs: 'Inyandiko', company: 'Ikigo', demo: 'Igerageza', website: 'Ibisobanuro by’umushinga' },
       back: 'Imishinga yose', overview: 'Incamake', challenge: 'Imbogamizi', solution: 'Igisubizo', features: 'Ibiranga by’ingenzi',
       architecture: 'Imiterere', stack: 'Ikoranabuhanga', lessons: 'Amasomo', results: 'Umusaruro', links: 'Imiyoboro',
       role: 'Inshingano', duration: 'Igihe', team: 'Itsinda', year: 'Umwaka', prev: 'Ubanza', next: 'Ukurikira',
       notFound: 'Umushinga ntubonetse', notFoundBody: 'Umushinga ushaka ntubaho cyangwa wimuwe.', home: 'Subira ahabanza', loading: 'Birimo gufungura…',
       cta: 'Urashaka ikintu nk’iki?', ctaBody: 'Mbwira ku mushinga wawe nzagusubiza mu munsi umwe w’akazi.', ctaButton: 'Tangira ikiganiro',
+    },
+    cv: {
+      download: 'Kuramo CV yanjye', short: 'CV', preparing: 'Birategurwa…', subject: 'Gusaba CV',
+      missing: 'CV yanjye iri kuvugururwa ubu. Nyandikira kuri imeri nzakoherereza iheruka uyu munsi.',
+      request: 'Yisabe kuri imeri',
     },
     status: { Production: 'Irakoreshwa', Development: 'Iri gukorwa', 'Academic Project': 'Uw’ishuri', Completed: 'Wararangiye' },
   },

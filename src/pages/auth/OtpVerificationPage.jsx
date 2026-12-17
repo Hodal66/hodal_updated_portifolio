@@ -140,17 +140,17 @@ const OtpVerificationPage = () => {
   if (success) {
     return (
       <div className="text-center">
-        <div className="w-20 h-20 rounded-2xl bg-emerald-500/10 flex items-center justify-center mx-auto mb-6 animate-bounce">
+        <div className="w-20 h-20 rounded-xl bg-emerald-500/10 flex items-center justify-center mx-auto mb-6 animate-bounce">
           <Icon icon="fluent:checkmark-circle-24-filled" width="48" className="text-emerald-500" />
         </div>
-        <h1 className={`text-2xl font-bold mb-3 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+        <h1 className={`text-2xl font-bold mb-3 ${isDark ? 'text-white' : 'text-fg'}`}>
           Email Verified! 🎉
         </h1>
-        <p className={`text-sm mb-6 ${isDark ? 'text-gray-400' : 'text-slate-600'}`}>
+        <p className={`text-sm mb-6 ${isDark ? 'text-muted' : 'text-muted'}`}>
           Your account is now active. Redirecting to dashboard...
         </p>
         <div className="flex justify-center">
-          <div className="w-6 h-6 border-2 border-primary-500 border-t-transparent rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-accent border-t-transparent rounded-full animate-spin" />
         </div>
       </div>
     );
@@ -162,16 +162,16 @@ const OtpVerificationPage = () => {
         <Link to="/" className="inline-block mb-6" aria-label="Go to home">
           <img src={logo} alt="Hodaltech Logo" className="h-12 w-auto mx-auto rounded-xl" />
         </Link>
-        <div className="w-16 h-16 rounded-2xl bg-primary-500/10 flex items-center justify-center mx-auto mb-6">
-          <Icon icon="fluent:mail-checkmark-24-filled" width="36" className="text-primary-500" />
+        <div className="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center mx-auto mb-6">
+          <Icon icon="fluent:mail-checkmark-24-filled" width="36" className="text-accent" />
         </div>
-        <h1 className={`text-2xl font-bold mb-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
+        <h1 className={`text-2xl font-bold mb-2 ${isDark ? 'text-white' : 'text-fg'}`}>
           Verify Your Email
         </h1>
-        <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-slate-600'}`}>
+        <p className={`text-sm ${isDark ? 'text-muted' : 'text-muted'}`}>
           We've sent a 6-digit verification code to
         </p>
-        <p className="text-primary-500 font-medium text-sm mt-1">{email}</p>
+        <p className="text-accent font-medium text-sm mt-1">{email}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6" noValidate>
@@ -204,11 +204,11 @@ const OtpVerificationPage = () => {
               onKeyDown={(e) => handleKeyDown(index, e)}
               className={`w-12 h-14 text-center text-xl font-bold rounded-xl outline-none transition-all duration-200 ${
                 digit
-                  ? 'border-2 border-primary-500 shadow-lg shadow-primary-500/20'
+                  ? 'border-2 border-accent shadow-lg shadow-accent/20'
                   : isDark
-                    ? 'bg-white/5 border border-white/10 text-white focus:border-primary-500'
-                    : 'bg-slate-50 border border-slate-200 text-slate-900 focus:border-primary-500'
-              } ${isDark ? 'text-white' : 'text-slate-900'}`}
+                    ? 'bg-surface border border-line text-white focus:border-accent'
+                    : 'bg-raised/50 border border-line text-fg focus:border-accent'
+              } ${isDark ? 'text-white' : 'text-fg'}`}
               autoFocus={index === 0}
               aria-label={`Digit ${index + 1}`}
             />
@@ -216,7 +216,7 @@ const OtpVerificationPage = () => {
         </div>
 
         {/* Expiry info */}
-        <p className={`text-center text-xs ${isDark ? 'text-gray-500' : 'text-slate-400'}`}>
+        <p className={`text-center text-xs ${isDark ? 'text-subtle' : 'text-muted'}`}>
           Code expires in 5 minutes
         </p>
 
@@ -225,7 +225,7 @@ const OtpVerificationPage = () => {
           type="submit"
           id="verify-otp-submit"
           disabled={!isComplete || loading}
-          className="w-full py-3 bg-gradient-to-r from-primary-500 to-cyan-500 rounded-xl text-white font-semibold shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all duration-300 transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+          className="w-full py-3 bg-gradient-to-r from-accent to-accent-strong rounded-xl text-white font-semibold shadow-lg shadow-accent/20 hover:shadow-accent/20 transition-all duration-300 transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
         >
           {loading ? (
             <span className="flex items-center justify-center gap-2">
@@ -240,7 +240,7 @@ const OtpVerificationPage = () => {
 
         {/* Resend */}
         <div className="text-center">
-          <p className={`text-sm ${isDark ? 'text-gray-400' : 'text-slate-600'}`}>
+          <p className={`text-sm ${isDark ? 'text-muted' : 'text-muted'}`}>
             Didn't receive the code?
           </p>
           <button
@@ -249,8 +249,8 @@ const OtpVerificationPage = () => {
             disabled={resendTimer > 0 || resendLoading}
             className={`mt-2 text-sm font-medium transition-colors ${
               resendTimer > 0 || resendLoading
-                ? 'text-gray-400 cursor-not-allowed'
-                : 'text-primary-500 hover:text-primary-400 cursor-pointer'
+                ? 'text-muted cursor-not-allowed'
+                : 'text-accent hover:text-accent cursor-pointer'
             }`}
           >
             {resendLoading
@@ -266,7 +266,7 @@ const OtpVerificationPage = () => {
         <Link
           to="/register"
           className={`text-sm font-medium flex items-center justify-center gap-2 ${
-            isDark ? 'text-gray-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'
+            isDark ? 'text-muted hover:text-white' : 'text-muted hover:text-fg'
           }`}
         >
           <Icon icon="fluent:arrow-left-24-regular" className="w-4 h-4" />

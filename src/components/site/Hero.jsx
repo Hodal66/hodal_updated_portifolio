@@ -3,7 +3,9 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
 import { config, techStack, stats } from '../../data/config';
 import { useKigaliTime } from '../../hooks/useKigaliTime';
-import { useCopy } from './ui';
+import { useCopy, SplitText } from './ui';
+import CvButton from './CvButton';
+import PrecisionTarget from './PrecisionTarget';
 
 /** Counts up to a stat like "15+" once it scrolls into view. */
 function CountUp({ value }) {
@@ -43,7 +45,7 @@ function CountUp({ value }) {
   );
 }
 
-const Hero = () => {
+const Hero = ({ onReplayIntro }) => {
   const reduce = useReducedMotion();
   const { time } = useKigaliTime();
   const c = useCopy();
@@ -71,16 +73,16 @@ const Hero = () => {
               </span>
               {c.hero.available}
             </a>
-            <span className="inline-flex items-center gap-2 font-mono text-[12px] tracking-wide text-subtle" aria-label={`Kigali time ${time}`}>
+            <span className="inline-flex items-center gap-2 font-mono text-[12px] tracking-wide text-subtle" aria-label={`${c.hero.kigaliTime} ${time}`}>
               <span className="uppercase text-muted">Kigali</span>
               <span className="tabular-nums text-fg/85">{time}</span>
               <span>GMT+2</span>
             </span>
           </motion.div>
 
-          <motion.h1 {...rise(1)} className="mt-8 text-[clamp(2.75rem,8vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-fg">
-            {config.name}
-          </motion.h1>
+          <h1 className="mt-8 text-[clamp(2.75rem,8vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-fg">
+            <SplitText text={config.name} delay={0.12} stagger={0.09} />
+          </h1>
 
           <motion.p {...rise(2)} className="mt-5 text-lg text-muted sm:text-xl">
             {c.hero.role}
@@ -89,6 +91,12 @@ const Hero = () => {
           <motion.p {...rise(3)} className="mt-8 max-w-xl text-[2rem] font-medium leading-[1.1] tracking-[-0.03em] text-fg/90 sm:text-[2.5rem]">
             {c.hero.lead} <span className="font-serif font-normal italic tracking-normal text-accent-strong">{c.hero.accent}</span>
           </motion.p>
+
+          {c.hero.description && (
+            <motion.p {...rise(3)} className="mt-6 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
+              {c.hero.description}
+            </motion.p>
+          )}
 
           <motion.div {...rise(4)} className="mt-10 flex flex-wrap items-center gap-3">
             <a
@@ -104,10 +112,13 @@ const Hero = () => {
             >
               {c.hero.getInTouch}
             </a>
+            <CvButton variant="hero" />
           </motion.div>
         </div>
 
-        <motion.aside {...rise(5)} className="rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-sm">
+        <motion.div {...rise(5)} className="flex flex-col gap-4">
+        <PrecisionTarget onReplay={onReplayIntro} />
+        <aside data-spotlight className="spotlight rounded-xl border border-line bg-surface/80 p-5 backdrop-blur-sm">
           <div className="flex items-center justify-between font-mono text-[11px] text-subtle">
             <span>~/hodal/stack</span>
             <span className="flex items-center gap-1">
@@ -122,7 +133,8 @@ const Hero = () => {
             ))}
           </ul>
           <p className="mt-5 border-t border-line pt-4 text-[13px] leading-relaxed text-muted">{c.hero.stackNote}</p>
-        </motion.aside>
+        </aside>
+        </motion.div>
       </div>
 
       <div className="relative mx-auto max-w-6xl px-5 pb-16 sm:px-8">
