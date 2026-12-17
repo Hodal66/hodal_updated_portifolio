@@ -51,6 +51,11 @@ export const sendEmail = async (to: string, subject: string, text: string, html?
     return;
   }
 
+  if (!config.email.sendgridApiKey && !config.email.smtp.auth.user) {
+    logger.warn(`Email not configured (set HodalTechGridAPIKey or EMAIL_USER/EMAIL_PASS); skipped mail to ${to}`);
+    return;
+  }
+
   const from = config.email.from || "Hodaltech Security <hodalmuheto1@gmail.com>";
 
   // Priority 1: SendGrid

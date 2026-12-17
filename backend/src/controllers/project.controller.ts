@@ -25,6 +25,11 @@ const uploadBufferToCloudinary = (
   buffer: Buffer,
   originalName: string
 ): Promise<{ url: string; publicId: string }> => {
+  if (!config.cloudinary.cloud_name || !config.cloudinary.api_key || !config.cloudinary.api_secret) {
+    return Promise.reject(
+      new ApiError(httpStatus.SERVICE_UNAVAILABLE, 'Image uploads are not configured (set the CLOUDINARY_* variables)')
+    );
+  }
   return new Promise((resolve, reject) => {
     const safeName = originalName
       .replace(/\.[^/.]+$/, '')        // remove extension
