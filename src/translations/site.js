@@ -5,6 +5,8 @@
 export const siteCopy = {
   en: {
     nav: { lightTheme: 'Switch to light theme', darkTheme: 'Switch to dark theme', about: 'About', services: 'Services', work: 'Work', experience: 'Experience', contact: 'Contact', login: 'Client login', menu: 'Menu', close: 'Close menu', search: 'Search' },
+    sound: { turnOn: 'Turn sound on', turnOff: 'Turn sound off', on: 'Sound on', off: 'Sound off' },
+    archer: { show: 'Show the archer', hide: 'Hide the archer', hint: 'Click anywhere and the archer shoots there' },
     hero: {
       kigaliTime: 'Time in Kigali',
       available: 'Available for new projects',
@@ -155,6 +157,8 @@ export const siteCopy = {
 
   fr: {
     nav: { lightTheme: 'Passer au thème clair', darkTheme: 'Passer au thème sombre', about: 'À propos', services: 'Services', work: 'Projets', experience: 'Expérience', contact: 'Contact', login: 'Espace client', menu: 'Menu', close: 'Fermer le menu', search: 'Rechercher' },
+    sound: { turnOn: 'Activer le son', turnOff: 'Couper le son', on: 'Son activé', off: 'Son coupé' },
+    archer: { show: "Afficher l'archer", hide: "Masquer l'archer", hint: "Cliquez n'importe où : l'archer tire à cet endroit" },
     hero: {
       kigaliTime: 'Heure à Kigali',
       available: 'Disponible pour de nouveaux projets',
@@ -305,6 +309,8 @@ export const siteCopy = {
 
   sw: {
     nav: { lightTheme: 'Badili kwenda mandhari angavu', darkTheme: 'Badili kwenda mandhari ya giza', about: 'Kunihusu', services: 'Huduma', work: 'Kazi', experience: 'Uzoefu', contact: 'Mawasiliano', login: 'Ingia (wateja)', menu: 'Menyu', close: 'Funga menyu', search: 'Tafuta' },
+    sound: { turnOn: 'Washa sauti', turnOff: 'Zima sauti', on: 'Sauti imewashwa', off: 'Sauti imezimwa' },
+    archer: { show: 'Onyesha mpiga mishale', hide: 'Ficha mpiga mishale', hint: 'Bofya popote na mpiga mishale atapiga hapo' },
     hero: {
       kigaliTime: 'Saa za Kigali',
       available: 'Ninapatikana kwa miradi mipya',
@@ -455,6 +461,8 @@ export const siteCopy = {
 
   rw: {
     nav: { lightTheme: 'Hindura ujye ku rumuri', darkTheme: 'Hindura ujye ku mwijima', about: 'Ibyanjye', services: 'Serivisi', work: 'Imishinga', experience: 'Uburambe', contact: 'Twandikire', login: 'Kwinjira (abakiriya)', menu: 'Menu', close: 'Funga menu', search: 'Shakisha' },
+    sound: { turnOn: 'Fungura ijwi', turnOff: 'Funga ijwi', on: 'Ijwi rirafunguye', off: 'Ijwi rirafunze' },
+    archer: { show: 'Erekana umurashi', hide: 'Hisha umurashi', hint: 'Kanda aho ari ho hose, umurashi arasa aho' },
     hero: {
       kigaliTime: 'Isaha y’i Kigali',
       available: 'Niteguye imishinga mishya',

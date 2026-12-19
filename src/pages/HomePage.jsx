@@ -18,6 +18,7 @@ import SiteFooter from '../components/site/SiteFooter';
 import CommandPalette from '../components/site/CommandPalette';
 import ParticleField from '../components/site/ParticleField';
 import { shouldPlayIntro } from '../components/intro/shouldPlay';
+import { setIntroOpen as shareIntroOpen } from '../components/archer/introState';
 
 // The intro (and Three.js) only download when the intro actually plays.
 const CinematicIntro = lazy(() => import('../components/intro/CinematicIntro'));
@@ -28,6 +29,12 @@ const HomePage = () => {
   // Remount the hero when the intro ends so its entrance plays in view.
   const [heroKey, setHeroKey] = useState(0);
   const { hash } = useLocation();
+
+  // Let the archer companion step aside while the intro plays.
+  useEffect(() => {
+    shareIntroOpen(introOpen);
+    return () => shareIntroOpen(false);
+  }, [introOpen]);
 
   // Arriving at /#contact (e.g. from a case study) should land on that section.
   useEffect(() => {

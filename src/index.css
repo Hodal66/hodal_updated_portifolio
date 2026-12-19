@@ -6,30 +6,54 @@
 @layer base {
   /* Portfolio design tokens: dark is the default, light overrides */
   :root, .dark {
-    --c-ink: 8 9 10;
-    --c-surface: 14 16 18;
-    --c-raised: 20 23 26;
-    --c-line: 31 35 40;
-    --c-line-strong: 43 48 54;
-    --c-fg: 237 237 238;
-    --c-muted: 154 160 166;
-    --c-subtle: 107 113 119;
-    --c-accent: 45 212 191;
-    --c-accent-strong: 94 234 212;
-    --c-accent-ink: 4 47 42;
+    /* Dark: deep navy, electric blue and controlled cyan */
+    --c-ink: 7 17 31;          /* #07111F background */
+    --c-surface: 11 31 54;     /* #0B1F36 secondary background */
+    --c-raised: 16 36 58;      /* #10243A surface */
+    --c-line: 27 51 82;
+    --c-line-strong: 38 68 104;
+    --c-fg: 255 255 255;       /* #FFFFFF */
+    --c-muted: 148 163 184;    /* #94A3B8 */
+    --c-subtle: 107 127 153;
+    --c-accent: 59 130 246;    /* #3B82F6 */
+    --c-accent-strong: 96 165 250;
+    --c-accent-ink: 4 16 34;   /* dark text on blue keeps AA contrast */
+    --c-accent-2: 34 211 238;  /* #22D3EE */
+    --c-glow: 34 211 238;
+    color-scheme: dark;
   }
   .light {
-    --c-ink: 247 247 244;
-    --c-surface: 255 255 255;
-    --c-raised: 239 239 235;
-    --c-line: 226 226 221;
-    --c-line-strong: 208 208 202;
-    --c-fg: 12 14 15;
-    --c-muted: 74 80 86;
-    --c-subtle: 112 118 124;
-    --c-accent: 13 148 136;
-    --c-accent-strong: 15 118 110;
+    /* Light: pearl white, soft silver and delicate blue */
+    --c-ink: 247 249 252;      /* #F7F9FC background */
+    --c-surface: 255 255 255;  /* #FFFFFF secondary background */
+    --c-raised: 238 243 249;   /* #EEF3F9 surface */
+    --c-line: 220 229 239;     /* #DCE5EF border */
+    --c-line-strong: 197 210 225;
+    --c-fg: 15 23 42;          /* #0F172A */
+    --c-muted: 88 105 128;     /* #64748B, a shade darker for AA on surfaces */
+    --c-subtle: 107 121 141;
+    --c-accent: 37 99 235;     /* #2563EB */
+    --c-accent-strong: 29 78 216;
     --c-accent-ink: 255 255 255;
+    --c-accent-2: 8 145 178;   /* #0891B2 */
+    --c-glow: 37 99 235;
+    color-scheme: light;
+  }
+
+  /* Smooth theme change when the View Transitions API is missing. */
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition-property: background-color, border-color, color, fill, stroke, box-shadow, outline-color !important;
+    transition-duration: 0.45s !important;
+    transition-timing-function: ease !important;
+    transition-delay: 0s !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
   }
 
   html {
@@ -180,15 +204,15 @@
 
   /* Dark mode grid */
   .dark .bg-grid {
-    background-image: linear-gradient(rgba(20,184,166,0.03) 1px, transparent 1px), 
-                      linear-gradient(90deg, rgba(20,184,166,0.03) 1px, transparent 1px);
+    background-image: linear-gradient(rgb(var(--c-accent) / 0.04) 1px, transparent 1px), 
+                      linear-gradient(90deg, rgb(var(--c-accent) / 0.04) 1px, transparent 1px);
     background-size: 60px 60px;
   }
 
   /* Light mode grid */
   .light .bg-grid {
-    background-image: linear-gradient(rgba(20,184,166,0.05) 1px, transparent 1px), 
-                      linear-gradient(90deg, rgba(20,184,166,0.05) 1px, transparent 1px);
+    background-image: linear-gradient(rgb(var(--c-accent) / 0.06) 1px, transparent 1px), 
+                      linear-gradient(90deg, rgb(var(--c-accent) / 0.06) 1px, transparent 1px);
     background-size: 60px 60px;
   }
 

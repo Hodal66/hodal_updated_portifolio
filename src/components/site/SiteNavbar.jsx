@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, ChevronDown, Menu, Moon, Search, Sun, X } from 'lucide-react';
-import { useTheme } from '../../contexts/ThemeContext';
+import { ArrowUpRight, Check, ChevronDown, Menu, Search, X } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useCopy } from './ui';
 import CvButton from './CvButton';
+import SoundToggle from './SoundToggle';
+import ThemeSwitcher from './ThemeSwitcher';
 
 export const NAV_SECTIONS = ['about', 'services', 'work', 'experience', 'contact'];
 
@@ -50,7 +51,6 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef(null);
-  const { isDark, toggleTheme } = useTheme();
   const { language, changeLanguage, languages } = useLanguage();
   const c = useCopy();
   const active = useActiveSection(onHome);
@@ -169,9 +169,8 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
             </AnimatePresence>
           </div>
 
-          <button type="button" onClick={toggleTheme} className={iconBtn} aria-label={isDark ? c.nav.lightTheme : c.nav.darkTheme}>
-            {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-          </button>
+          <SoundToggle />
+          <ThemeSwitcher />
 
           <CvButton variant="nav" />
 
