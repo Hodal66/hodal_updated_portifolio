@@ -3,6 +3,8 @@
  * Wraps content in a high-conversion, responsive HTML structure.
  */
 
+import { config } from '../config';
+
 interface TemplateOptions {
   title: string;
   preheader?: string;
@@ -46,7 +48,7 @@ export const wrapInTemplate = (options: TemplateOptions): string => {
               <table class="main" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top: 40px;">
                 <tr>
                   <td class="header">
-                    <a href="https://hodaltech.space" class="brand">HODALTECH</a>
+                    <a href="${config.frontendUrl}" class="brand">HODALTECH</a>
                     <h1 style="margin-top: 10px;">${title}</h1>
                   </td>
                 </tr>
@@ -114,7 +116,7 @@ export const getAdminNotificationTemplate = (subject: string, details: string) =
     </div>
     <p>Please log in to the command center to manage this activity.</p>
   `,
-  actionUrl: 'https://hodaltech.space/login',
+  actionUrl: `${config.frontendUrl}/login`,
   actionText: 'Access Command Center',
   footerText: 'Internal System Notification • Admin Only'
 });

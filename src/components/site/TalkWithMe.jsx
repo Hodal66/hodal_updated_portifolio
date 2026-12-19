@@ -280,7 +280,7 @@ function Panel({ open, onClose, initialTopic }) {
             <p>{c.failed}</p>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={send} className="rounded-md border border-red-400/40 px-3 py-1.5 font-medium hover:bg-red-400/10">{c.retry}</button>
-              <a href={mailBody()} className="rounded-md border border-line-strong px-3 py-1.5 font-medium text-fg hover:bg-raised">{c.viaEmail}</a>
+              <a href={`mailto:${config.email}`} onClick={(e) => { e.currentTarget.href = mailBody(); }} className="rounded-md border border-line-strong px-3 py-1.5 font-medium text-fg hover:bg-raised">{c.viaEmail}</a>
             </div>
           </div>
         )}

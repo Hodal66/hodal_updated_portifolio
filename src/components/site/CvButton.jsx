@@ -39,7 +39,7 @@ export async function downloadCv() {
 
 const STYLES = {
   hero: 'group relative inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-accent/40 bg-accent/[0.07] px-5 py-3 text-sm font-semibold text-accent-strong transition-colors duration-150 hover:border-accent hover:bg-accent/15',
-  nav: 'group relative hidden items-center gap-1.5 whitespace-nowrap rounded-md border border-accent/40 bg-accent/[0.07] px-3 py-2 text-sm font-medium text-accent-strong transition-colors duration-150 hover:border-accent hover:bg-accent/15 md:inline-flex',
+  nav: 'group relative hidden items-center gap-1.5 whitespace-nowrap rounded-md border border-accent/40 bg-accent/[0.07] px-3 py-2 text-sm font-medium text-accent-strong transition-colors duration-150 hover:border-accent hover:bg-accent/15 lg:inline-flex',
   menu: 'group relative mt-3 flex w-full items-center justify-center gap-2 rounded-md border border-accent/40 bg-accent/[0.07] py-2.5 text-sm font-medium text-accent-strong',
 };
 
@@ -69,7 +69,7 @@ export default function CvButton({ variant = 'hero', className = '', onDone }) {
   const mailto = `mailto:${config.email}?subject=${encodeURIComponent(c.cv.subject)}`;
 
   return (
-    <span className={`relative inline-flex ${variant === 'menu' ? 'w-full' : ''} ${variant === 'nav' ? 'max-md:hidden' : ''}`}>
+    <span className={`relative inline-flex ${variant === 'menu' ? 'w-full' : ''} ${variant === 'nav' ? 'max-lg:hidden' : ''}`}>
       <button type="button" onClick={onClick} aria-busy={state === 'loading'} className={`${STYLES[variant]} ${className}`} title={c.cv.download}>
         {state === 'loading' ? (
           <Loader2 className="size-4 animate-spin" aria-hidden />

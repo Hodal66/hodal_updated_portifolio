@@ -102,15 +102,7 @@ const MeetingRoom = () => {
           // Still allow joining without media
         }
 
-        // Socket: join room
-        if (socket) {
-          socket.emit('meeting:join', {
-            meetingId,
-            userId: user._id,
-            userName: user.name,
-          });
-        }
-
+        // Joining the realtime room happens in its own effect below, once the socket is connected.
         setLoading(false);
       } catch (err) {
         setError(err.message || 'Failed to join meeting');
@@ -134,17 +126,22 @@ const MeetingRoom = () => {
       });
       peersRef.current = {};
 
-      if (socket) {
-        socket.emit('meeting:leave', {
-          meetingId,
-          userId: user?._id,
-          userName: user?.name,
-        });
-      }
-
       leaveMeetingAPI(meetingId).catch(() => {});
     };
   }, [meetingId, user]);
+
+  // ─── Join the realtime room ───
+  // The socket often connects after the page mounts, so join whenever it becomes
+  // available (and again after a new socket), not only on the first render.
+  const userId = user?._id;
+  const userName = user?.name;
+  useEffect(() => {
+    if (!socket || loading || error || !userId || !meetingId) return undefined;
+    socket.emit('meeting:join', { meetingId, userId, userName });
+    return () => {
+      socket.emit('meeting:leave', { meetingId, userId, userName });
+    };
+  }, [socket, loading, error, meetingId, userId, userName]);
 
   // ─── Create peer connection ───
   const createPeerConnection = useCallback((targetSocketId, targetUserId, targetUserName, isInitiator) => {

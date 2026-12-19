@@ -29,7 +29,7 @@ const envVarsSchema = Joi.object()
     REDIS_URL: Joi.string().description('Redis URL for rate limiting, OTP storage and realtime fan-out'),
     KV_URL: Joi.string().description('Redis URL set by the Upstash integration (used if REDIS_URL is missing)'),
     SENDGRID_DYNAMIC_TEMPLATE_ID: Joi.string().allow('').description('SendGrid Dynamic Template ID'),
-    FRONTEND_URL: Joi.string().default('https://hodaltech.online'),
+    FRONTEND_URL: Joi.string().default('https://hodalmuheto.zebracode.app'),
     CORS_ORIGINS: Joi.string().allow('').default('').description('Extra comma-separated origins allowed to call the API'),
   })
   .or('DATABASE_URL', 'POSTGRES_URL')

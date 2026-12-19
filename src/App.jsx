@@ -4,11 +4,14 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { pageVariants } from './lib/motion';
 import { useSpotlight } from './hooks/useSpotlight';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { SoundProvider } from './contexts/SoundContext';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { SocketProvider } from './contexts/SocketContext';
 import { NotificationProvider } from './contexts/NotificationContext';
 import ErrorBoundary from './components/ErrorBoundary';
+import ArcherCompanion from './components/archer/ArcherCompanion';
+import { useIntroOpen } from './components/archer/introState';
 
 // ─── Shared Layouts ──────────────────────────────────────────
 import AuthLayout from './layouts/AuthLayout';
@@ -38,6 +41,7 @@ const lazyWithRetry = (componentImport) =>
 // ─── Public Pages ─────────────────────────────────────────────
 const HomePage = lazyWithRetry(() => import('./pages/HomePage'));
 const ProjectDetailPage = lazyWithRetry(() => import('./pages/ProjectDetailPage'));
+const NotFoundPage = lazyWithRetry(() => import('./pages/NotFoundPage'));
 
 // ─── Auth Pages ───────────────────────────────────────────────
 const LoginPage = lazyWithRetry(() => import('./pages/auth/LoginPage'));
@@ -85,12 +89,17 @@ const routeGroup = (pathname) => {
 const AnimatedRoutes = () => {
   const location = useLocation();
   const group = routeGroup(location.pathname);
+  const introOpen = useIntroOpen();
+  // The archer lives on the public site (home and case studies), outside the
+  // page transition so it is not re-created on every navigation.
+  const showArcher = group !== 'dashboard' && group !== 'auth';
 
   React.useEffect(() => {
     if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [group]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
+    <>
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={group} variants={pageVariants} initial="initial" animate="animate" exit="exit">
         <Suspense fallback={<PageLoader />}>
@@ -120,11 +129,16 @@ const AnimatedRoutes = () => {
               <Route path="contact-messages" element={<DashboardContactMessages />} />
               <Route path="files" element={<DashboardFiles />} />
               <Route path="settings" element={<DashboardSettings />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Route>
+
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </motion.div>
     </AnimatePresence>
+    {showArcher && <ArcherCompanion paused={introOpen} />}
+    </>
   );
 };
 
@@ -134,6 +148,7 @@ const App = () => {
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
       <ThemeProvider>
+        <SoundProvider>
         <LanguageProvider>
           <AuthProvider>
             <SocketProvider>
@@ -145,6 +160,7 @@ const App = () => {
             </SocketProvider>
           </AuthProvider>
         </LanguageProvider>
+        </SoundProvider>
       </ThemeProvider>
       </MotionConfig>
     </ErrorBoundary>

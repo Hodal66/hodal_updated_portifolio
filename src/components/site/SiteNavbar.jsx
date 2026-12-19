@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, ChevronDown, Menu, MessageCircle, Moon, Search, Sun, X } from 'lucide-react';
-import { useTheme } from '../../contexts/ThemeContext';
+import { Check, ChevronDown, Menu, MessageCircle, Search, X } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useCopy } from './ui';
 import CvButton from './CvButton';
 import TalkWithMe, { openTalk } from './TalkWithMe';
+import SoundToggle from './SoundToggle';
+import ThemeSwitcher from './ThemeSwitcher';
 
 export const NAV_SECTIONS = ['about', 'services', 'work', 'experience', 'contact'];
 
@@ -50,7 +51,6 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const langRef = useRef(null);
-  const { isDark, toggleTheme } = useTheme();
   const { language, changeLanguage, languages } = useLanguage();
   const c = useCopy();
   const active = useActiveSection(onHome);
@@ -92,7 +92,7 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {NAV_SECTIONS.map((id) => (
             <li key={id}>
               <a
@@ -169,9 +169,8 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
             </AnimatePresence>
           </div>
 
-          <button type="button" onClick={toggleTheme} className={iconBtn} aria-label={isDark ? c.nav.lightTheme : c.nav.darkTheme}>
-            {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
-          </button>
+          <SoundToggle />
+          <ThemeSwitcher />
 
           <CvButton variant="nav" />
 
@@ -194,7 +193,7 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
             aria-label={open ? c.nav.close : c.nav.menu}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
-            className={`${iconBtn} md:hidden`}
+            className={`${iconBtn} lg:hidden`}
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -208,7 +207,7 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-            className="absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-y border-line bg-ink px-5 pb-5 shadow-2xl shadow-black/30 md:hidden"
+            className="absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-y border-line bg-ink px-5 pb-5 shadow-2xl shadow-black/30 lg:hidden"
           >
             <ul className="flex flex-col py-2">
               {NAV_SECTIONS.map((id) => (

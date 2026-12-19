@@ -30,6 +30,25 @@ export function parseCalendar(html) {
   return days;
 }
 
+// GitHub occasionally drops a connection; one quick retry hides most of those blips.
+async function fetchCalendar(user, attempts = 2) {
+  let lastError;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      const r = await fetch(`https://github.com/users/${user}/contributions`, {
+        headers: { 'User-Agent': 'portfolio-contributions', Accept: 'text/html' },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
+      return await r.text();
+    } catch (err) {
+      lastError = err;
+      if (i < attempts - 1) await new Promise((done) => setTimeout(done, 400));
+    }
+  }
+  throw lastError;
+}
+
 export default async function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const user = (url.searchParams.get('user') || ALLOWED[0] || '').trim();
@@ -39,11 +58,7 @@ export default async function handler(req, res) {
     return res.end(JSON.stringify({ error: 'Unknown user' }));
   }
   try {
-    const r = await fetch(`https://github.com/users/${user}/contributions`, {
-      headers: { 'User-Agent': 'portfolio-contributions', Accept: 'text/html' },
-    });
-    if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
-    const days = parseCalendar(await r.text());
+    const days = parseCalendar(await fetchCalendar(user));
     if (!days.length) throw new Error('No calendar found');
     const total = days.reduce((s, d) => s + d.count, 0);
     res.statusCode = 200;

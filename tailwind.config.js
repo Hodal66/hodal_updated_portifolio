@@ -23,6 +23,7 @@ export default {
           DEFAULT: 'rgb(var(--c-accent) / <alpha-value>)',
           strong: 'rgb(var(--c-accent-strong) / <alpha-value>)',
           ink: 'rgb(var(--c-accent-ink) / <alpha-value>)',
+          2: 'rgb(var(--c-accent-2) / <alpha-value>)',
         },
         primary: {
           50: '#f0fdfa',
