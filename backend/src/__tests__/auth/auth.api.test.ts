@@ -1,7 +1,7 @@
 /**
  * Auth API Endpoint Integration Tests
  * 
- * Tests require a running MongoDB instance.
+ * Database tests run only when TEST_DATABASE_URL points at a Postgres test database.
  * Run with: npm test -- --testPathPattern=auth.api.test
  */
 
@@ -11,7 +11,8 @@ import app from '../../application';
 import { db, pool, users, otps } from '../../db';
 
 // ─────────────── Test Configuration ───────────────
-const TEST_DB_URI = process.env.TEST_DATABASE_URL || process.env.DATABASE_URL || '';
+// Only a database named for tests is used, so a run never touches production data.
+const TEST_DB_URI = process.env.TEST_DATABASE_URL || '';
 let connected = false;
 const connection = { get readyState() { return connected ? 1 : 0; } };
 

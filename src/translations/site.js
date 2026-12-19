@@ -142,6 +142,7 @@ export const siteCopy = {
       architecture: 'Architecture', stack: 'Tech stack', lessons: 'Lessons learned', results: 'Results', links: 'Links',
       role: 'Role', duration: 'Duration', team: 'Team', year: 'Year', prev: 'Previous', next: 'Next',
       notFound: 'Project not found', notFoundBody: "The project you're looking for doesn't exist or has moved.", home: 'Back to home', loading: 'Loading project…',
+      pageNotFound: 'Page not found', pageNotFoundBody: "This page doesn't exist or has moved.",
       cta: 'Want something like this?', ctaBody: "Tell me about your project and I'll reply within a working day.", ctaButton: 'Start a conversation',
     },
     cv: {
@@ -291,6 +292,7 @@ export const siteCopy = {
       architecture: 'Architecture', stack: 'Technologies', lessons: 'Leçons apprises', results: 'Résultats', links: 'Liens',
       role: 'Rôle', duration: 'Durée', team: 'Équipe', year: 'Année', prev: 'Précédent', next: 'Suivant',
       notFound: 'Projet introuvable', notFoundBody: "Le projet que vous cherchez n'existe pas ou a été déplacé.", home: "Retour à l'accueil", loading: 'Chargement du projet…',
+      pageNotFound: 'Page introuvable', pageNotFoundBody: "Cette page n'existe pas ou a été déplacée.",
       cta: 'Vous voulez quelque chose de similaire ?', ctaBody: 'Parlez-moi de votre projet, je réponds sous un jour ouvré.', ctaButton: 'Lancer la conversation',
     },
     cv: {
@@ -440,6 +442,7 @@ export const siteCopy = {
       architecture: 'Usanifu', stack: 'Teknolojia', lessons: 'Mafunzo', results: 'Matokeo', links: 'Viungo',
       role: 'Jukumu', duration: 'Muda', team: 'Timu', year: 'Mwaka', prev: 'Uliopita', next: 'Unaofuata',
       notFound: 'Mradi haukupatikana', notFoundBody: 'Mradi unaoutafuta haupo au umehamishwa.', home: 'Rudi mwanzo', loading: 'Inapakia mradi…',
+      pageNotFound: 'Ukurasa haukupatikana', pageNotFoundBody: 'Ukurasa huu haupo au umehamishwa.',
       cta: 'Unataka kitu kama hiki?', ctaBody: 'Niambie kuhusu mradi wako na nitajibu ndani ya siku moja ya kazi.', ctaButton: 'Anza mazungumzo',
     },
     cv: {
@@ -589,6 +592,7 @@ export const siteCopy = {
       architecture: 'Imiterere', stack: 'Ikoranabuhanga', lessons: 'Amasomo', results: 'Umusaruro', links: 'Imiyoboro',
       role: 'Inshingano', duration: 'Igihe', team: 'Itsinda', year: 'Umwaka', prev: 'Ubanza', next: 'Ukurikira',
       notFound: 'Umushinga ntubonetse', notFoundBody: 'Umushinga ushaka ntubaho cyangwa wimuwe.', home: 'Subira ahabanza', loading: 'Birimo gufungura…',
+      pageNotFound: 'Iyi paji ntibonetse', pageNotFoundBody: 'Iyi paji ntibaho cyangwa yimuwe.',
       cta: 'Urashaka ikintu nk’iki?', ctaBody: 'Mbwira ku mushinga wawe nzagusubiza mu munsi umwe w’akazi.', ctaButton: 'Tangira ikiganiro',
     },
     cv: {

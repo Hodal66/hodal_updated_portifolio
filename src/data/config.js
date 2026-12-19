@@ -7,7 +7,7 @@ export const config = {
   tagline: 'Crafting Digital Experiences That Matter',
   email: 'mhthodol@gmail.com',
   location: 'Kigali, Rwanda',
-  website: 'hodaltech.space',
+  website: 'hodalmuheto.zebracode.app',
   github: 'github.com/Hodal66',
   linkedin: 'linkedin.com/in/muheto-hodal-23311a211',
   phone: '+250 782 439 775',
