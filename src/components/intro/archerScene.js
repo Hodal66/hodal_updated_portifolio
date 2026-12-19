@@ -2,7 +2,7 @@
  * "The Arrow of Identity" — the cinematic 3D opening for the homepage.
  *
  * Everything here is built procedurally with Three.js (no external models,
- * textures or sounds), so there is nothing to license and the whole scene
+ * or textures; sounds are synthesised by src/lib/sound), so there is nothing to license and the whole scene
  * ships in one lazily loaded chunk.
  *
  * The scene is driven by a single clock. `TIMELINE` lists the beats; the React
@@ -780,125 +780,6 @@ function shotParam(t) {
   return 1;
 }
 
-/* ------------------------------------------------------------------- sound */
-
-/** Procedural sound design (Web Audio). Off by default; nothing loads from the network. */
-class IntroSound {
-  constructor() {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    this.ctx = AC ? new AC() : null;
-    if (!this.ctx) return;
-    this.master = this.ctx.createGain();
-    this.master.gain.value = 0.55;
-    this.master.connect(this.ctx.destination);
-    const len = this.ctx.sampleRate * 2;
-    this.noise = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-    const d = this.noise.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-  }
-  noiseSrc() {
-    const s = this.ctx.createBufferSource();
-    s.buffer = this.noise;
-    s.loop = true;
-    return s;
-  }
-  env(node, at, peak, attack, decay) {
-    node.gain.setValueAtTime(0.0001, at);
-    node.gain.exponentialRampToValueAtTime(peak, at + attack);
-    node.gain.exponentialRampToValueAtTime(0.0001, at + attack + decay);
-  }
-  play(name, dur = 1) {
-    if (!this.ctx) return;
-    const t = this.ctx.currentTime + 0.01;
-    const c = this.ctx;
-    if (name === 'creak') {
-      const n = this.noiseSrc();
-      const f = c.createBiquadFilter();
-      f.type = 'bandpass';
-      f.frequency.setValueAtTime(380, t);
-      f.frequency.linearRampToValueAtTime(620, t + dur);
-      f.Q.value = 9;
-      const g = c.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.06, t + dur * 0.8);
-      g.gain.linearRampToValueAtTime(0.0001, t + dur);
-      n.connect(f).connect(g).connect(this.master);
-      n.start(t);
-      n.stop(t + dur + 0.1);
-    } else if (name === 'twang') {
-      const o = c.createOscillator();
-      o.type = 'triangle';
-      o.frequency.setValueAtTime(140, t);
-      o.frequency.exponentialRampToValueAtTime(95, t + 0.4);
-      const g = c.createGain();
-      this.env(g, t, 0.5, 0.004, 0.45);
-      o.connect(g).connect(this.master);
-      o.start(t);
-      o.stop(t + 0.6);
-      const n = this.noiseSrc();
-      const ng = c.createGain();
-      this.env(ng, t, 0.25, 0.002, 0.08);
-      n.connect(ng).connect(this.master);
-      n.start(t);
-      n.stop(t + 0.15);
-    } else if (name === 'whoosh') {
-      const n = this.noiseSrc();
-      const f = c.createBiquadFilter();
-      f.type = 'bandpass';
-      f.Q.value = 1.4;
-      f.frequency.setValueAtTime(500, t);
-      f.frequency.exponentialRampToValueAtTime(2400, t + dur * 0.7);
-      f.frequency.exponentialRampToValueAtTime(900, t + dur);
-      const g = c.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.22, t + dur * 0.6);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      n.connect(f).connect(g).connect(this.master);
-      n.start(t);
-      n.stop(t + dur + 0.1);
-    } else if (name === 'impact') {
-      const o = c.createOscillator();
-      o.frequency.setValueAtTime(90, t);
-      o.frequency.exponentialRampToValueAtTime(38, t + 0.5);
-      const g = c.createGain();
-      this.env(g, t, 0.8, 0.005, 0.6);
-      o.connect(g).connect(this.master);
-      o.start(t);
-      o.stop(t + 0.8);
-      [880, 1318.5, 1760].forEach((fq, i) => {
-        const s = c.createOscillator();
-        s.type = 'sine';
-        s.frequency.value = fq;
-        const sg = c.createGain();
-        this.env(sg, t + 0.05 + i * 0.07, 0.07, 0.02, 2.6);
-        s.connect(sg).connect(this.master);
-        s.start(t);
-        s.stop(t + 3.2);
-      });
-    } else if (name === 'reveal') {
-      [220, 329.6, 440, 659.3].forEach((fq, i) => {
-        const s = c.createOscillator();
-        s.type = 'sine';
-        s.frequency.value = fq;
-        const sg = c.createGain();
-        sg.gain.setValueAtTime(0.0001, t);
-        sg.gain.exponentialRampToValueAtTime(0.05 / (i + 1), t + 1.2);
-        sg.gain.exponentialRampToValueAtTime(0.0001, t + 4.5);
-        s.connect(sg).connect(this.master);
-        s.start(t);
-        s.stop(t + 4.6);
-      });
-    }
-  }
-  dispose() {
-    try {
-      this.ctx?.close();
-    } catch {
-      /* ignore */
-    }
-  }
-}
-
 /* ------------------------------------------------------------------- scene */
 
 /**
@@ -991,7 +872,8 @@ export function createArcherScene(canvas, opts = {}) {
       .normalize();
 
   // State.
-  let sound = null;
+  // Shared SoundManager (src/lib/sound); it checks the global on/off itself.
+  const sound = opts.sound || null;
   let soundOn = false;
   const fired = new Set();
   let phase = '';
@@ -1042,11 +924,11 @@ export function createArcherScene(canvas, opts = {}) {
     else setPhase('done');
 
     if (soundOn && sound) {
-      cue('creak', T.draw0 + 0.2, () => sound.play('creak', T.draw1 - T.draw0));
-      cue('twang', T.release, () => sound.play('twang'));
-      cue('whoosh', T.release + 0.02, () => sound.play('whoosh', T.flight));
-      cue('impact', hit, () => sound.play('impact'));
-      cue('reveal', T.reveal, () => sound.play('reveal'));
+      cue('creak', T.draw0 + 0.2, () => sound.play('draw', { dur: T.draw1 - T.draw0 - 0.2, gain: 0.8 }));
+      cue('twang', T.release, () => sound.play('release', { force: true }));
+      cue('whoosh', T.release + 0.02, () => sound.play('whoosh', { dur: T.flight, pan: -0.3, panTo: 0.3, gain: 2.4, force: true }));
+      cue('impact', hit, () => sound.play('impactDeep', { force: true }));
+      cue('reveal', T.reveal, () => sound.play('reveal', { force: true }));
     }
 
     // Atmosphere fades in.
@@ -1330,9 +1212,6 @@ export function createArcherScene(canvas, opts = {}) {
     },
     setSound(on) {
       soundOn = on;
-      if (on && !sound) sound = new IntroSound();
-      if (on) sound?.ctx?.resume?.();
-      else sound?.ctx?.suspend?.();
       // Do not replay sounds for beats that already passed.
       ['creak', 'twang', 'whoosh', 'impact', 'reveal'].forEach((n) => {
         const at = { creak: TIMELINE.draw0 + 0.2, twang: TIMELINE.release, whoosh: TIMELINE.release + 0.02, impact: TIMELINE.hit, reveal: TIMELINE.reveal }[n];
@@ -1344,7 +1223,6 @@ export function createArcherScene(canvas, opts = {}) {
       cancelAnimationFrame(raf);
       ro?.disconnect();
       window.removeEventListener('resize', resize);
-      sound?.dispose();
       scene.traverse((o) => {
         o.geometry?.dispose?.();
         const m = o.material;

@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { useCopy } from '../site/ui';
 import IdentityReveal from './IdentityReveal';
+import { useSound } from '../../contexts/SoundContext';
+import soundManager from '../../lib/sound/soundManager';
 
 import { SEEN_KEY } from './shouldPlay';
 
@@ -40,7 +42,7 @@ const CinematicIntro = ({ onClose }) => {
   const [phase, setPhase] = useState(mode === 'static' ? 'reveal' : 'loading');
   const [ready, setReady] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [sound, setSound] = useState(false);
+  const { enabled: sound, toggle: toggleGlobalSound } = useSound();
   const [leaving, setLeaving] = useState(false);
   const closedRef = useRef(false);
 
@@ -70,6 +72,7 @@ const CinematicIntro = ({ onClose }) => {
         try {
           const s = createArcherScene(canvasRef.current, {
             quality: params.get('introQuality') || pickQuality(),
+            sound: soundManager,
             startAt,
             paused,
             onPhase: (p) => {
@@ -132,11 +135,12 @@ const CinematicIntro = ({ onClose }) => {
     };
   }, [close]);
 
-  const toggleSound = () => {
-    const next = !sound;
-    setSound(next);
-    sceneRef.current?.setSound(next);
-  };
+  const toggleSound = () => toggleGlobalSound();
+
+  // Follow the site-wide sound preference.
+  useEffect(() => {
+    if (!closedRef.current) sceneRef.current?.setSound(sound);
+  }, [sound, ready]);
 
   const chapterIndex = { atmosphere: 0, raise: 1, draw: 1, flight: 2, impact: 3, reveal: 4, done: 4 }[phase] ?? 0;
   const revealing = phase === 'reveal' || phase === 'done';
