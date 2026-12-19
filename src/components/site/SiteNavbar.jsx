@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, ChevronDown, Menu, Moon, Search, Sun, X } from 'lucide-react';
+import { Check, ChevronDown, Menu, MessageCircle, Moon, Search, Sun, X } from 'lucide-react';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useCopy } from './ui';
 import CvButton from './CvButton';
+import TalkWithMe, { openTalk } from './TalkWithMe';
 
 export const NAV_SECTIONS = ['about', 'services', 'work', 'experience', 'contact'];
 
@@ -175,13 +175,19 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
 
           <CvButton variant="nav" />
 
-          <Link
-            to="/login"
-            className="hidden items-center gap-1.5 whitespace-nowrap rounded-md border border-line-strong bg-raised px-3.5 py-2 text-sm font-medium text-fg transition-colors duration-150 hover:border-accent/50 hover:text-accent-strong sm:inline-flex"
+          <button
+            type="button"
+            onClick={() => openTalk()}
+            aria-label={c.nav.talk}
+            className="group relative inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-md bg-accent px-2.5 text-sm font-semibold text-accent-ink transition-colors duration-150 hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 sm:px-3.5"
           >
-            {c.nav.login}
-            <ArrowUpRight className="size-3.5" />
-          </Link>
+            <span className="relative hidden size-2 sm:flex">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent-ink/40 motion-reduce:hidden" />
+              <span className="relative inline-flex size-2 rounded-full bg-accent-ink/80" />
+            </span>
+            <MessageCircle className="size-4 sm:hidden" />
+            <span className="hidden sm:inline">{c.nav.talk}</span>
+          </button>
 
           <button
             type="button"
@@ -226,12 +232,18 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
               ))}
             </div>
             <CvButton variant="menu" onDone={() => setOpen(false)} />
-            <Link to="/login" className="mt-3 block w-full rounded-md border border-line-strong bg-raised py-2.5 text-center text-sm font-medium text-fg">
-              {c.nav.login}
-            </Link>
+            <button
+              type="button"
+              onClick={() => { setOpen(false); openTalk(); }}
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-md bg-accent py-2.5 text-sm font-semibold text-accent-ink"
+            >
+              <MessageCircle className="size-4" />
+              {c.nav.talk}
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
+      <TalkWithMe />
     </header>
   );
 };

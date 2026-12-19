@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Check, Copy, Loader2, Mail, Phone } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Loader2, Mail, MessageCircle, Phone } from 'lucide-react';
 import { config } from '../../data/config';
 import { submitContactForm } from '../../services/api';
 import { useKigaliTime } from '../../hooks/useKigaliTime';
+import { openTalk } from './TalkWithMe';
 import { GithubIcon, Label, LinkedinIcon, Reveal, useCopy } from './ui';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -139,6 +140,14 @@ const Contact = () => {
           </span>
           <span className="hidden h-4 w-px bg-line-strong sm:block" />
           <span>{c.reply[replyKey]}</span>
+          <span className="hidden h-4 w-px bg-line-strong sm:block" />
+          <button
+            type="button"
+            onClick={() => openTalk()}
+            className="inline-flex items-center gap-1.5 font-medium text-accent-strong underline-offset-4 hover:underline"
+          >
+            <MessageCircle className="size-4" /> {copy.talk.button}
+          </button>
         </p>
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
