@@ -4,7 +4,7 @@
 
 export const siteCopy = {
   en: {
-    nav: { lightTheme: 'Switch to light theme', darkTheme: 'Switch to dark theme', about: 'About', services: 'Services', work: 'Work', experience: 'Experience', contact: 'Contact', login: 'Client login', menu: 'Menu', close: 'Close menu', search: 'Search' },
+    nav: { lightTheme: 'Switch to light theme', darkTheme: 'Switch to dark theme', about: 'About', services: 'Services', work: 'Work', experience: 'Experience', contact: 'Contact', talk: "Talk with me", menu: 'Menu', close: 'Close menu', search: 'Search' },
     sound: { turnOn: 'Turn sound on', turnOff: 'Turn sound off', on: 'Sound on', off: 'Sound off' },
     archer: { show: 'Show the archer', hide: 'Hide the archer', hint: 'Click anywhere and the archer shoots there' },
     hero: {
@@ -135,7 +135,7 @@ export const siteCopy = {
     footer: { rights: 'Designed and built in Kigali.', top: 'Back to top' },
     palette: {
       placeholder: 'Type a command or search…', sections: 'Go to', actions: 'Actions', theme: 'Toggle light / dark theme',
-      copyEmail: 'Copy email address', github: 'Open GitHub', login: 'Client login', language: 'Language', empty: 'No results.', hint: 'to open',
+      copyEmail: 'Copy email address', github: 'Open GitHub', talk: "Talk with me", language: 'Language', empty: 'No results.', hint: 'to open',
     },
     project: {
       gallery: 'Gallery', screenshot: 'screenshot', moreProjects: 'More projects',
@@ -147,6 +147,7 @@ export const siteCopy = {
       pageNotFound: 'Page not found', pageNotFoundBody: "This page doesn't exist or has moved.",
       cta: 'Want something like this?', ctaBody: "Tell me about your project and I'll reply within a working day.", ctaButton: 'Start a conversation',
     },
+    talk: {"button": "Talk with me", "title": "Talk with me", "online": "At my desk", "away": "Away, replies soon", "typing": "Hodal is typing", "greeting": "Hi, I'm Hodal. Thanks for stopping by.", "greetingAgain": "Let's start fresh.", "askTopic": "What would you like to talk about?", "topics": {"project": "Start a project", "hire": "Hire me", "collab": "Collaborate", "hello": "Just saying hi"}, "askMessage": {"project": "Tell me about it: what are you building, and roughly when do you need it?", "hire": "Tell me about the role and the team you're hiring for.", "collab": "What do you have in mind? I love building with good people.", "hello": "Hello! What's on your mind?"}, "ack": {"project": "That sounds exciting.", "hire": "Thanks, I'd love to hear more.", "collab": "Nice, I like the sound of that.", "hello": "Love that."}, "askName": "What's your name?", "askEmail": "Nice to meet you, {name}. Where should I send my reply?", "sending": "Perfect, sending this to my inbox now.", "sendingShort": "Sending…", "sent": "Done, {name}. Your message is in my inbox.", "failed": "I couldn't deliver that just now. Try again, or send it by email.", "retry": "Try again", "viaEmail": "Send by email", "another": "Start a new conversation", "restart": "Start over", "close": "Close chat", "send": "Send", "enterHint": "Enter to send, Shift + Enter for a new line", "elsewhere": "Or reach me on", "placeholders": {"message": "Type your message…", "name": "Your name", "email": "you@company.com"}, "errors": {"short": "A little more detail, please (10+ characters).", "name": "Please tell me your name.", "email": "That email looks off. Try again?"}},
     cv: {
       download: 'Download CV', short: 'CV', preparing: 'Preparing…', subject: 'CV request',
       missing: "My latest CV is being updated right now. Send me an email and I'll share the newest version with you today.",
@@ -156,7 +157,7 @@ export const siteCopy = {
   },
 
   fr: {
-    nav: { lightTheme: 'Passer au thème clair', darkTheme: 'Passer au thème sombre', about: 'À propos', services: 'Services', work: 'Projets', experience: 'Expérience', contact: 'Contact', login: 'Espace client', menu: 'Menu', close: 'Fermer le menu', search: 'Rechercher' },
+    nav: { lightTheme: 'Passer au thème clair', darkTheme: 'Passer au thème sombre', about: 'À propos', services: 'Services', work: 'Projets', experience: 'Expérience', contact: 'Contact', talk: "Parlons-en", menu: 'Menu', close: 'Fermer le menu', search: 'Rechercher' },
     sound: { turnOn: 'Activer le son', turnOff: 'Couper le son', on: 'Son activé', off: 'Son coupé' },
     archer: { show: "Afficher l'archer", hide: "Masquer l'archer", hint: "Cliquez n'importe où : l'archer tire à cet endroit" },
     hero: {
@@ -287,7 +288,7 @@ export const siteCopy = {
     footer: { rights: 'Conçu et développé à Kigali.', top: 'Haut de page' },
     palette: {
       placeholder: 'Tapez une commande ou cherchez…', sections: 'Aller à', actions: 'Actions', theme: 'Basculer thème clair / sombre',
-      copyEmail: "Copier l'adresse e-mail", github: 'Ouvrir GitHub', login: 'Espace client', language: 'Langue', empty: 'Aucun résultat.', hint: 'pour ouvrir',
+      copyEmail: "Copier l'adresse e-mail", github: 'Ouvrir GitHub', talk: "Parlons-en", language: 'Langue', empty: 'Aucun résultat.', hint: 'pour ouvrir',
     },
     project: {
       gallery: 'Galerie', screenshot: 'capture d’écran', moreProjects: 'Autres projets',
@@ -299,6 +300,7 @@ export const siteCopy = {
       pageNotFound: 'Page introuvable', pageNotFoundBody: "Cette page n'existe pas ou a été déplacée.",
       cta: 'Vous voulez quelque chose de similaire ?', ctaBody: 'Parlez-moi de votre projet, je réponds sous un jour ouvré.', ctaButton: 'Lancer la conversation',
     },
+    talk: {"button": "Parlons-en", "title": "Parlons-en", "online": "À mon bureau", "away": "Absent, réponse bientôt", "typing": "Hodal écrit", "greeting": "Bonjour, je suis Hodal. Merci de votre visite.", "greetingAgain": "On recommence.", "askTopic": "De quoi aimeriez-vous parler ?", "topics": {"project": "Lancer un projet", "hire": "Me recruter", "collab": "Collaborer", "hello": "Juste dire bonjour"}, "askMessage": {"project": "Parlez-moi de votre projet : que construisez-vous, et pour quand environ ?", "hire": "Parlez-moi du poste et de l'équipe.", "collab": "Qu'avez-vous en tête ? J'adore construire avec de belles équipes.", "hello": "Bonjour ! Qu'est-ce qui vous amène ?"}, "ack": {"project": "Ça a l’air passionnant.", "hire": "Merci, j'aimerais en savoir plus.", "collab": "Super, ça me plaît.", "hello": "Avec plaisir."}, "askName": "Comment vous appelez-vous ?", "askEmail": "Enchanté, {name}. À quelle adresse dois-je vous répondre ?", "sending": "Parfait, je l'envoie dans ma boîte de réception.", "sendingShort": "Envoi…", "sent": "C’est fait, {name}. Votre message est bien arrivé.", "failed": "Impossible de l'envoyer pour l'instant. Réessayez, ou envoyez-le par e-mail.", "retry": "Réessayer", "viaEmail": "Envoyer par e-mail", "another": "Nouvelle conversation", "restart": "Recommencer", "close": "Fermer la discussion", "send": "Envoyer", "enterHint": "Entrée pour envoyer, Maj + Entrée pour aller à la ligne", "elsewhere": "Ou retrouvez-moi sur", "placeholders": {"message": "Écrivez votre message…", "name": "Votre nom", "email": "vous@entreprise.com"}, "errors": {"short": "Un peu plus de détails, svp (10 caractères min.).", "name": "Indiquez votre nom, svp.", "email": "Cette adresse semble incorrecte. Réessayez ?"}},
     cv: {
       download: 'Télécharger mon CV', short: 'CV', preparing: 'Préparation…', subject: 'Demande de CV',
       missing: 'Mon CV est en cours de mise à jour. Écrivez-moi un e-mail et je vous enverrai la version la plus récente dès aujourd’hui.',
@@ -308,7 +310,7 @@ export const siteCopy = {
   },
 
   sw: {
-    nav: { lightTheme: 'Badili kwenda mandhari angavu', darkTheme: 'Badili kwenda mandhari ya giza', about: 'Kunihusu', services: 'Huduma', work: 'Kazi', experience: 'Uzoefu', contact: 'Mawasiliano', login: 'Ingia (wateja)', menu: 'Menyu', close: 'Funga menyu', search: 'Tafuta' },
+    nav: { lightTheme: 'Badili kwenda mandhari angavu', darkTheme: 'Badili kwenda mandhari ya giza', about: 'Kunihusu', services: 'Huduma', work: 'Kazi', experience: 'Uzoefu', contact: 'Mawasiliano', talk: "Ongea nami", menu: 'Menyu', close: 'Funga menyu', search: 'Tafuta' },
     sound: { turnOn: 'Washa sauti', turnOff: 'Zima sauti', on: 'Sauti imewashwa', off: 'Sauti imezimwa' },
     archer: { show: 'Onyesha mpiga mishale', hide: 'Ficha mpiga mishale', hint: 'Bofya popote na mpiga mishale atapiga hapo' },
     hero: {
@@ -439,7 +441,7 @@ export const siteCopy = {
     footer: { rights: 'Imebuniwa na kujengwa Kigali.', top: 'Rudi juu' },
     palette: {
       placeholder: 'Andika amri au tafuta…', sections: 'Nenda', actions: 'Vitendo', theme: 'Badilisha mandhari angavu / giza',
-      copyEmail: 'Nakili barua pepe', github: 'Fungua GitHub', login: 'Ingia (wateja)', language: 'Lugha', empty: 'Hakuna matokeo.', hint: 'kufungua',
+      copyEmail: 'Nakili barua pepe', github: 'Fungua GitHub', talk: "Ongea nami", language: 'Lugha', empty: 'Hakuna matokeo.', hint: 'kufungua',
     },
     project: {
       gallery: 'Picha', screenshot: 'picha ya skrini', moreProjects: 'Miradi mingine',
@@ -451,6 +453,7 @@ export const siteCopy = {
       pageNotFound: 'Ukurasa haukupatikana', pageNotFoundBody: 'Ukurasa huu haupo au umehamishwa.',
       cta: 'Unataka kitu kama hiki?', ctaBody: 'Niambie kuhusu mradi wako na nitajibu ndani ya siku moja ya kazi.', ctaButton: 'Anza mazungumzo',
     },
+    talk: {"button": "Ongea nami", "title": "Ongea nami", "online": "Niko kazini", "away": "Sipo, nitajibu hivi karibuni", "typing": "Hodal anaandika", "greeting": "Habari, mimi ni Hodal. Asante kwa kutembelea.", "greetingAgain": "Tuanze upya.", "askTopic": "Ungependa tuzungumze kuhusu nini?", "topics": {"project": "Kuanzisha mradi", "hire": "Kuniajiri", "collab": "Kushirikiana", "hello": "Kusalimia tu"}, "askMessage": {"project": "Niambie kuhusu mradi wako: unajenga nini, na unauhitaji lini?", "hire": "Niambie kuhusu nafasi ya kazi na timu yako.", "collab": "Una wazo gani? Ninapenda kujenga na watu wazuri.", "hello": "Habari! Una nini akilini?"}, "ack": {"project": "Hiyo inasikika vizuri sana.", "hire": "Asante, ningependa kusikia zaidi.", "collab": "Vizuri, napenda wazo hilo.", "hello": "Nafurahi."}, "askName": "Jina lako ni nani?", "askEmail": "Nimefurahi kukufahamu, {name}. Nikujibu kwa barua pepe gani?", "sending": "Sawa, ninaituma kwenye kikasha changu sasa.", "sendingShort": "Inatuma…", "sent": "Imekamilika, {name}. Ujumbe wako umefika.", "failed": "Imeshindikana kutuma sasa hivi. Jaribu tena, au tuma kwa barua pepe.", "retry": "Jaribu tena", "viaEmail": "Tuma kwa barua pepe", "another": "Anza mazungumzo mapya", "restart": "Anza upya", "close": "Funga mazungumzo", "send": "Tuma", "enterHint": "Enter kutuma, Shift + Enter kwa mstari mpya", "elsewhere": "Au nipate kupitia", "placeholders": {"message": "Andika ujumbe wako…", "name": "Jina lako", "email": "wewe@kampuni.com"}, "errors": {"short": "Tafadhali ongeza maelezo kidogo (herufi 10+).", "name": "Tafadhali niambie jina lako.", "email": "Barua pepe hii haionekani sahihi. Jaribu tena?"}},
     cv: {
       download: 'Pakua CV', short: 'CV', preparing: 'Inaandaliwa…', subject: 'Ombi la CV',
       missing: 'CV yangu ya hivi karibuni inasasishwa sasa hivi. Nitumie barua pepe na nitakutumia toleo jipya zaidi leo.',
@@ -460,7 +463,7 @@ export const siteCopy = {
   },
 
   rw: {
-    nav: { lightTheme: 'Hindura ujye ku rumuri', darkTheme: 'Hindura ujye ku mwijima', about: 'Ibyanjye', services: 'Serivisi', work: 'Imishinga', experience: 'Uburambe', contact: 'Twandikire', login: 'Kwinjira (abakiriya)', menu: 'Menu', close: 'Funga menu', search: 'Shakisha' },
+    nav: { lightTheme: 'Hindura ujye ku rumuri', darkTheme: 'Hindura ujye ku mwijima', about: 'Ibyanjye', services: 'Serivisi', work: 'Imishinga', experience: 'Uburambe', contact: 'Twandikire', talk: "Tuganire", menu: 'Menu', close: 'Funga menu', search: 'Shakisha' },
     sound: { turnOn: 'Fungura ijwi', turnOff: 'Funga ijwi', on: 'Ijwi rirafunguye', off: 'Ijwi rirafunze' },
     archer: { show: 'Erekana umurashi', hide: 'Hisha umurashi', hint: 'Kanda aho ari ho hose, umurashi arasa aho' },
     hero: {
@@ -591,7 +594,7 @@ export const siteCopy = {
     footer: { rights: 'Byashushanyijwe kandi byubakiwe i Kigali.', top: 'Subira hejuru' },
     palette: {
       placeholder: 'Andika itegeko cyangwa ushakishe…', sections: 'Jya kuri', actions: 'Ibikorwa', theme: 'Hindura urumuri / umwijima',
-      copyEmail: 'Koporora imeri', github: 'Fungura GitHub', login: 'Kwinjira (abakiriya)', language: 'Ururimi', empty: 'Nta bisubizo.', hint: 'gufungura',
+      copyEmail: 'Koporora imeri', github: 'Fungura GitHub', talk: "Tuganire", language: 'Ururimi', empty: 'Nta bisubizo.', hint: 'gufungura',
     },
     project: {
       gallery: 'Amafoto', screenshot: 'ifoto', moreProjects: 'Indi mishinga',
@@ -603,6 +606,7 @@ export const siteCopy = {
       pageNotFound: 'Iyi paji ntibonetse', pageNotFoundBody: 'Iyi paji ntibaho cyangwa yimuwe.',
       cta: 'Urashaka ikintu nk’iki?', ctaBody: 'Mbwira ku mushinga wawe nzagusubiza mu munsi umwe w’akazi.', ctaButton: 'Tangira ikiganiro',
     },
+    talk: {"button": "Tuganire", "title": "Tuganire", "online": "Ndi ku kazi", "away": "Sindi hafi, ndasubiza vuba", "typing": "Hodal arandika", "greeting": "Muraho, nitwa Hodal. Murakoze kudusura.", "greetingAgain": "Reka twongere dutangire.", "askTopic": "Ni iki mwifuza ko tuganiraho?", "topics": {"project": "Gutangiza umushinga", "hire": "Kumpa akazi", "collab": "Gufatanya", "hello": "Kuramutsa gusa"}, "askMessage": {"project": "Mbwira ku mushinga wawe: urubaka iki, kandi uwukeneye ryari?", "hire": "Mbwira ku kazi n’itsinda ryawe.", "collab": "Ufite iki mu bitekerezo? Nkunda gukorana n’abantu beza.", "hello": "Muraho! Ni iki kikuzanye?"}, "ack": {"project": "Ibyo birashimishije.", "hire": "Murakoze, nifuza kumenya byinshi.", "collab": "Ni byiza, ndabikunze.", "hello": "Ndabyishimiye."}, "askName": "Witwa nde?", "askEmail": "Nishimiye kukumenya, {name}. Nkusubize kuri imeri iyihe?", "sending": "Ni byiza, ndabyohereza ubu.", "sendingShort": "Biroherezwa…", "sent": "Byarangiye, {name}. Ubutumwa bwawe bwangezeho.", "failed": "Ntibyashobotse kohereza ubu. Ongera ugerageze, cyangwa ubyohereze kuri imeri.", "retry": "Ongera ugerageze", "viaEmail": "Ohereza kuri imeri", "another": "Tangira ikiganiro gishya", "restart": "Ongera utangire", "close": "Funga ikiganiro", "send": "Ohereza", "enterHint": "Enter kohereza, Shift + Enter ku murongo mushya", "elsewhere": "Cyangwa umbone kuri", "placeholders": {"message": "Andika ubutumwa bwawe…", "name": "Izina ryawe", "email": "wowe@kompanyi.com"}, "errors": {"short": "Ongeraho ibisobanuro bike (inyuguti 10+).", "name": "Mbwira izina ryawe.", "email": "Iyi imeri isa n’aho itari yo. Ongera ugerageze?"}},
     cv: {
       download: 'Kuramo CV yanjye', short: 'CV', preparing: 'Birategurwa…', subject: 'Gusaba CV',
       missing: 'CV yanjye iri kuvugururwa ubu. Nyandikira kuri imeri nzakoherereza iheruka uyu munsi.',

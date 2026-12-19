@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Copy, Download, Globe, Hash, LogIn, Moon, Search } from 'lucide-react';
+import { ArrowRight, Copy, Download, Globe, Hash, MessageCircle, Moon, Search } from 'lucide-react';
 import { config } from '../../data/config';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { GithubIcon, useCopy } from './ui';
 import { downloadCv } from './CvButton';
+import { openTalk } from './TalkWithMe';
 
 const SECTIONS = ['about', 'services', 'skills', 'work', 'process', 'experience', 'shipped', 'now', 'faq', 'contact'];
 
@@ -64,7 +65,7 @@ const CommandPalette = ({ open, setOpen }) => {
       },
       { id: 'copy', group: c.palette.actions, label: `${c.palette.copyEmail} (${config.email})`, icon: Copy, run: () => navigator.clipboard?.writeText(config.email).catch(() => {}) },
       { id: 'gh', group: c.palette.actions, label: c.palette.github, icon: GithubIcon, run: () => window.open(`https://${config.github}`, '_blank', 'noopener') },
-      { id: 'login', group: c.palette.actions, label: c.palette.login, icon: LogIn, run: () => navigate('/login') },
+      { id: 'talk', group: c.palette.actions, label: c.palette.talk, icon: MessageCircle, run: () => openTalk() },
       ...languages.map((l) => ({ id: `l-${l.code}`, group: c.palette.language, label: l.name, icon: Globe, run: () => changeLanguage(l.code) })),
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
