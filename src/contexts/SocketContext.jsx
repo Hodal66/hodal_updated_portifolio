@@ -13,7 +13,7 @@ export const SocketProvider = ({ children }) => {
   useEffect(() => {
     if (user) {
       // Connect to the backend socket server
-      const newSocket = io(import.meta.env.VITE_SOCKET_URL || 'https://hodalmuheto.zebracode.app', {
+      const newSocket = io(import.meta.env.VITE_SOCKET_URL || 'https://hodalmuhetobn.zebracode.app', {
         // The API runs on Vercel Functions, which accept WebSockets but can't keep
         // HTTP long-polling on one instance, so connect over WebSocket only.
         transports: ['websocket'],

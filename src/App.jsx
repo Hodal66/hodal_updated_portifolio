@@ -38,6 +38,7 @@ const lazyWithRetry = (componentImport) =>
 // ─── Public Pages ─────────────────────────────────────────────
 const HomePage = lazyWithRetry(() => import('./pages/HomePage'));
 const ProjectDetailPage = lazyWithRetry(() => import('./pages/ProjectDetailPage'));
+const NotFoundPage = lazyWithRetry(() => import('./pages/NotFoundPage'));
 
 // ─── Auth Pages ───────────────────────────────────────────────
 const LoginPage = lazyWithRetry(() => import('./pages/auth/LoginPage'));
@@ -120,7 +121,10 @@ const AnimatedRoutes = () => {
               <Route path="contact-messages" element={<DashboardContactMessages />} />
               <Route path="files" element={<DashboardFiles />} />
               <Route path="settings" element={<DashboardSettings />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Route>
+
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </motion.div>
