@@ -30,6 +30,12 @@ const envVarsSchema = Joi.object()
     KV_URL: Joi.string().description('Redis URL set by the Upstash integration (used if REDIS_URL is missing)'),
     SENDGRID_DYNAMIC_TEMPLATE_ID: Joi.string().allow('').description('SendGrid Dynamic Template ID'),
     FRONTEND_URL: Joi.string().default('https://hodalmuheto.zebracode.app'),
+    CONTACT_REPLY_TO: Joi.string().allow('').default('').description('Address visitors reach when they reply to the confirmation email'),
+    CONTACT_OWNER_NAME: Joi.string().default('Hodal Muheto'),
+    CONTACT_OWNER_ROLE: Joi.string().default('Full-Stack Software Engineer & UI/UX Designer'),
+    CONTACT_LOCATION: Joi.string().default('Kigali, Rwanda'),
+    CONTACT_GITHUB_URL: Joi.string().default('https://github.com/Hodal66'),
+    CONTACT_LINKEDIN_URL: Joi.string().default('https://www.linkedin.com/in/muheto-hodal-23311a211'),
     CORS_ORIGINS: Joi.string().allow('').default('').description('Extra comma-separated origins allowed to call the API'),
   })
   .or('DATABASE_URL', 'POSTGRES_URL')
@@ -90,6 +96,15 @@ export const config = {
         : true,
     sendgridApiKey: envVars.HodalTechGridAPIKey,
     dynamicTemplateId: envVars.SENDGRID_DYNAMIC_TEMPLATE_ID,
+  },
+
+  contact: {
+    replyTo: envVars.CONTACT_REPLY_TO as string,
+    ownerName: envVars.CONTACT_OWNER_NAME as string,
+    ownerRole: envVars.CONTACT_OWNER_ROLE as string,
+    location: envVars.CONTACT_LOCATION as string,
+    githubUrl: envVars.CONTACT_GITHUB_URL as string,
+    linkedinUrl: envVars.CONTACT_LINKEDIN_URL as string,
   },
 
   redis: {

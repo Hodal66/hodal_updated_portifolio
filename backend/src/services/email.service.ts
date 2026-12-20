@@ -4,12 +4,19 @@ import type SMTPTransport from 'nodemailer/lib/smtp-transport';
 import sgMail from '@sendgrid/mail';
 import { config } from '../config';
 import logger from '../utils/logger';
-import { 
-  getOtpTemplate, 
-  getResetPasswordTemplate, 
+import validator from 'validator';
+import {
+  getOtpTemplate,
+  getResetPasswordTemplate,
   getAdminNotificationTemplate,
-  getContactConfirmationTemplate 
 } from './template.service';
+import {
+  renderOwnerAlert,
+  renderVisitorReceipt,
+  type Brand,
+  type ContactEmailData,
+  type RenderedEmail,
+} from './contactEmail.templates';
 
 /** ──────────────────────── Initialization ──────────────────────── */
 
@@ -44,7 +51,13 @@ const transport = createTransport();
 
 /** ──────────────────────── Core Delivery Logic ──────────────────────── */
 
-export const sendEmail = async (to: string, subject: string, text: string, html?: string): Promise<void> => {
+export const sendEmail = async (
+  to: string,
+  subject: string,
+  text: string,
+  html?: string,
+  replyTo?: string
+): Promise<void> => {
   const isDev = config.env !== 'production';
   if (!config.email.enableNotifications && !isDev) {
     logger.warn(`🚫 Email Delivery Suppressed for ${to}`);
@@ -61,7 +74,7 @@ export const sendEmail = async (to: string, subject: string, text: string, html?
   // Priority 1: SendGrid
   if (config.email.sendgridApiKey) {
     try {
-      await sgMail.send({ to, from, subject, text, html: html || text });
+      await sgMail.send({ to, from, subject, text, html: html || text, ...(replyTo ? { replyTo } : {}) });
       logger.info(`📧 SendGrid: Transmitted to ${to}`);
       return;
     } catch (err: any) {
@@ -73,7 +86,7 @@ export const sendEmail = async (to: string, subject: string, text: string, html?
 
   // Priority 2: SMTP / Nodemailer
   try {
-    await sendWithRetry({ from, to, subject, text, html });
+    await sendWithRetry({ from, to, subject, text, html, ...(replyTo ? { replyTo } : {}) });
   } catch (err: any) {
     logger.error(`🚨 FATAL: All delivery systems exhausted for ${to}. Error: ${err.message}`);
     throw err;
@@ -171,19 +184,83 @@ export const sendAdminNotification = async (userEmail: string, userName: string)
   }
 };
 
-export const sendContactNotification = async (contactData: any) => {
-  const { name, email, subject, message } = contactData;
-  const userHtml = getContactConfirmationTemplate(name);
-  sendEmailAsync(email, `HodalTech: Message Received`, `We received your message!`, userHtml);
+/** True when at least one delivery channel (SendGrid or SMTP) is configured and enabled. */
+export const isEmailConfigured = (): boolean =>
+  (config.email.enableNotifications || config.env !== 'production') &&
+  Boolean(config.email.sendgridApiKey || config.email.smtp.auth.user);
 
-  const adminSubject = `💬 Contact Inquiry: ${subject}`;
-  const adminDetails = `<strong>From:</strong> ${name} (${email})<br><strong>Content:</strong> ${message}`;
-  const adminHtml = getAdminNotificationTemplate(adminSubject, adminDetails);
-  const adminList = config.email.adminEmails.split(',').map((e: string) => e.trim()).filter(Boolean);
-  
-  if (adminList.length > 0) {
-    adminList.forEach((admin: string) => sendEmailAsync(admin, adminSubject, `Message from ${name}`, adminHtml));
+const splitEmails = (value?: string) =>
+  (value || '')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter((e) => validator.isEmail(e));
+
+/** Who receives new-message alerts: ADMIN_EMAILS plus every admin account, without duplicates. */
+export const contactRecipients = (adminAccountEmails: string[] = []): string[] =>
+  Array.from(new Set([...splitEmails(config.email.adminEmails), ...splitEmails(adminAccountEmails.join(','))]));
+
+const brand = (): Brand => ({
+  ownerName: config.contact.ownerName,
+  ownerRole: config.contact.ownerRole,
+  location: config.contact.location,
+  siteUrl: config.frontendUrl,
+  dashboardUrl: `${config.frontendUrl}/dashboard/contact-messages`,
+  links: [
+    { label: 'Portfolio', url: config.frontendUrl },
+    { label: 'GitHub', url: config.contact.githubUrl },
+    { label: 'LinkedIn', url: config.contact.linkedinUrl },
+  ],
+});
+
+export interface ContactEmailResult {
+  configured: boolean;
+  owner: { to: string; ok: boolean; error?: string }[];
+  visitor: { to: string; ok: boolean; error?: string } | null;
+}
+
+/**
+ * Sends the owner alert(s) and the visitor receipt for one contact message, in parallel,
+ * and resolves only when every send has finished, so it is safe to hand to waitUntil().
+ * Never throws: each result says whether that email went out.
+ */
+export const sendContactEmails = async (
+  data: ContactEmailData,
+  adminAccountEmails: string[] = []
+): Promise<ContactEmailResult> => {
+  const recipients = contactRecipients(adminAccountEmails);
+  const configured = isEmailConfigured();
+  if (!configured) {
+    logger.warn(
+      'Contact emails skipped: set HodalTechGridAPIKey (SendGrid) or EMAIL_USER/EMAIL_PASS (SMTP), and ENABLE_EMAIL_NOTIFICATIONS=true'
+    );
+    return { configured, owner: [], visitor: null };
   }
+
+  const b = brand();
+  const alert = renderOwnerAlert(data, b);
+  const receipt = renderVisitorReceipt(data, b);
+  const replyToOwner = config.contact.replyTo || recipients[0];
+
+  const attempt = async (to: string, mail: RenderedEmail, replyTo?: string) => {
+    try {
+      await sendEmail(to, mail.subject, mail.text, mail.html, replyTo);
+      return { to, ok: true };
+    } catch (err: any) {
+      logger.error(`Contact email to ${to} failed: ${err?.message}`);
+      return { to, ok: false, error: String(err?.message || err) };
+    }
+  };
+
+  if (recipients.length === 0) {
+    logger.warn('No contact alert recipient: set ADMIN_EMAILS or create an admin account with an email');
+  }
+
+  const [visitor, ...owner] = await Promise.all([
+    attempt(data.email, receipt, replyToOwner),
+    ...recipients.map((to) => attempt(to, alert, data.email)),
+  ]);
+
+  return { configured, owner, visitor };
 };
 
 export const logOtpForDev = (to: string, otp: string, purpose: string): void => {
