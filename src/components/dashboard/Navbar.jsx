@@ -3,6 +3,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
+import LanguageFlag from '../LanguageFlag';
 import { Icon } from '@iconify/react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getNotifications, markNotificationRead, markAllNotificationsRead } from '../../services/api';
@@ -205,10 +206,10 @@ const Navbar = ({ user, onOpenMenu }) => {
         <div className="relative" ref={langRef}>
           <button
             onClick={() => { setShowLangDropdown(!showLangDropdown); setShowNotifications(false); setShowProfileMenu(false); }}
-            aria-label="Change language"
+            aria-label={`Change language: ${currentLang?.name ?? language}`}
             className={iconBtn}
           >
-            <img src={currentLang?.flag} alt={currentLang?.name} className="h-auto w-5 rounded-sm" />
+            <LanguageFlag code={language} />
           </button>
           <AnimatePresence>
             {showLangDropdown && (
@@ -221,7 +222,7 @@ const Navbar = ({ user, onOpenMenu }) => {
                       language === lang.code ? 'bg-raised text-fg' : 'text-muted hover:bg-raised/60 hover:text-fg'
                     }`}
                   >
-                    <img src={lang.flag} alt="" className="h-auto w-5 rounded-sm" />
+                    <LanguageFlag code={lang.code} />
                     <span className="flex-1">{lang.name}</span>
                     {language === lang.code && <Icon icon="fluent:checkmark-16-regular" width="14" className="text-accent" />}
                   </button>
