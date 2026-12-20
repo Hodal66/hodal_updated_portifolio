@@ -1,13 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
-import { siteCopy } from '../../translations/site';
 import { motion, useReducedMotion } from 'framer-motion';
 import { EASE_OUT } from '../../lib/motion';
 
 /** Copy for the current language, with English as the fallback. */
 export function useCopy() {
-  const { language } = useLanguage();
-  return siteCopy[language] || siteCopy.en;
+  return useLanguage().site;
 }
 
 /** Fade-and-rise when the element scrolls into view. Respects reduced motion. */
@@ -38,7 +36,7 @@ export function Reveal({ children, className = '', delay = 0, as: Tag = 'div' })
     <Tag
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-[opacity,transform,filter] duration-[900ms] ease-[cubic-bezier(0.23,1,0.32,1)] ${shown ? 'translate-y-0 opacity-100 blur-0' : 'translate-y-6 opacity-0 blur-[2px]'} ${className}`}
+      className={`transition-[opacity,transform,filter] duration-[900ms] ease-[cubic-bezier(0.23,1,0.32,1)] ${shown ? 'translate-y-0 opacity-100 blur-0' : 'reveal-pending translate-y-6 opacity-0 blur-[2px]'} ${className}`}
     >
       {children}
     </Tag>
@@ -46,8 +44,8 @@ export function Reveal({ children, className = '', delay = 0, as: Tag = 'div' })
 }
 
 /** Splits a line into words that rise out of a mask one after another. */
-export function SplitText({ text, className = '', delay = 0, stagger = 0.06 }) {
-  const reduce = useReducedMotion();
+export function SplitText({ text, className = '', delay = 0, stagger = 0.06, animate = true }) {
+  const reduce = useReducedMotion() || !animate;
   const words = String(text).split(' ');
   return (
     <span className={className} aria-label={text} role="text">

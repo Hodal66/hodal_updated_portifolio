@@ -1,21 +1,16 @@
 import React, { lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { pageVariants } from './lib/motion';
 import { useSpotlight } from './hooks/useSpotlight';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { SoundProvider } from './contexts/SoundContext';
 import { LanguageProvider } from './contexts/LanguageContext';
-import { AuthProvider } from './contexts/AuthContext';
-import { SocketProvider } from './contexts/SocketContext';
-import { NotificationProvider } from './contexts/NotificationContext';
 import ErrorBoundary from './components/ErrorBoundary';
-import ArcherCompanion from './components/archer/ArcherCompanion';
+import { onFirstInteraction } from './lib/defer';
 import { useIntroOpen } from './components/archer/introState';
 
 // ─── Shared Layouts ──────────────────────────────────────────
-import AuthLayout from './layouts/AuthLayout';
-import DashboardLayout from './layouts/DashboardLayout';
 
 /**
  * 🚀 High-Reliability Lazy Loading
@@ -24,6 +19,7 @@ import DashboardLayout from './layouts/DashboardLayout';
  */
 const lazyWithRetry = (componentImport) =>
   lazy(async () => {
+    if (typeof window === 'undefined') return componentImport();
     const pageHasBeenForceRefreshed = sessionStorage.getItem('page-has-been-force-refreshed');
     try {
       const component = await componentImport();
@@ -37,6 +33,13 @@ const lazyWithRetry = (componentImport) =>
       throw error; // Re-throw if refresh didn't fix it
     }
   });
+
+const PrivateRoot = lazyWithRetry(() => import('./layouts/PrivateRoot'));
+const AuthLayout = lazyWithRetry(() => import('./layouts/AuthLayout'));
+const DashboardLayout = lazyWithRetry(() => import('./layouts/DashboardLayout'));
+
+// The 3D archer (and Three.js) loads at the first interaction, after first paint.
+const ArcherCompanion = lazy(() => import('./components/archer/ArcherCompanion'));
 
 // ─── Public Pages ─────────────────────────────────────────────
 const HomePage = lazyWithRetry(() => import('./pages/HomePage'));
@@ -93,6 +96,8 @@ const AnimatedRoutes = () => {
   // The archer lives on the public site (home and case studies), outside the
   // page transition so it is not re-created on every navigation.
   const showArcher = group !== 'dashboard' && group !== 'auth';
+  const [archerWanted, setArcherWanted] = React.useState(false);
+  React.useEffect(() => onFirstInteraction(() => setArcherWanted(true), 8000), []);
 
   React.useEffect(() => {
     if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -107,6 +112,7 @@ const AnimatedRoutes = () => {
             <Route path="/" element={<HomePage />} />
             <Route path="/project/:slug" element={<ProjectDetailPage />} />
 
+            <Route element={<PrivateRoot />}>
             {/* Auth Routes */}
             <Route element={<AuthLayout />}>
               <Route path="/login" element={<LoginPage />} />
@@ -131,17 +137,23 @@ const AnimatedRoutes = () => {
               <Route path="settings" element={<DashboardSettings />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
+            </Route>
 
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </motion.div>
     </AnimatePresence>
-    {showArcher && <ArcherCompanion paused={introOpen} />}
+    {showArcher && archerWanted && (
+      <Suspense fallback={null}>
+        <ArcherCompanion paused={introOpen} />
+      </Suspense>
+    )}
     </>
   );
 };
 
+/** The whole app, without a router: main.jsx adds BrowserRouter, the pre-renderer StaticRouter. */
 const App = () => {
   useSpotlight();
   return (
@@ -150,15 +162,7 @@ const App = () => {
       <ThemeProvider>
         <SoundProvider>
         <LanguageProvider>
-          <AuthProvider>
-            <SocketProvider>
-              <NotificationProvider>
-                <Router>
-                  <AnimatedRoutes />
-                </Router>
-              </NotificationProvider>
-            </SocketProvider>
-          </AuthProvider>
+          <AnimatedRoutes />
         </LanguageProvider>
         </SoundProvider>
       </ThemeProvider>

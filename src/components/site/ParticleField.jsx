@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { onFirstInteraction } from '../../lib/defer';
 
 /**
  * A live constellation of drifting particles behind the whole page.
@@ -11,10 +12,16 @@ const readColor = (name, fallback) => {
   return v ? v.split(/\s+/).join(', ') : fallback;
 };
 
+const BUCKETS = 6; // link opacities are grouped so each group is one stroke() call
+
 const ParticleField = () => {
   const ref = useRef(null);
+  // Starts after first paint (first interaction, or shortly after load).
+  const [on, setOn] = useState(false);
+  useEffect(() => onFirstInteraction(() => setOn(true), 2500), []);
 
   useEffect(() => {
+    if (!on) return undefined;
     const canvas = ref.current;
     const ctx = canvas?.getContext('2d');
     if (!ctx) return undefined;
@@ -31,7 +38,8 @@ const ParticleField = () => {
     const pointer = { x: -9999, y: -9999 };
 
     const seed = () => {
-      const count = Math.min(110, Math.max(28, Math.round((w * h) / 14000)));
+      const small = w < 768;
+      const count = small ? Math.min(34, Math.max(18, Math.round((w * h) / 16000))) : Math.min(80, Math.max(28, Math.round((w * h) / 18000)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -53,6 +61,24 @@ const ParticleField = () => {
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       seed();
+    };
+
+    const LINK2 = LINK * LINK;
+    const links = Array.from({ length: BUCKETS }, () => []);
+    const flushLinks = () => {
+      ctx.lineWidth = 0.6;
+      for (let b = 0; b < BUCKETS; b += 1) {
+        const arr = links[b];
+        if (!arr.length) continue;
+        ctx.strokeStyle = `rgba(${accent}, ${(((b + 0.5) / BUCKETS) * 0.32).toFixed(3)})`;
+        ctx.beginPath();
+        for (let k = 0; k < arr.length; k += 4) {
+          ctx.moveTo(arr[k], arr[k + 1]);
+          ctx.lineTo(arr[k + 2], arr[k + 3]);
+        }
+        ctx.stroke();
+        arr.length = 0;
+      }
     };
 
     const draw = (t = 0) => {
@@ -77,20 +103,16 @@ const ParticleField = () => {
           if (p.y < -20) p.y = h + 20; else if (p.y > h + 20) p.y = -20;
         }
 
-        // Links to neighbours.
+        // Links to neighbours, collected into opacity buckets.
         for (let j = i + 1; j < particles.length; j += 1) {
           const q = particles[j];
           const dx = p.x - q.x;
           const dy = p.y - q.y;
           const d2 = dx * dx + dy * dy;
-          if (d2 < LINK * LINK) {
-            const a = (1 - Math.sqrt(d2) / LINK) * 0.32;
-            ctx.strokeStyle = `rgba(${accent}, ${a})`;
-            ctx.lineWidth = 0.6;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.stroke();
+          if (d2 < LINK2) {
+            const b = Math.min(BUCKETS - 1, Math.floor((1 - Math.sqrt(d2) / LINK) * BUCKETS));
+            const arr = links[b];
+            arr.push(p.x, p.y, q.x, q.y);
           }
         }
 
@@ -119,10 +141,18 @@ const ParticleField = () => {
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fill();
       }
+      flushLinks();
     };
 
+    // Small screens and low-power devices redraw at 30 fps.
+    const lowPower = window.innerWidth < 768 || (navigator.hardwareConcurrency || 8) <= 4;
+    const minGap = lowPower ? 1000 / 30 - 1 : 0;
+    let last = 0;
     const loop = (t) => {
-      draw(t);
+      if (t - last >= minGap) {
+        last = t;
+        draw(t);
+      }
       raf = requestAnimationFrame(loop);
     };
     const start = () => {
@@ -165,9 +195,15 @@ const ParticleField = () => {
       document.removeEventListener('visibilitychange', onVisibility);
       reduced?.removeEventListener?.('change', start);
     };
-  }, []);
+  }, [on]);
 
-  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0" />;
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden="true"
+      className={`pointer-events-none fixed inset-0 z-0 transition-opacity duration-1000 ${on ? 'opacity-100' : 'opacity-0'}`}
+    />
+  );
 };
 
 export default ParticleField;

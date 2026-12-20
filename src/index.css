@@ -14,7 +14,7 @@
     --c-line-strong: 38 68 104;
     --c-fg: 255 255 255;       /* #FFFFFF */
     --c-muted: 148 163 184;    /* #94A3B8 */
-    --c-subtle: 107 127 153;
+    --c-subtle: 125 143 168;   /* #7D8FA8, AA (4.5:1+) on the dark surfaces */
     --c-accent: 59 130 246;    /* #3B82F6 */
     --c-accent-strong: 96 165 250;
     --c-accent-ink: 4 16 34;   /* dark text on blue keeps AA contrast */
@@ -31,7 +31,7 @@
     --c-line-strong: 197 210 225;
     --c-fg: 15 23 42;          /* #0F172A */
     --c-muted: 88 105 128;     /* #64748B, a shade darker for AA on surfaces */
-    --c-subtle: 107 121 141;
+    --c-subtle: 90 103 122;    /* #5A677A, AA (4.5:1+) on the light surfaces */
     --c-accent: 37 99 235;     /* #2563EB */
     --c-accent-strong: 29 78 216;
     --c-accent-ink: 255 255 255;

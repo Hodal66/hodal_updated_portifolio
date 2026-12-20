@@ -5,7 +5,7 @@ import { reactRefresh } from 'eslint-plugin-react-refresh';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
-  globalIgnores(['dist/', 'backend/', 'node_modules/']),
+  globalIgnores(['dist/', 'dist-ssr/', 'backend/', 'node_modules/']),
   {
     files: ['src/**/*.{js,jsx}'],
     extends: [js.configs.recommended, reactHooks.configs.flat.recommended, reactRefresh.configs.vite()],
@@ -26,7 +26,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['api/**/*.js', '*.config.js'],
+    files: ['api/**/*.js', '*.config.js', 'scripts/**/*.mjs'],
     extends: [js.configs.recommended],
     languageOptions: { globals: globals.node },
   },

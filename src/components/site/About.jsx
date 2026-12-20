@@ -68,7 +68,14 @@ const About = () => {
             {certifications.map((cert) => (
               <li key={cert.name} className="flex items-baseline justify-between gap-4 py-3">
                 <span className="text-[15px] text-fg">{cert.name}</span>
-                <span className="shrink-0 font-mono text-[12px] text-subtle">{cert.issuer} · {cert.year}</span>
+                <span className="shrink-0 font-mono text-[12px] text-subtle">
+                  {[cert.issuer, cert.year].filter(Boolean).join(' · ')}
+                  {cert.url && (
+                    <a href={cert.url} target="_blank" rel="noopener noreferrer" className="ml-3 text-accent-strong underline-offset-4 hover:underline">
+                      {c.about.view}<span className="sr-only">: {cert.name}</span>
+                    </a>
+                  )}
+                </span>
               </li>
             ))}
           </ul>
