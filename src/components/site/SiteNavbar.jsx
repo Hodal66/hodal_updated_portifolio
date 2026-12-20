@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, ChevronDown, Menu, MessageCircle, Search, X } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
+import LanguageFlag from '../LanguageFlag';
 import { useCopy } from './ui';
 import CvButton from './CvButton';
 import TalkWithMe, { openTalk } from './TalkWithMe';
@@ -129,12 +130,13 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
             <button
               type="button"
               onClick={() => setLangOpen((o) => !o)}
-              className={`${iconBtn} w-auto gap-1 px-2.5 font-mono text-[12px] uppercase`}
+              className={`${iconBtn} w-auto grid-flow-col gap-1.5 px-2.5 font-mono text-[12px] uppercase`}
               aria-haspopup="listbox"
               aria-expanded={langOpen}
-              aria-label={c.palette.language}
+              aria-label={`${c.palette.language}: ${languages.find((l) => l.code === language)?.name ?? language}`}
             >
-              {language}
+              <LanguageFlag code={language} />
+              <span className="hidden xl:inline">{language}</span>
               <ChevronDown className={`size-3 transition-transform ${langOpen ? 'rotate-180' : ''}`} />
             </button>
             <AnimatePresence>
@@ -145,7 +147,7 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.15 }}
                   role="listbox"
-                  className="absolute right-0 top-full mt-2 w-44 overflow-hidden rounded-lg border border-line-strong bg-surface p-1 shadow-2xl shadow-black/30"
+                  className="absolute right-0 top-full mt-2 w-48 overflow-hidden rounded-lg border border-line-strong bg-surface p-1 shadow-2xl shadow-black/30"
                 >
                   {languages.map((l) => (
                     <li key={l.code}>
@@ -159,8 +161,8 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
                         }}
                         className={`flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors hover:bg-raised ${language === l.code ? 'text-fg' : 'text-muted'}`}
                       >
-                        <span className="w-6 font-mono text-[11px] uppercase text-subtle">{l.code}</span>
-                        {l.name}
+                        <LanguageFlag code={l.code} />
+                        <span className="truncate">{l.name}</span>
                         {language === l.code && <Check className="ml-auto size-3.5 text-accent" />}
                       </button>
                     </li>
@@ -225,8 +227,11 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
                   key={l.code}
                   type="button"
                   onClick={() => changeLanguage(l.code)}
-                  className={`flex-1 rounded-md border py-2 font-mono text-[12px] uppercase ${language === l.code ? 'border-accent/50 text-accent-strong' : 'border-line-strong text-muted'}`}
+                  aria-label={l.name}
+                  aria-pressed={language === l.code}
+                  className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-md border py-2 font-mono text-[12px] uppercase ${language === l.code ? 'border-accent/50 text-accent-strong' : 'border-line-strong text-muted'}`}
                 >
+                  <LanguageFlag code={l.code} />
                   {l.code}
                 </button>
               ))}

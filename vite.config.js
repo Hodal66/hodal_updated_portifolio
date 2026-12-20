@@ -1,5 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import fs from 'node:fs';
+
+// The client and SSR builds run as separate processes. They must agree on the
+// repo count or the pre-rendered HTML won't hydrate, so the client build saves
+// the value it got and the SSR build reuses it.
+const STATS_CACHE = 'node_modules/.cache/portfolio-build-stats.json';
 
 // Public repo count for the hero stats, read once per build so the number is
 // in the static HTML (never a "0+" placeholder). Falls back to hiding the stat.
@@ -17,8 +23,17 @@ async function githubPublicRepos(user = 'Hodal66') {
   }
 }
 
-export default defineConfig(async ({ command }) => {
-  const repos = command === 'build' ? await githubPublicRepos() : null;
+export default defineConfig(async ({ command, isSsrBuild }) => {
+  let repos = null;
+  if (command === 'build') {
+    if (isSsrBuild && fs.existsSync(STATS_CACHE)) {
+      repos = JSON.parse(fs.readFileSync(STATS_CACHE, 'utf8')).repos ?? null;
+    } else {
+      repos = await githubPublicRepos();
+      fs.mkdirSync('node_modules/.cache', { recursive: true });
+      fs.writeFileSync(STATS_CACHE, JSON.stringify({ repos }));
+    }
+  }
   return {
     plugins: [react()],
     define: {

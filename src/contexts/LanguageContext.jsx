@@ -14,10 +14,10 @@ export const useLanguage = () => {
 };
 
 export const languages = [
-  { code: 'en', flag: 'https://flagcdn.com/w40/gb.png', name: 'English' },
-  { code: 'fr', flag: 'https://flagcdn.com/w40/fr.png', name: 'Français' },
-  { code: 'sw', flag: 'https://flagcdn.com/w40/tz.png', name: 'Kiswahili' },
-  { code: 'rw', flag: 'https://flagcdn.com/w40/rw.png', name: 'Kinyarwanda' },
+  { code: 'en', name: 'English', country: 'GB' },
+  { code: 'fr', name: 'Français', country: 'FR' },
+  { code: 'sw', name: 'Kiswahili', country: 'TZ' },
+  { code: 'rw', name: 'Kinyarwanda', country: 'RW' },
 ];
 const CODES = languages.map((l) => l.code);
 
