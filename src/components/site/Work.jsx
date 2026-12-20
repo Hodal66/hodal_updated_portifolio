@@ -54,6 +54,7 @@ export function ProjectImage({ project, className = '', width = 900 }) {
 
 export function StatusBadge({ status }) {
   const c = useCopy();
+  if (!status) return null;
   const live = status === 'Production';
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[11px] normal-case tracking-normal ${live ? 'border-accent/30 text-accent-strong' : 'border-line-strong text-muted'}`}>

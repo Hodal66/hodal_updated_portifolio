@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../components/Seo';
+import { projectJsonLd } from '../data/seo';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Globe } from 'lucide-react';
 import { getOptimizedImageUrl } from '../services/api';
 import SiteNavbar from '../components/site/SiteNavbar';
@@ -65,6 +66,7 @@ const ProjectDetailPage = () => {
     }
     return shell(
       <main className="mx-auto flex min-h-[60vh] max-w-6xl flex-col items-start justify-center px-5 py-24 sm:px-8">
+        <Seo title={`${c.project.notFound} | Hodal Muheto`} description={c.project.notFoundBody} noindex />
         <Label label="404" />
         <h1 className="mt-6 text-5xl font-semibold tracking-[-0.04em]">{c.project.notFound}</h1>
         <p className="mt-4 max-w-md text-muted">{c.project.notFoundBody}</p>
@@ -92,26 +94,16 @@ const ProjectDetailPage = () => {
     [c.project.team, lf(project, 'team')],
   ].filter(([, v]) => v);
 
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: title,
-    description,
-    author: { '@type': 'Person', name: 'Muheto Hodal' },
-    keywords: (project.tech || []).join(', '),
-    ...(project.links?.github ? { codeRepository: project.links.github } : {}),
-  };
-
   return shell(
     <main>
-      <Helmet>
-        <title>{`${title} | Muheto Hodal`}</title>
-        <meta name="description" content={description.substring(0, 160)} />
-        <meta property="og:title" content={`${title} | Muheto Hodal`} />
-        <meta property="og:description" content={description.substring(0, 160)} />
-        {featured?.startsWith('http') && <meta property="og:image" content={getOptimizedImageUrl(featured, 1200)} />}
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-      </Helmet>
+      <Seo
+        title={`${title} – case study by Hodal Muheto`}
+        description={description}
+        path={`/project/${project.slug}`}
+        type="article"
+        image={featured?.startsWith('http') ? getOptimizedImageUrl(featured, 1200) : undefined}
+        jsonLd={projectJsonLd(project, { title, description })}
+      />
 
       <section className="relative overflow-hidden border-b border-line">
         <div aria-hidden className="bg-hairline-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_30%_0%,black,transparent)]" />

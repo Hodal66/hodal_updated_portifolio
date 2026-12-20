@@ -60,6 +60,11 @@ const CinematicIntro = ({ onClose }) => {
   }, [onClose]);
 
   // Load and start the 3D scene.
+  // The intro's own overlay is up now; drop the pre-paint cover from index.html.
+  useEffect(() => {
+    document.documentElement.classList.remove('intro-pending');
+  }, []);
+
   useEffect(() => {
     if (mode !== 'cinematic') return undefined;
     let cancelled = false;

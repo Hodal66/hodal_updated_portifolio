@@ -2,30 +2,37 @@
 // Using Iconify icons instead of emojis
 
 export const config = {
-  name: 'Muheto Hodal',
-  title: 'Software Engineer & AI Specialist',
-  tagline: 'Crafting Digital Experiences That Matter',
+  name: 'Hodal Muheto',
+  alternateName: ['Muheto Hodal', 'MUHETO Hodal'],
+  title: 'Software Engineer & UI/UX Designer',
+  tagline: 'Turning ideas into reliable digital products.',
   email: 'mhthodol@gmail.com',
   location: 'Kigali, Rwanda',
   website: 'hodalmuheto.zebracode.app',
   github: 'github.com/Hodal66',
+  // Profile URLs live here only; change them in one place.
   linkedin: 'linkedin.com/in/muheto-hodal-23311a211',
   phone: '+250 782 439 775',
-  yearsExp: '3+',
-  projectsCompleted: '15+',
-  technologies: '20+',
-  clients: '10+',
+  // Writing software professionally since 2021 (Andela programme).
+  since: 2021,
   domain: 'Software Engineering'
 };
 
 export const techStack = ['React', 'TypeScript', 'Node.js', 'Spring Boot', 'PostgreSQL', 'MongoDB'];
 
+// Only numbers that can be checked: years since 2021, public GitHub repos
+// (read from the GitHub API at build time, see vite.config.js), case studies on
+// this site and languages spoken. Labels are in src/translations/site.js (hero.stats).
+/* global __GITHUB_PUBLIC_REPOS__, __BUILD_YEAR__ */
+const publicRepos = typeof __GITHUB_PUBLIC_REPOS__ === 'number' ? __GITHUB_PUBLIC_REPOS__ : null;
+const BUILD_YEAR = typeof __BUILD_YEAR__ === 'number' ? __BUILD_YEAR__ : new Date().getFullYear();
+
 export const stats = [
-  { value: config.yearsExp, label: 'Years Experience' },
-  { value: config.projectsCompleted, label: 'Projects Completed' },
-  { value: config.technologies, label: 'Technologies' },
-  { value: config.clients, label: 'Happy Clients' }
-];
+  { key: 'years', value: `${BUILD_YEAR - config.since}+` },
+  publicRepos ? { key: 'repos', value: String(publicRepos) } : null,
+  { key: 'caseStudies', value: null }, // filled in by the hero from the project list
+  { key: 'languages', value: '4' },
+].filter(Boolean);
 
 export const skills = {
   'Frontend Development': {
@@ -76,6 +83,22 @@ export const skills = {
 
 export const projects = [
   {
+    id: 'tas-one',
+    slug: 'tas-one',
+    title: 'TAS-One',
+    subtitle: 'The digital platform of Timtom Aviation School',
+    category: 'Education & Operations Platform',
+    role: 'Training Manager & platform lead',
+    description: 'TAS-One is the digital platform of Timtom Aviation School in Kigali. It brings the school\'s training, academic administration and operations work into one system, and I lead it as the school\'s Training Manager.',
+    overview: `TAS-One is where software and aviation operations meet in my work. As Training Manager at Timtom Aviation Ltd I coordinate aviation training and academic administration, support operations, ticketing and aviation services, and lead the school's digital platform.
+
+That gives the platform an owner who lives with its users every day: the trainees, instructors and staff whose work it supports. Its requirements come straight from running the school.`,
+    // TODO(Hodal): add stack, problem, key decisions, status, screenshots and repo link (see TODO.md).
+    links: {
+      company: 'https://www.timtomaviation.com'
+    }
+  },
+  {
     id: 1,
     slug: 'ihuze-mentorship-platform',
     title: 'IHUZE Mentorship Platform',
@@ -91,8 +114,7 @@ export const projects = [
 
 This project was born from identifying a gap in Rwanda's professional development ecosystem. University students often struggle to find experienced mentors who can guide them through their career journey. IHUZE bridges this gap by providing a structured, technology-driven approach to mentorship.`,
     challenge: `The main challenges included building a scalable matching algorithm that considers multiple factors (industry, skills, availability, location), implementing real-time communication without compromising performance, and integrating Rwanda's complete administrative hierarchy (Provinces → Districts → Sectors → Cells → Villages) for location-based matching.`,
-    solution: `I architected a microservices-ready backend with Spring Boot, implementing JWT-based authentication with refresh token rotation for security. The frontend uses React with Redux for state management, connected via WebSocket for real-time features. The matching algorithm uses a weighted scoring system considering 12 different compatibility factors.`,
-    image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=1200',
+    solution: `I architected a microservices-ready backend with Spring Boot, implementing JWT-based authentication with refresh token rotation for security. The frontend uses React with Redux for state management, connected via WebSocket for real-time features. The matching uses a weighted score across skills, industry, goals and availability.`,
     gradient: 'from-indigo-600 to-violet-700',
     tech: ['Spring Boot', 'React', 'PostgreSQL', 'JWT Auth', 'WebSocket', 'Tailwind CSS', 'Redis', 'Docker'],
     architecture: [
@@ -103,19 +125,13 @@ This project was born from identifying a gap in Rwanda's professional developmen
       { layer: 'Infrastructure', tech: 'Docker + Nginx + Let\'s Encrypt SSL' }
     ],
     features: [
-      { title: 'Smart Matching Algorithm', description: 'AI-powered mentor-mentee matching based on 12 compatibility factors including skills, industry, goals, and availability' },
+      { title: 'Smart Matching Algorithm', description: 'Mentor-mentee matching based on skills, industry, goals and availability' },
       { title: 'Real-Time Messaging', description: 'WebSocket-based chat with typing indicators, read receipts, file sharing, and message threading' },
       { title: 'Session Management', description: 'Integrated scheduling with calendar sync, video call links, session notes, and automated reminders' },
       { title: 'Progress Tracking', description: 'Goal setting, milestone tracking, skill assessments, and comprehensive progress reports' },
       { title: 'Rwanda Hierarchy', description: 'Complete integration of Rwanda\'s 5-level administrative structure for precise location matching' },
       { title: 'Role-Based Access', description: 'Granular permissions for Admins, Mentors, Mentees with customizable dashboard views' }
     ],
-    metrics: {
-      users: { value: '500+', label: 'Active Users' },
-      sessions: { value: '1,200+', label: 'Sessions Completed' },
-      satisfaction: { value: '94%', label: 'Satisfaction Rate' },
-      matches: { value: '350+', label: 'Successful Matches' }
-    },
     lessons: [
       'Importance of user research before building complex matching systems',
       'WebSocket connection management at scale requires careful architecture',
@@ -144,7 +160,6 @@ This project was born from identifying a gap in Rwanda's professional developmen
 The project started as a need for a unified interface to manage multiple business operations. Instead of switching between different tools, this dashboard consolidates all essential functions into a single, intuitive interface.`,
     challenge: `The primary challenges were handling real-time data updates without overwhelming the UI, implementing complex data visualizations that remain performant with large datasets, and building a flexible theming system that could adapt to different brand requirements.`,
     solution: `I implemented a virtual scrolling system for large data tables, used React.memo and useMemo strategically to prevent unnecessary re-renders, and built a custom charting wrapper around Recharts with automatic data aggregation for performance. The theming system uses CSS custom properties with a context-based provider.`,
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200',
     gradient: 'from-cyan-600 to-blue-700',
     tech: ['React', 'TypeScript', 'Redux Toolkit', 'Recharts', 'Material UI', 'REST API', 'Socket.io', 'Jest'],
     architecture: [
@@ -155,19 +170,13 @@ The project started as a need for a unified interface to manage multiple busines
       { layer: 'Testing', tech: 'Jest + React Testing Library + Cypress' }
     ],
     features: [
-      { title: 'Real-Time Visualization', description: '15+ chart types with live data updates, zoom, pan, and drill-down capabilities' },
+      { title: 'Real-Time Visualization', description: 'Charts with live data updates, zoom, pan and drill-down' },
       { title: 'Advanced Filtering', description: 'Complex query builder with saved filters, date ranges, and full-text search' },
       { title: 'User Management', description: 'Complete RBAC with role hierarchy, permission templates, and audit logging' },
       { title: 'Export Engine', description: 'Multi-format export (PDF, Excel, CSV) with custom templates and scheduling' },
       { title: 'Theme System', description: 'Dynamic dark/light themes with system preference detection and custom brand colors' },
       { title: 'Responsive Design', description: 'Fully adaptive layout with mobile-optimized views and touch interactions' }
     ],
-    metrics: {
-      performance: { value: '98/100', label: 'Lighthouse Score' },
-      loadTime: { value: '< 2s', label: 'Initial Load' },
-      uptime: { value: '99.9%', label: 'Uptime' },
-      coverage: { value: '87%', label: 'Test Coverage' }
-    },
     lessons: [
       'Performance optimization is crucial for data-heavy dashboards',
       'RTK Query significantly simplifies API state management',
@@ -196,7 +205,6 @@ The project started as a need for a unified interface to manage multiple busines
 The environment was designed to mirror real-world corporate infrastructure, providing hands-on experience with enterprise-grade tools and security practices used by organizations worldwide.`,
     challenge: `Building a realistic enterprise environment with limited hardware resources required careful VM optimization. Integrating multiple security tools (pfSense, Wazuh, Suricata) while maintaining performance was challenging. Additionally, creating meaningful security rules and monitoring dashboards that provide actionable insights required extensive research.`,
     solution: `I implemented a resource-efficient VM allocation strategy, using nested virtualization where appropriate. Created custom integration scripts to correlate events across security tools. Developed a comprehensive documentation system with automated topology generation.`,
-    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc48?auto=format&fit=crop&q=80&w=1200',
     gradient: 'from-emerald-600 to-teal-700',
     tech: ['pfSense', 'Windows Server 2022', 'Active Directory', 'Wazuh SIEM', 'Suricata IDS', 'OpenVPN', 'NTOPng', 'VMware'],
     architecture: [
@@ -208,18 +216,12 @@ The environment was designed to mirror real-world corporate infrastructure, prov
     ],
     features: [
       { title: 'Network Segmentation', description: 'Multi-VLAN architecture with LAN1 (192.168.1.0/29) and LAN2 (192.168.2.0/29) segments' },
-      { title: 'Active Directory', description: 'Centralized authentication with 50+ GPO settings, roaming profiles, and software deployment' },
+      { title: 'Active Directory', description: 'Centralized authentication with Group Policy, roaming profiles and software deployment' },
       { title: 'SIEM Monitoring', description: 'Wazuh deployment with custom rules, file integrity monitoring, and compliance dashboards' },
       { title: 'Intrusion Detection', description: 'Suricata IDS with custom rulesets, threat intelligence feeds, and automated blocking' },
       { title: 'VPN Access', description: 'OpenVPN server with certificate-based authentication and split tunneling' },
       { title: 'Traffic Analysis', description: 'NTOPng for bandwidth monitoring, application identification, and anomaly detection' }
     ],
-    metrics: {
-      vms: { value: '9', label: 'Virtual Machines' },
-      rules: { value: '50+', label: 'Firewall Rules' },
-      gpos: { value: '50+', label: 'GPO Settings' },
-      uptime: { value: '99.5%', label: 'Lab Uptime' }
-    },
     lessons: [
       'Proper network segmentation is fundamental to security',
       'SIEM deployment requires careful tuning to reduce false positives',
@@ -247,7 +249,6 @@ The environment was designed to mirror real-world corporate infrastructure, prov
 The service handles the complexity of Google's API, rate limits, and authentication, exposing a simple REST interface that any application can consume.`,
     challenge: `Google's API rate limits required implementing intelligent request queuing. Handling large spreadsheets (10,000+ rows) without timeouts needed streaming approaches. Maintaining data consistency during concurrent updates from multiple sources was complex.`,
     solution: `I implemented Bull Queue with Redis for request management, used streaming reads/writes for large datasets, and implemented optimistic locking with version tracking for concurrent updates. The service includes automatic retry with exponential backoff.`,
-    image: 'https://images.unsplash.com/photo-1586281380117-5a60ae2050cc?auto=format&fit=crop&q=80&w=1200',
     gradient: 'from-green-600 to-emerald-700',
     tech: ['Node.js', 'Express', 'Google APIs', 'OAuth 2.0', 'Redis', 'Bull Queue', 'Jest', 'Docker'],
     architecture: [
@@ -265,12 +266,6 @@ The service handles the complexity of Google's API, rate limits, and authenticat
       { title: 'Webhooks', description: 'Push notifications for sheet changes with customizable triggers' },
       { title: 'Data Validation', description: 'Schema validation, type coercion, and transformation pipelines' }
     ],
-    metrics: {
-      requests: { value: '10K+', label: 'Daily Requests' },
-      latency: { value: '< 100ms', label: 'Avg Response' },
-      accuracy: { value: '100%', label: 'Data Accuracy' },
-      uptime: { value: '99.9%', label: 'Service Uptime' }
-    },
     lessons: [
       'Queue-based architecture is essential for third-party API integration',
       'Comprehensive error handling and retry logic prevents data loss',
@@ -298,7 +293,6 @@ The service handles the complexity of Google's API, rate limits, and authenticat
 Built with performance and user experience in mind, the application uses server-side rendering for SEO optimization and implements lazy loading for optimal user experience.`,
     challenge: `Aggregating results from multiple travel APIs with different response formats and latencies required careful architecture. Implementing real-time pricing that remains consistent through the booking flow was complex. Building a search experience that feels instant despite API delays needed creative solutions.`,
     solution: `I implemented a unified adapter pattern for different travel APIs, used Redis for price caching with TTL-based invalidation, and built a progressive search UI that shows results as they arrive. Payment flow uses idempotency keys to prevent double bookings.`,
-    image: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80&w=1200',
     gradient: 'from-sky-600 to-blue-700',
     tech: ['React', 'Next.js', 'Node.js', 'MongoDB', 'Stripe', 'Amadeus API', 'Redux', 'Redis'],
     architecture: [
@@ -316,12 +310,6 @@ Built with performance and user experience in mind, the application uses server-
       { title: 'Booking Management', description: 'Self-service portal for modifications, cancellations, and rebooking' },
       { title: 'Notifications', description: 'Email and SMS notifications for confirmations, reminders, and updates' }
     ],
-    metrics: {
-      searches: { value: '5K+', label: 'Daily Searches' },
-      bookings: { value: '200+', label: 'Bookings' },
-      partners: { value: '15+', label: 'API Partners' },
-      conversion: { value: '4.2%', label: 'Conversion Rate' }
-    },
     lessons: [
       'API aggregation requires robust error handling and fallbacks',
       'Caching strategy is critical for travel pricing',
@@ -348,8 +336,7 @@ Built with performance and user experience in mind, the application uses server-
 
 The platform includes interactive tutorials, progress tracking, and a project submission system for practical assessments. It was designed to provide a structured learning path from basics to job-ready skills.`,
     challenge: `Creating engaging learning content that caters to students with varying technical backgrounds was challenging. Building an assessment system that accurately evaluates practical skills (not just theory) required innovative approaches. Managing the platform while also teaching required efficient time management.`,
-    solution: `I implemented adaptive learning paths that adjust based on assessment results, created practical project-based assessments with automated testing where possible, and built reusable content templates that reduced content creation time by 60%.`,
-    image: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=1200',
+    solution: `I implemented adaptive learning paths that adjust based on assessment results, created practical project-based assessments with automated testing where possible, and built reusable content templates for new lessons.`,
     gradient: 'from-amber-600 to-orange-700',
     tech: ['HTML5', 'CSS3', 'JavaScript', 'PHP', 'MySQL', 'Bootstrap', 'jQuery', 'AJAX'],
     architecture: [
@@ -367,12 +354,6 @@ The platform includes interactive tutorials, progress tracking, and a project su
       { title: 'Resource Library', description: 'Downloadable materials, code samples, and reference documentation' },
       { title: 'Communication', description: 'Discussion forums, direct messaging, and announcement system' }
     ],
-    metrics: {
-      students: { value: '100+', label: 'Trainees' },
-      courses: { value: '12', label: 'Courses Created' },
-      completion: { value: '85%', label: 'Completion Rate' },
-      employment: { value: '72%', label: 'Employment Rate' }
-    },
     lessons: [
       'Engagement requires varied content formats',
       'Practical assessments are more valuable than theoretical tests',
@@ -385,19 +366,21 @@ The platform includes interactive tutorials, progress tracking, and a project su
   }
 ];
 
+// Newest first. Only roles Hodal holds documents for; see TODO.md for
+// entries waiting on confirmation (exact start dates, ZEBRACODE / freelance work).
 export const experience = [
   {
-    role: 'Full-Stack Developer & UI/UX Designer',
-    company: 'Freelance / HodalTech',
-    period: '2023 - Present',
+    role: 'Training Manager',
+    company: 'Timtom Aviation Ltd',
+    period: 'Current',
     location: 'Kigali, Rwanda',
     type: 'Full-time',
-    description: 'Leading development of enterprise applications, mentorship platforms, and custom business solutions. Specializing in React, Spring Boot, and cloud-native architectures.',
+    description: 'I run aviation training coordination and academic administration at Timtom Aviation, and lead the school\'s digital platform, TAS-One. I have also carried the ICT Manager and Acting Assistant Operations Manager responsibilities.',
     achievements: [
-      'Delivered 10+ production applications',
-      'Achieved 95% client satisfaction rate',
-      'Reduced development time by 40% through reusable component libraries',
-      'Mentored 5 junior developers'
+      'Coordinate aviation training and academic administration for the school',
+      'Support operations, ticketing and aviation services',
+      'Lead TAS-One, the Timtom Aviation School platform, from requirements to delivery',
+      'Carried ICT Manager and Acting Assistant Operations Manager responsibilities'
     ]
   },
   {
@@ -408,50 +391,54 @@ export const experience = [
     type: 'Full-time',
     description: 'Managed IT infrastructure, taught UI/UX design and web development, and supervised computer science internships.',
     achievements: [
-      'Trained 100+ trainees in web development',
-      'Developed comprehensive training curriculum',
-      'Established internship program framework',
-      'Improved IT infrastructure efficiency by 60%'
+      'Taught UI/UX design and web development to trainees',
+      'Built and maintained the training portal used by interns and trainees',
+      'Supervised computer science internships'
     ]
   },
   {
-    role: 'Junior Software Engineer',
+    role: 'IT Manager',
+    company: 'Innovative Isiine Training Center',
+    period: '2022 - 2023',
+    location: 'Kigali, Rwanda',
+    type: 'Full-time',
+    description: 'Ran the training centre\'s IT: computers, network and the tools staff and trainees used every day.',
+    achievements: []
+  },
+  {
+    role: 'Andela Technical Leadership Program',
     company: 'Andela',
     period: '2021 - 2022',
     location: 'Remote',
-    type: 'Fellowship',
-    description: 'Participated in intensive software development program focusing on JavaScript, React, and collaborative development practices.',
-    achievements: [
-      'Completed advanced React certification',
-      'Contributed to 3 team projects',
-      'Achieved top 10% performance ranking',
-      'Built production-ready applications'
-    ]
+    type: 'Internship',
+    description: 'A software engineering programme focused on JavaScript, React and working in a professional engineering team.',
+    achievements: []
   }
 ];
 
 export const education = [
   {
-    degree: 'Bachelor of Science in Information Technology',
-    institution: 'Adventist University of Central Africa (AUCA)',
-    period: '2022 - 2026',
-    status: 'In Progress',
-    focus: 'Software Engineering & Network Administration'
-  },
-  {
-    degree: 'Advanced Diploma in Software Development',
-    institution: 'IPRC Kigali',
-    period: '2019 - 2022',
+    degree: 'A1 Diploma in Information Technology',
+    institution: 'IPRC Kigali (Rwanda Polytechnic)',
+    period: '2019 - 2023',
     status: 'Completed',
-    focus: 'Full-Stack Web Development'
+    focus: 'Information Technology'
   }
 ];
 
+// Certificates Hodal holds. Add `url` (PDF or credential link) to show a View link.
 export const certifications = [
-  { name: 'Andela Technical Leadership Program', issuer: 'Andela', year: '2022', icon: 'simple-icons:andela' },
-  { name: 'React Professional Developer', issuer: 'Meta', year: '2023', icon: 'simple-icons:meta' },
-  { name: 'UI/UX Design Fundamentals', issuer: 'Google', year: '2022', icon: 'simple-icons:google' },
-  { name: 'MongoDB Developer', issuer: 'MongoDB University', year: '2023', icon: 'simple-icons:mongodb' }
+  { name: 'Andela Technical Leadership Program', issuer: 'Andela' },
+  { name: 'Internet Governance', issuer: 'Internet Society' },
+  { name: 'What the Internet Needs to Exist', issuer: 'Internet Society' },
+  { name: 'Internet Society network certificate', issuer: 'Internet Society' },
+  { name: 'HTML, CSS and Responsive Web Design', issuer: 'Online course' },
+  { name: 'JavaScript', issuer: 'Online course' },
+  { name: 'React & Redux', issuer: 'Online course' },
+  { name: 'PHP', issuer: 'Online course' },
+  { name: 'Healing & Reconciliation: Training of Facilitators', issuer: 'Certificate' },
+  { name: 'GBUR certificate', issuer: 'GBUR' },
+  { name: 'Training certificate', issuer: 'Innovative Isiine Training Center' }
 ];
 
 export const sections = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];

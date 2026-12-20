@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight, MapPin } from 'lucide-react';
-import { config, techStack, stats } from '../../data/config';
-import { useKigaliTime } from '../../hooks/useKigaliTime';
+import { config, techStack, stats as baseStats, projects } from '../../data/config';
+import { withFeaturedProjects } from '../../data/featuredProjects';
+import { KigaliClock } from '../../hooks/useKigaliTime';
 import { useCopy, SplitText } from './ui';
 import CvButton from './CvButton';
 import PrecisionTarget from './PrecisionTarget';
@@ -17,11 +18,16 @@ function CountUp({ value }) {
 
   useEffect(() => {
     if (reduce || typeof IntersectionObserver === 'undefined') return undefined;
-    setN(0);
+    // The real number is in the HTML. It only counts up when it scrolls into
+    // view later; if it is already on screen at load it simply stays put.
     let raf;
+    let first = true;
     const io = new IntersectionObserver(([e]) => {
+      const wasFirst = first;
+      first = false;
       if (!e.isIntersecting) return;
       io.disconnect();
+      if (wasFirst) return;
       const start = performance.now();
       const tick = (t) => {
         const k = Math.min(1, (t - start) / 1100);
@@ -45,9 +51,13 @@ function CountUp({ value }) {
   );
 }
 
-const Hero = ({ onReplayIntro }) => {
-  const reduce = useReducedMotion();
-  const { time } = useKigaliTime();
+const caseStudies = withFeaturedProjects(projects).length;
+const stats = baseStats.map((s) => (s.key === 'caseStudies' ? { ...s, value: String(caseStudies) } : s));
+
+const Hero = ({ onReplayIntro, animateIn = false }) => {
+  // The first paint comes from static HTML, so it must be visible straight
+  // away; the entrance only plays when the hero remounts after the intro.
+  const reduce = useReducedMotion() || !animateIn;
   const c = useCopy();
   const rise = (i) => ({
     initial: reduce ? false : { opacity: 0, y: 12 },
@@ -73,15 +83,16 @@ const Hero = ({ onReplayIntro }) => {
               </span>
               {c.hero.available}
             </a>
-            <span className="inline-flex items-center gap-2 font-mono text-[12px] tracking-wide text-subtle" aria-label={`${c.hero.kigaliTime} ${time}`}>
-              <span className="uppercase text-muted">Kigali</span>
-              <span className="tabular-nums text-fg/85">{time}</span>
+            <span className="inline-flex items-center gap-2 font-mono text-[12px] tracking-wide text-subtle">
+              <span className="sr-only">{c.hero.kigaliTime}:</span>
+              <span aria-hidden className="uppercase text-muted">Kigali</span>
+              <KigaliClock className="tabular-nums text-fg/85" />
               <span>GMT+2</span>
             </span>
           </motion.div>
 
           <h1 className="mt-8 text-[clamp(2.75rem,8vw,5.75rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-fg">
-            <SplitText text={config.name} delay={0.12} stagger={0.09} />
+            <SplitText text={config.name} delay={0.12} stagger={0.09} animate={!reduce} />
           </h1>
 
           <motion.p {...rise(2)} className="mt-5 text-lg text-muted sm:text-xl">
@@ -141,14 +152,14 @@ const Hero = ({ onReplayIntro }) => {
         <dl className="grid grid-cols-2 border-t border-line md:grid-cols-4">
           {stats.map((s, i) => (
             <div
-              key={i}
+              key={s.key}
               className={`pb-2 pt-6 ${i % 2 === 1 ? 'border-l border-line pl-6' : ''} ${i >= 2 ? 'max-md:mt-6 max-md:border-t max-md:border-line' : ''} md:pl-6 md:first:pl-0 ${i > 0 ? 'md:border-l md:border-line' : ''}`}
             >
-              <dt className="sr-only">{c.hero.stats[i]}</dt>
+              <dt className="sr-only">{c.hero.stats[s.key]}</dt>
               <dd className="text-4xl font-semibold tracking-tight text-fg sm:text-5xl">
                 <CountUp value={s.value} />
               </dd>
-              <dd className="mt-2 text-sm text-muted">{c.hero.stats[i]}</dd>
+              <dd className="mt-2 text-sm text-muted" aria-hidden="true">{c.hero.stats[s.key]}</dd>
             </div>
           ))}
         </dl>

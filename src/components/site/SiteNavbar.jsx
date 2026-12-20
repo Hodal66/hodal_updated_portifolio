@@ -82,14 +82,15 @@ const SiteNavbar = ({ onHome = true, onOpenPalette }) => {
         style={{ transform: `scaleX(${progress})`, width: '100%' }}
       />
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8" aria-label="Main">
-        <a href={onHome ? '#top' : '/'} className="group flex items-center gap-3" aria-label="Muheto Hodal, home">
-          <span className="grid size-8 place-items-center rounded-md border border-line-strong bg-raised font-mono text-[13px] font-medium text-accent transition-colors group-hover:border-accent/50">
+        <a href={onHome ? '#top' : '/'} className="group flex items-center gap-3">
+          <span aria-hidden className="grid size-8 place-items-center rounded-md border border-line-strong bg-raised font-mono text-[13px] font-medium text-accent-strong transition-colors group-hover:border-accent/50">
             H/
           </span>
           <span className="flex flex-col leading-none">
             <span className="text-[15px] font-semibold tracking-tight text-fg">HodalTech</span>
-            <span className="mt-1 text-[11px] text-subtle">Muheto Hodal</span>
+            <span className="mt-1 text-[11px] text-subtle">Hodal Muheto</span>
           </span>
+          <span className="sr-only">, home</span>
         </a>
 
         <ul className="hidden items-center gap-1 lg:flex">

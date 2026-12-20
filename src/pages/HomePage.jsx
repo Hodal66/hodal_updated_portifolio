@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
-import { config } from '../data/config';
+import Seo from '../components/Seo';
+import { HOME_DESCRIPTION, HOME_TITLE, homeJsonLd } from '../data/seo';
 import SiteNavbar from '../components/site/SiteNavbar';
 import Hero from '../components/site/Hero';
 import About from '../components/site/About';
@@ -25,7 +25,12 @@ const CinematicIntro = lazy(() => import('../components/intro/CinematicIntro'));
 
 const HomePage = () => {
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [introOpen, setIntroOpen] = useState(shouldPlayIntro);
+  // Decided after hydration: the static HTML never contains the intro.
+  const [introOpen, setIntroOpen] = useState(false);
+  useEffect(() => {
+    if (shouldPlayIntro()) setIntroOpen(true);
+    else document.documentElement.classList.remove('intro-pending');
+  }, []);
   // Remount the hero when the intro ends so its entrance plays in view.
   const [heroKey, setHeroKey] = useState(0);
   const { hash } = useLocation();
@@ -43,32 +48,16 @@ const HomePage = () => {
     return () => clearTimeout(t);
   }, [hash]);
 
-  const structuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: config.name,
-    url: 'https://hodalmuheto.zebracode.app/',
-    jobTitle: config.title,
-    email: `mailto:${config.email}`,
-    address: { '@type': 'PostalAddress', addressLocality: 'Kigali', addressCountry: 'RW' },
-    knowsAbout: ['Software Engineering', 'Artificial Intelligence', 'Web Development', 'UI/UX Design', 'React', 'Node.js', 'Spring Boot', 'Cloud Computing'],
-    image: 'https://res.cloudinary.com/dqd87p5cz/image/upload/v1774207737/HodalTechLogo_xrm8ah.png',
-    sameAs: [`https://${config.github}`, `https://${config.linkedin}`],
-  };
-
   return (
     <div className="portfolio min-h-screen overflow-x-clip bg-ink font-geist text-fg antialiased">
-      <Helmet>
-        <title>Muheto Hodal | Software Engineer & AI Specialist in Kigali</title>
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-      </Helmet>
+      <Seo title={HOME_TITLE} description={HOME_DESCRIPTION} path="/" jsonLd={homeJsonLd()} imageAlt="Hodal Muheto, software engineer and UI/UX designer in Kigali" />
       <a href="#about" className="sr-only z-[200] rounded-md bg-accent px-3 py-2 text-accent-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to content
       </a>
       <ParticleField />
       <SiteNavbar onHome onOpenPalette={() => setPaletteOpen(true)} />
       <main className="relative z-10">
-        <Hero key={heroKey} onReplayIntro={() => setIntroOpen(true)} />
+        <Hero key={heroKey} animateIn={heroKey > 0} onReplayIntro={() => setIntroOpen(true)} />
         <About />
         <Services />
         <Skills />

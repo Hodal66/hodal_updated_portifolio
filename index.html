@@ -3,18 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Primary Meta Tags -->
-    <title>Muheto Hodal | Software Engineer & AI Specialist in Kigali</title>
-    <meta name="title" content="Muheto Hodal | Software Engineer & AI Specialist in Kigali" />
-    <meta name="description" content="Muheto Hodal is a software engineer and AI specialist in Kigali, Rwanda. Turning ideas into intelligent digital solutions: web platforms, AI features and case studies." />
-    <meta name="keywords" content="Muheto Hodal, HodalTech, Full-Stack Developer, Software Engineer, Portfolio, React Developer, Node.js, UI/UX Architect, Cloud Solutions, Rwanda Software Engineering" />
-    <meta name="author" content="Muheto Hodal" />
-    
-    <!-- Favicon & Branding Icons -->
-    <link rel="icon" type="image/png" href="https://res.cloudinary.com/dqd87p5cz/image/upload/v1774207737/HodalTechLogo_xrm8ah.png" />
-    <link rel="apple-touch-icon" href="https://res.cloudinary.com/dqd87p5cz/image/upload/v1774207737/HodalTechLogo_xrm8ah.png" />
+    <!-- Per-page title, description, canonical, Open Graph and JSON-LD are added here at build time. -->
+    <!--app-head-->
+    <meta name="author" content="Hodal Muheto" />
     <meta name="theme-color" content="#07111F" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      /* Self-hosted fonts (latin subset): Geist for text, Geist Mono for labels, Instrument Serif for accents. */
+      @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/geist-latin.woff2) format('woff2'); }
+      @font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fonts/geist-mono-latin.woff2) format('woff2'); }
+      @font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/instrument-serif-latin.woff2) format('woff2'); }
+      @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url(/fonts/instrument-serif-latin-italic.woff2) format('woff2'); }
+      html.intro-pending body::after { content: ''; position: fixed; inset: 0; z-index: 299; background: #040a14; }
+    </style>
     <script>
       // Apply the saved theme before first paint so there is no flash.
       try {
@@ -24,25 +30,20 @@
       } catch (e) {
         document.documentElement.classList.add('dark');
       }
+      // First visit to the home page: cover the page until the opening animation
+      // takes over, so the content doesn't flash in and then get covered.
+      // Same rules as src/components/intro/shouldPlay.js.
+      try {
+        var q = location.search, seen = sessionStorage.getItem('hodal-intro-seen') === '1';
+        var play = /[?&]intro=1/.test(q) || (location.pathname === '/' && !location.hash && !/[?&]intro=0/.test(q) && !seen &&
+          !/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent));
+        if (play) {
+          document.documentElement.classList.add('intro-pending');
+          setTimeout(function () { document.documentElement.classList.remove('intro-pending'); }, 8000);
+        }
+      } catch (e) {}
     </script>
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://hodalmuheto.zebracode.app/" />
-    <meta property="og:title" content="Muheto Hodal | Software Engineer & AI Specialist in Kigali" />
-    <meta property="og:description" content="Turning ideas into intelligent digital solutions. Portfolio and case studies of Muheto Hodal, software engineer and AI specialist in Kigali." />
-    <meta property="og:image" content="https://res.cloudinary.com/dqd87p5cz/image/upload/v1774208280/TimtomAviation_sx1mrm.png" />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://hodalmuheto.zebracode.app/" />
-    <meta property="twitter:title" content="Muheto Hodal | Software Engineer & AI Specialist in Kigali" />
-    <meta property="twitter:description" content="Turning ideas into intelligent digital solutions. Portfolio and case studies of Muheto Hodal, software engineer and AI specialist in Kigali." />
-    <meta property="twitter:image" content="https://res.cloudinary.com/dqd87p5cz/image/upload/v1774208280/TimtomAviation_sx1mrm.png" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <noscript><style>.reveal-pending { opacity: 1 !important; transform: none !important; filter: none !important; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>

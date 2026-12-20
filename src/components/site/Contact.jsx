@@ -168,7 +168,7 @@ const Contact = () => {
                       <button
                         type="button"
                         onClick={copyEmail}
-                        className="relative z-10 inline-flex items-center gap-1 rounded border border-line-strong px-1.5 py-0.5 font-mono text-[11px] text-subtle transition-colors hover:text-fg"
+                        className="relative z-10 inline-flex items-center gap-1 rounded border border-line-strong min-h-6 px-1.5 py-0.5 font-mono text-[11px] text-subtle transition-colors hover:text-fg"
                       >
                         {copied ? <Check className="size-3 text-accent" /> : <Copy className="size-3" />}
                         {copied ? c.copied : c.copy}

@@ -3,10 +3,13 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useCopy } from './ui';
+import { useHydrated } from '../../hooks/useHydrated';
 
 /** Dark / light switch. The icon turns over as the whole site cross-fades. */
 const ThemeSwitcher = ({ className = '' }) => {
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark: savedDark, toggleTheme } = useTheme();
+  // The static HTML is rendered in dark; the saved theme applies after hydration.
+  const isDark = useHydrated() ? savedDark : true;
   const c = useCopy();
   const label = isDark ? c.nav.lightTheme : c.nav.darkTheme;
   return (

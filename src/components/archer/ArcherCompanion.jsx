@@ -73,7 +73,7 @@ const ArcherCompanion = ({ paused = false }) => {
         })
         .catch(() => {});
     const idle = window.requestIdleCallback || ((fn) => window.setTimeout(fn, 600));
-    const id = idle(boot, { timeout: 2000 });
+    const id = idle(boot, { timeout: 1000 });
     const onMotion = (e) => engineRef.current?.setReducedMotion(e.matches);
     reduce?.addEventListener?.('change', onMotion);
     return () => {

@@ -20,14 +20,14 @@ const Experience = () => {
               <p className="font-mono text-[12px] text-subtle md:pt-1.5 md:text-right">{r.period}</p>
             </div>
             <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{r.description}</p>
-            <ul className="mt-4 max-w-2xl space-y-2.5">
+            {r.achievements.length > 0 && <ul className="mt-4 max-w-2xl space-y-2.5">
               {r.achievements.map((p) => (
                 <li key={p} className="flex gap-3 text-[15px] leading-relaxed text-fg/80">
                   <span className="mt-[11px] h-px w-3 shrink-0 bg-subtle" />
                   {p}
                 </li>
               ))}
-            </ul>
+            </ul>}
           </Reveal>
         ))}
       </ol>
