@@ -5,9 +5,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/dashboard", "destination": "/app.html" },
-    { "source": "/dashboard/:path*", "destination": "/app.html" },
-    { "source": "/(login|register|verify-otp|forgot-password|reset-password)", "destination": "/app.html" }
+    { "source": "/dashboard", "destination": "/app" },
+    { "source": "/dashboard/:path*", "destination": "/app" },
+    { "source": "/(login|register|verify-otp|forgot-password|reset-password)", "destination": "/app" }
   ],
   "headers": [
     {
