@@ -45,3 +45,21 @@ Redis adapter. Connections close when the function reaches `maxDuration` (300 s 
 ## Limits to know
 
 - Request bodies are limited to 4.5 MB on Vercel, so uploads larger than that fail.
+
+## Contact form and "Talk with me" emails
+
+Each message is saved (dashboard: `/dashboard/contact-messages`), then two emails go out:
+an alert to you (Reply goes straight to the visitor) and a branded "message received"
+receipt to the visitor (Reply comes back to you). Nothing is emailed until one delivery
+channel is configured on the Vercel project:
+
+| Variable | Value |
+|---|---|
+| `ENABLE_EMAIL_NOTIFICATIONS` | `true` |
+| `ADMIN_EMAILS` | where alerts go, comma-separated (admin accounts are added automatically) |
+| `CONTACT_REPLY_TO` | the address visitors reach when they reply to the receipt |
+| `EMAIL_FROM` | sender shown to recipients, e.g. `Hodal Muheto <you@gmail.com>` |
+| **Option A, Gmail:** `EMAIL_USER`, `EMAIL_PASS` | your Gmail address and a Google **App Password** (needs 2-Step Verification) |
+| **Option B, SendGrid:** `HodalTechGridAPIKey` | SendGrid API key; `EMAIL_FROM` must be a verified sender or authenticated domain |
+
+Redeploy after changing variables. `/v1/messages/contact` allows 5 messages per IP per hour.

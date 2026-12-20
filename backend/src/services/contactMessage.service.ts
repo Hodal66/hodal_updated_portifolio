@@ -6,56 +6,58 @@ import { db, contactMessages } from '../db';
 import { toDoc, toDocs } from '../db/serialize';
 import { getAdmins } from './user.service';
 import { createNotification } from './notification.service';
-import * as emailService from './email.service';
-import { config } from '../config';
 
 type ContactInput = { name?: string; email?: string; subject?: string; message?: string };
 
 const STATUSES = ['unread', 'read', 'replied', 'archived'];
 
+export const CONTACT_LIMITS = { name: 100, subject: 200, message: 4000 };
+
 /**
- * Submit a new contact message from the website form.
- * Automatically notifies all admin users.
+ * Submit a new contact message from the website form or the "Talk with me" chat.
+ * Saves it, creates an in-app notification for every admin, and returns the saved
+ * message plus the admin addresses the email step should alert.
  */
 export const submitContactMessage = async (data: ContactInput) => {
-  if (!data?.name || !data?.email || !data?.message || !validator.isEmail(String(data.email))) {
+  const name = String(data?.name ?? '').trim();
+  const email = String(data?.email ?? '').trim().toLowerCase();
+  const subject = data?.subject ? String(data.subject).trim() : undefined;
+  const text = String(data?.message ?? '').trim();
+
+  if (!name || !email || !text || !validator.isEmail(email)) {
     throw new ApiError(httpStatus.BAD_REQUEST, 'Name, a valid email and a message are required');
   }
-  const [message] = await db
-    .insert(contactMessages)
-    .values({
-      name: String(data.name || '').trim(),
-      email: String(data.email || '').trim().toLowerCase(),
-      subject: data.subject?.trim(),
-      message: String(data.message || ''),
-    })
-    .returning();
-
-  // Find all admins to notify them
-  const admins = await getAdmins();
-
-  for (const admin of admins) {
-    await createNotification(
-      admin.id,
-      'New Contact Inquiry',
-      `You received a new message from ${data.name} (${data.email}).`,
-      'system',
-      { contactMessageId: message.id }
-    );
-
-    // Send email notification to admin
-    if (admin.email) {
-      // Fire-and-forget; failures are logged by the email service
-      emailService.sendMessageNotificationEmail(
-        admin.email,
-        data.name || 'Anonymous',
-        (data.message || '').substring(0, 100),
-        `${config.frontendUrl}/dashboard/contact-messages`
-      );
-    }
+  if (
+    name.length > CONTACT_LIMITS.name ||
+    (subject?.length ?? 0) > CONTACT_LIMITS.subject ||
+    text.length > CONTACT_LIMITS.message
+  ) {
+    throw new ApiError(httpStatus.BAD_REQUEST, 'Message is too long');
   }
 
-  return toDoc(message);
+  const [message] = await db
+    .insert(contactMessages)
+    .values({ name, email, subject, message: text })
+    .returning();
+
+  const admins = await getAdmins();
+  await Promise.all(
+    admins.map((admin) =>
+      createNotification(
+        admin.id,
+        'New Contact Inquiry',
+        `You received a new message from ${name} (${email}).`,
+        'system',
+        { contactMessageId: message.id }
+      )
+    )
+  );
+
+  return {
+    message: toDoc(message),
+    adminEmails: admins.map((a) => a.email).filter(Boolean) as string[],
+    emailData: { name, email, subject, message: text, receivedAt: message.createdAt ?? new Date() },
+  };
 };
 
 /**

@@ -3,6 +3,7 @@ import * as messageController from '../../controllers/message.controller';
 import { auth, authorize } from '../../middlewares/auth';
 import { validate } from '../../middlewares/validate';
 import { upload } from '../../middlewares/upload';
+import rateLimit from 'express-rate-limit';
 // Add validation schemas here if needed
 
 const router = express.Router();
@@ -10,7 +11,16 @@ const router = express.Router();
 /**
  * Public Routes
  */
-router.post('/contact', messageController.submitContact);
+// Each message triggers an email to the address the visitor typed, so cap it per IP.
+const contactLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 5,
+  message: { code: 429, message: 'Too many messages from this connection. Please try again in an hour, or email me directly.' },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+
+router.post('/contact', contactLimiter, messageController.submitContact);
 
 /**
  * Authenticated User/Admin Routes

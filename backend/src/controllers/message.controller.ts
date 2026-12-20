@@ -7,18 +7,29 @@ import * as notificationService from '../services/notification.service';
 import * as fileService from '../services/file.service';
 import ApiError from '../utils/ApiError';
 
-import { sendContactNotification } from '../services/email.service';
+import { waitUntil } from '@vercel/functions';
+import { sendContactEmails } from '../services/email.service';
 
 /**
- * Submit contact form
+ * Submit contact form / "Talk with me" chat.
+ * Responds as soon as the message is saved; the owner alert and the visitor receipt
+ * are sent in the background with waitUntil, which keeps the Vercel function alive
+ * until both sends finish.
  */
 export const submitContact = catchAsync(async (req, res) => {
-  const message = await contactService.submitContactMessage(req.body);
-  
-  // Notify admin and confirm to user asynchronously
-  sendContactNotification(req.body).catch(err => {
-    console.error('Unified Contact Notification Failed:', err);
-  });
+  // Honeypot: real visitors never fill this hidden field. Pretend success, save nothing.
+  if (req.body?.website) {
+    res.status(httpStatus.CREATED).send({ ok: true });
+    return;
+  }
+
+  const { message, adminEmails, emailData } = await contactService.submitContactMessage(req.body);
+
+  waitUntil(
+    sendContactEmails(emailData, adminEmails).catch((err) => {
+      console.error('Contact emails failed:', err);
+    })
+  );
 
   res.status(httpStatus.CREATED).send(message);
 });
