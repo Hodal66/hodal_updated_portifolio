@@ -6,7 +6,7 @@ export const config = {
   alternateName: ['Muheto Hodal', 'MUHETO Hodal'],
   title: 'Software Engineer & UI/UX Designer',
   tagline: 'Turning ideas into reliable digital products.',
-  email: 'mhthodol@gmail.com',
+  email: 'hodalmuheto@gmail.com',
   location: 'Kigali, Rwanda',
   website: 'hodalmuheto.zebracode.app',
   github: 'github.com/Hodal66',
@@ -93,6 +93,8 @@ export const projects = [
     overview: `TAS-One is where software and aviation operations meet in my work. As Training Manager at Timtom Aviation Ltd I coordinate aviation training and academic administration, support operations, ticketing and aviation services, and lead the school's digital platform.
 
 That gives the platform an owner who lives with its users every day: the trainees, instructors and staff whose work it supports. Its requirements come straight from running the school.`,
+    // Search keywords describe what the platform does, not its stack, until the stack is confirmed.
+    keywords: ['aviation training platform', 'training management', 'academic administration', 'aviation school operations', 'Timtom Aviation School', 'Kigali', 'Rwanda'],
     // TODO(Hodal): add stack, problem, key decisions, status, screenshots and repo link (see TODO.md).
     links: {
       company: 'https://www.timtomaviation.com'
@@ -372,7 +374,7 @@ export const experience = [
   {
     role: 'Training Manager',
     company: 'Timtom Aviation Ltd',
-    period: 'Current',
+    period: 'Jan 2023 - Present',
     location: 'Kigali, Rwanda',
     type: 'Full-time',
     description: 'I run aviation training coordination and academic administration at Timtom Aviation, and lead the school\'s digital platform, TAS-One. I have also carried the ICT Manager and Acting Assistant Operations Manager responsibilities.',

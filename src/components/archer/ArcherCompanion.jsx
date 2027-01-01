@@ -4,6 +4,7 @@ import { useTheme } from '../../contexts/ThemeContext';
 import soundManager from '../../lib/sound/soundManager';
 import SoundToggle from '../site/SoundToggle';
 import { useCopy } from '../site/ui';
+import { onFirstInteraction } from '../../lib/defer';
 
 const HIDE_KEY = 'portfolio-archer';
 const IGNORE = 'input, textarea, select, option, [contenteditable="true"], [data-archer-ignore], [role="dialog"] *';
@@ -44,7 +45,7 @@ const ArcherCompanion = ({ paused = false }) => {
   const [dock, setDock] = useState(null);
   const active = supported && !hidden;
 
-  // Start the engine once the page is idle, so it never delays first paint.
+  // Start the engine only once the visitor interacts, so it never delays first paint.
   useEffect(() => {
     if (!active) return undefined;
     let cancelled = false;
@@ -72,13 +73,15 @@ const ArcherCompanion = ({ paused = false }) => {
           }
         })
         .catch(() => {});
-    const idle = window.requestIdleCallback || ((fn) => window.setTimeout(fn, 600));
-    const id = idle(boot, { timeout: 1000 });
+    // Touch screens load it on the first tap or scroll only; with a mouse it
+    // also starts after the page has been idle for a few seconds.
+    const touch = window.matchMedia?.('(pointer: coarse)').matches;
+    const cancelBoot = onFirstInteraction(boot, touch ? Infinity : 6000);
     const onMotion = (e) => engineRef.current?.setReducedMotion(e.matches);
     reduce?.addEventListener?.('change', onMotion);
     return () => {
       cancelled = true;
-      (window.cancelIdleCallback || window.clearTimeout)(id);
+      cancelBoot();
       reduce?.removeEventListener?.('change', onMotion);
       engine?.dispose();
       engineRef.current = null;

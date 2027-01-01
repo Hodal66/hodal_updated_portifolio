@@ -60,6 +60,13 @@ export function homeJsonLd() {
   };
 }
 
+/** Explicit keywords, else the tech stack, else the category. Never an empty string. */
+const keywordsOf = (project) => {
+  const list = [...(project.keywords || []), ...(project.tech || [])];
+  if (!list.length && project.category) list.push(project.category);
+  return [...new Set(list)].join(', ');
+};
+
 /** A case study: SoftwareApplication for live apps, CreativeWork otherwise, plus breadcrumbs. */
 export function projectJsonLd(project, { title, description }) {
   const url = absoluteUrl(`/project/${project.slug}`);
@@ -72,7 +79,7 @@ export function projectJsonLd(project, { title, description }) {
     url,
     author: { '@id': PERSON_ID },
     creator: { '@id': PERSON_ID },
-    keywords: (project.tech || []).join(', '),
+    ...(keywordsOf(project) ? { keywords: keywordsOf(project) } : {}),
     ...(project.year ? { dateCreated: String(project.year).slice(0, 4) } : {}),
     ...(live ? { applicationCategory: 'WebApplication', operatingSystem: 'Web', sameAs: live } : {}),
     ...(project.links?.github ? { codeRepository: project.links.github } : {}),

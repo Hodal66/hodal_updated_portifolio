@@ -21,6 +21,26 @@ function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
+/**
+ * Phones and low-power devices get the calm static reveal instead of the
+ * WebGL scene: downloading and compiling Three.js there blocks the page for
+ * seconds on a first visit. `?intro=1&introMode=cinematic` still forces it.
+ */
+function isConstrainedDevice() {
+  const small = window.matchMedia?.('(max-width: 820px)').matches;
+  const coarse = window.matchMedia?.('(pointer: coarse)').matches;
+  const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  const saveData = navigator.connection?.saveData === true;
+  return (small && coarse) || weak || saveData;
+}
+
+function pickMode() {
+  const forced = new URLSearchParams(window.location.search).get('introMode');
+  if (forced === 'cinematic' || forced === 'static') return forced;
+  if (prefersReducedMotion() || !hasWebGL2() || isConstrainedDevice()) return 'static';
+  return 'cinematic';
+}
+
 function pickQuality() {
   const small = window.matchMedia?.('(max-width: 820px)').matches;
   const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
@@ -38,7 +58,7 @@ const CinematicIntro = ({ onClose }) => {
   const sceneRef = useRef(null);
   const dialogRef = useRef(null);
   const skipRef = useRef(null);
-  const [mode] = useState(() => (prefersReducedMotion() ? 'static' : hasWebGL2() ? 'cinematic' : 'static'));
+  const [mode] = useState(pickMode);
   const [phase, setPhase] = useState(mode === 'static' ? 'reveal' : 'loading');
   const [ready, setReady] = useState(false);
   const [progress, setProgress] = useState(0);

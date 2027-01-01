@@ -5,7 +5,7 @@ Nothing here is shown on the site until it is confirmed.
 
 ## Facts to confirm
 - [ ] **Public email.** The site still shows the old address (`src/data/config.js` → `email`). Send the current public address; it is one line.
-- [ ] **Timtom Aviation start dates.** Training Manager shows "Current"; add the month/year from the contract. Confirm the dates of the earlier Technical Trainer role (Aug 2022 – Jun 2023 today).
+- [x] **Timtom Aviation start date.** Training Manager now shows "Jan 2023 - Present" (contract clause 2.3). Still confirm the dates of the earlier Technical Trainer role (Aug 2022 – Jun 2023 today), which overlap it.
 - [ ] **ZEBRACODE.** The SwiftMarket and ZEBRACODE case studies say "Co-founder" (taken from zebracode.app). Confirm the title and dates; the Freelance / HodalTech experience entry was removed until then.
 - [ ] **Certificates.** Years and "View" links (PDF on Cloudinary or credential URL) for each item in `certifications` (`src/data/config.js`). Confirm what the GBUR certificate is for.
 - [ ] **Older case studies** (IHUZE, Enterprise Admin Dashboard, IT Infrastructure Lab, Google Sheets API, Travel Services, Timtom training portal): all made-up metrics were removed. Check role, team size, dates and status in each, and add real outcomes only where there is a source.
