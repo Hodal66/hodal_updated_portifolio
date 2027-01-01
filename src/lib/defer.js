@@ -3,7 +3,7 @@
  * scroll) or, failing that, `fallbackMs` after the page has loaded and gone
  * idle. Decorative extras (the archer, the particle field) start this way so
  * they never compete with the first paint or the page becoming usable.
- * Returns a cancel function.
+ * Pass Infinity to wait for an interaction only. Returns a cancel function.
  */
 const EVENTS = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'scroll', 'wheel'];
 
@@ -28,6 +28,7 @@ export function onFirstInteraction(fn, fallbackMs = 6000) {
     fn();
   }
   function arm() {
+    if (!Number.isFinite(fallbackMs)) return; // wait for an interaction only
     timer = window.setTimeout(() => {
       idleId = idle(run, { timeout: 2000 });
     }, fallbackMs);
